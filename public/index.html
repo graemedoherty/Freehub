@@ -642,6 +642,7 @@
   /* Settings */
   .gearBtn, .conn .gearBtn, header .gearBtn { width:40px; height:40px; padding:0 !important; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:50%; } .gearBtn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; } .gearBtn span { display:none; }
   .setSec { margin-top:16px; } .setSec + .setSec { margin-top:22px; }
+  .setRow { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--line); cursor:pointer; } .setRow:first-of-type { margin-top:6px; } .setRow input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--accent); } .setRow b { display:block; font-size:14px; } .setRow .sub { display:block; margin:3px 0 0; font-size:12.5px; }
   .themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
   .themeCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .themeCard b { font-size:14px; margin-top:6px; } .themeCard .sub { margin:0; font-size:12px; }
   .themeCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -654,6 +655,17 @@
   .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
   @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
   @media (max-width:1100px) and (orientation:portrait) { .hdrMenu .gearBtn { width:auto; height:auto; padding:9px 16px !important; border-radius:10px; } .hdrMenu .gearBtn span { display:inline; } }
+
+  /* Data fields: big values, unit in a bottom-left corner badge that mirrors the icon badge top-right */
+  @media (min-width:900px) and (min-height:600px) {
+    .tiles .tile:not(.big) .val { font-size:clamp(42px,min(7.6vh,4.4vw),84px); margin-top:14px; letter-spacing:-.5px; }
+    .tiles .tile:not(.big) #time { font-size:clamp(34px,min(6vh,3.3vw),60px); }
+    .tiles .tile:not(.big) .label { font-size:12px; }
+    .tiles .tile:not(.big) .val small { position:absolute; left:0; bottom:0; margin:0; min-width:60px; height:38px; padding:0 14px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--text2); background:var(--hair); border-top:1px solid var(--line); border-right:1px solid var(--line); border-radius:0 16px 0 0; }
+    .tiles .tile:not(.big) .subrow > span:first-child { margin-left:72px; font-size:13px; }
+    .tiles .tile:not(.big) .subrow > span:last-child { font-size:14px; }
+    .tiles .tile:not(.big) .sub { padding-bottom:2px; }
+  }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -858,6 +870,7 @@
       <button id="btnUpload" class="primary">Upload to Strava</button>
       <button id="btnDownload">Download .tcx</button>
       <button id="btnImage">Save image</button>
+      <button id="btnKeep">Save to history</button>
       <button id="btnResume">Resume ride</button>
       <button id="btnDiscard" class="ghost-danger">Discard</button>
     </div>
@@ -937,6 +950,10 @@
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
     </div>
+  </div>
+  <div class="setSec"><div class="label">Riding</div>
+    <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
+    <label class="setRow"><input type="checkbox" id="setHrAdj"><span><b>Adjust power to hold heart rate</b><span class="sub">Only affects heart-rate workout steps. Off: power stays at the step's watts and the bpm is a guide. On: Freehub nudges your power up or down to keep you near the target bpm.</span></span></label>
   </div>
   <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
@@ -1141,6 +1158,7 @@ function updateButtons() {
   $('state').classList.toggle('wait', st === 'waiting' && !modalOpen);
   $('wkStart').disabled = !connected() || (!isFreeSel() && !ftmsControl) || wk.active || modalOpen;
   const b = document.body.dataset; b.ride = live_ ? 'on' : 'off'; b.st = st; b.conn = connected() ? '1' : '0';
+  wakeSync();
   $('state').textContent = modalOpen ? 'Finishing' : { idle:'Idle', waiting:'Start pedalling to begin', running:'Riding', paused:'Paused' }[st];
 }
 $('btnStart').onclick = start;
@@ -1160,6 +1178,7 @@ function tick() {
   s.np30.push(p); if (s.np30.length > 30) s.np30.shift();
   if (s.np30.length === 30) { const a = s.np30.reduce((x,y)=>x+y,0)/30; s.npSum4 += a**4; s.npN++; }
   history.push({ p, h }); if (history.length > 300) history.shift();
+  if (s.elapsed % 60 === 0) saveRide();                              // autosave, so a crash or reload never loses the ride
   workoutTick();
 }
 
@@ -1236,7 +1255,10 @@ $('btnResume').onclick = () => { closeModal(); resume(); };
 $('btnDiscard').onclick = () => { $('discardConfirm').style.display = 'flex'; };
 $('btnDiscardNo').onclick = () => { $('discardConfirm').style.display = 'none'; };
 $('btnDiscardYes').onclick = () => { deleteRide(); rideId = null; resetAll(); toast('Ride discarded.'); };
-$('btnDone').onclick = async () => { await saveRide(); rideId = null; resetAll(); };
+$('btnDone').onclick = $('btnKeep').onclick = async () => {
+  const id = rideId; await saveRide(); rideId = null; resetAll();
+  if (id) { await loadRides(); if (rides.some(r => r.id === id)) { $('histOverlay').classList.add('open'); openRide(id); } }   // stay on the results: open the saved ride instead of a blank screen
+};
 $('btnImage').onclick = $('btnImage2').onclick = () => saveShareImage();
 $('btnDownload').onclick = () => {
   const a = document.createElement('a');
@@ -1512,6 +1534,7 @@ function currentTarget() {
 }
 // Heart-rate steps: every 10 s nudge the ERG power toward the HR target. HR lags effort by a minute or so, so the nudges are small.
 function hrControl(st) {
+  if (!hrAdjOn()) return;                                          // default: power stays at the step's watts
   const ftp = +$('ftp').value || 200; if (wk.hrPower == null) wk.hrPower = st.from * ftp;
   if (live.hr) { wk.hrBuf.push(live.hr); if (wk.hrBuf.length > 10) wk.hrBuf.shift(); }
   if (wk.stepElapsed % 10 || wk.hrBuf.length < 5 || !((live.power || 0) > 5)) return;
@@ -1555,7 +1578,7 @@ function workoutTick() {
 }
 function nextStep() {
   wk.idx++; wk.stepElapsed = 0; wk.extra = 0; wk.hrBuf = [];
-  { const ns = wk.def.steps[wk.idx], f = +$('ftp').value || 200; wk.hrPower = ns && ns.hr ? (live.power > 5 ? Math.min(live.power, 1.1 * f) : ns.from * f) : null; }
+  { const ns = wk.def.steps[wk.idx], f = +$('ftp').value || 200; wk.hrPower = ns && ns.hr ? (hrAdjOn() && live.power > 5 ? Math.min(live.power, 1.1 * f) : ns.from * f) : null; }
   if (wk.idx >= wk.def.steps.length) {
     wk.active = false; beep(1200, 500); updateButtons(); testResult();
     writeCtl([0x00]).then(() => writeCtl([0x11, 0,0, 0,0, 40, 51])).catch(() => {});   // back to a flat free ride
@@ -1984,7 +2007,7 @@ function render() {
   $('zone').textContent = z ? `Zone ${z[0]} · ${z[1]}` : 'Zone –';
   const row = $('pTarget').parentNode; row.classList.toggle('hasTarget', !!wk.active);
   const hrStep = wk.active && wk.def.steps[wk.idx].hr, freeStep = wk.active && wk.def.steps[wk.idx].free;
-  if (hrStep) $('zone').textContent += ` · holding ♥ ${hrStep} bpm`;
+  if (hrStep) $('zone').textContent += hrAdjOn() ? ` · holding ♥ ${hrStep} bpm` : ` · aim for ♥ ${hrStep} bpm`;
   if (freeStep) $('zone').textContent += ' · free effort: you set the power';
   if (wk.active && !hrStep && !freeStep) {                       // required power on the right; arrow when you're 5 W or more off it
     const t = currentTarget(), diff = p == null ? 0 : p - t, off = p != null && session.state === 'running' && Math.abs(diff) >= 5;
@@ -2751,6 +2774,26 @@ if (window.FREEHUB_WEB) {
 loadStrava();
 
 // ---- Settings ----
+const getSet = (k, d) => { try { const v = localStorage.getItem('freehub.' + k); return v == null ? d : v === '1'; } catch { return d; } };
+const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : '0'); } catch {} };
+const wakeOn = () => getSet('wake', true), hrAdjOn = () => getSet('hrAdjust', false);
+$('setWake').checked = wakeOn(); $('setHrAdj').checked = hrAdjOn();
+$('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
+$('setHrAdj').onchange = e => putSet('hrAdjust', e.target.checked);
+// Keep the screen awake for the whole ride (and while the results are on screen). Needs the tab to stay visible.
+let wakeLock = null, wakeBusy = false;
+async function wakeSync() {
+  if (wakeBusy) return; wakeBusy = true;
+  try {
+    const want = wakeOn() && (modalOpen || (session && ['waiting', 'running', 'paused'].includes(session.state)));
+    if (want && !wakeLock && navigator.wakeLock && document.visibilityState === 'visible') {
+      const l = await navigator.wakeLock.request('screen'); wakeLock = l; l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; });
+    } else if (!want && wakeLock) { const l = wakeLock; wakeLock = null; await l.release(); }
+  } catch {}
+  wakeBusy = false;
+}
+document.addEventListener('visibilitychange', wakeSync);
+setInterval(wakeSync, 20000);
 function openSettings() { $('setOverlay').classList.add('open'); const cur = document.querySelector('.themeCard[aria-checked="true"]'); if (cur) cur.focus(); }
 function closeSettings() { $('setOverlay').classList.remove('open'); }
 $('btnSettings').onclick = openSettings; $('setClose').onclick = closeSettings;
