@@ -41,7 +41,7 @@ Run it with `node server.js` and open `http://localhost:<port>` in Chrome. Web B
 - `free` steps release ERG control (trainer returns to simulation mode) and the UI shows FREE.
 - Cadence steps use `CAD(st, lo, hi)`.
 - Tests: `ramp` (FTP = 75 percent of best 1-minute power) and `ftp20` (FTP = 95 percent of 20-minute average). `testResult()` opens an overlay with "Use X W as my FTP" / "Keep".
-- Presets include Sweet Spot, threshold, VO2, endurance, low cadence torque (`lct55`, `lct60`), plus the two FTP tests.
+- Presets include Sweet Spot, threshold, VO2, endurance, low cadence torque (`lct55`, `lct60`), plus a library block (pyramid, rolling hills, tempo, sweet spot 3×10/2×20/SST short-medium-long, over-unders, sandwich, threshold 2×20, VO2 5×3/5×4, Gorby, McCarthy, Wringer, Z6 repeats, microbursts) whose steps were built from short written descriptions and are approximate, plus the two FTP tests.
 - Session builder supports power, HR and cadence columns. Custom sessions are saved to `data/store/custom.json` (migrated from localStorage `hubrider.custom`).
 - Chart: `drawProfile(cv, t0, t1, pos, o)` canvas renderer with interval separators, watt labels inside blocks wide enough, hover tooltip (`#ptip`) via `canvas._geo`. Options: `mini`, `bare` (`cv._bare`, no axes, used over video), `o` for image rendering.
 
