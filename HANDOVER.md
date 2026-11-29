@@ -41,13 +41,13 @@ Run it with `node server.js` and open `http://localhost:<port>` in Chrome. Web B
 - `free` steps release ERG control (trainer returns to simulation mode) and the UI shows FREE.
 - Cadence steps use `CAD(st, lo, hi)`.
 - Tests: `ramp` (FTP = 75 percent of best 1-minute power) and `ftp20` (FTP = 95 percent of 20-minute average). `testResult()` opens an overlay with "Use X W as my FTP" / "Keep".
-- Presets include Sweet Spot, threshold, VO2, endurance, aerobic base (`ab60`, `ab90`, `abl`), recovery spin (`rec45`), low cadence torque (`lct55`, `lct60`), plus the two FTP tests.
+- Presets include Sweet Spot, threshold, VO2, endurance, low cadence torque (`lct55`, `lct60`), plus the two FTP tests.
 - Session builder supports power, HR and cadence columns. Custom sessions are saved to `data/store/custom.json` (migrated from localStorage `hubrider.custom`).
 - Chart: `drawProfile(cv, t0, t1, pos, o)` canvas renderer with interval separators, watt labels inside blocks wide enough, hover tooltip (`#ptip`) via `canvas._geo`. Options: `mini`, `bare` (`cv._bare`, no axes, used over video), `o` for image rendering.
 
 **History**: every finished ride is saved to `data/rides/` (record plus TCX). History overlay shows totals, a list, and a detail view with a regenerated 4:3 share image (`buildShareImage`, 1600x1200), TCX download, Strava upload, rename and delete.
 
-**Training plans**: Plan overlay with templates (4-week FTP build, 4-Week Aerobic Base, 3-week sweet spot), an active plan, per-day status, "today's session" shortcut and a plan editor. Stored in `data/store/plans.json`.
+**Training plans**: Plan overlay with templates (4-week FTP build, 3-week sweet spot), an active plan, per-day status, "today's session" shortcut and a plan editor. Stored in `data/store/plans.json`.
 
 **YouTube mode** (header button, `#ytMode`): pastes a YouTube video or playlist URL (IFrame API) and overlays glass (iOS-style, backdrop-filter) data cards vertically centred on the right: speed, power with target and arrow, HR, cadence, time, distance, workout card. Cards have the same corner-notch icons. Bar at the top fades after 3.5 s of no mouse movement. Size S/M/L, H key hides the HUD, fullscreen supported. When a workout is running, a glass strip along the bottom shows the whole session across the full width, with watt labels inside blocks, dimmed completed portion, your actual power line and a lime "you are here" marker. The cards move up to make room while the strip is visible. Queue/autoplay-next is deliberately not built yet. The phone companion has a YouTube card (paste a link, play/pause, mute, show/hide data, size, exit) using `yt-*` commands over `/api/cmd`; the dashboard handles them in `ytRemote()`. While YouTube mode is open the dashboard redraws only the bottom strip (once a second) and updates the data boxes twice a second, to keep the video smooth; a Glass: Full/Light button switches the blur off for slower machines. Embedding is blocked for some videos (error codes 101, 150, 153).
 
@@ -121,3 +121,9 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 - Canvas and SVG drawing read the same tokens through `C` (`readTheme()`), refreshed by `applyTheme()`. This covers the workout charts, route map and elevation, the summary chart, the Progress charts and the ride image (`buildShareImage`, which is also what goes to Strava).
 - The YouTube full-screen HUD and strip stay dark in every theme on purpose, because they sit on top of video.
 - The phone companion follows the theme: `snapshot()` sends `theme` and `companion.html` applies it. Its palette now matches the app (it was lime before).
+
+## Ride fixes (after the first real ride)
+- Wake Lock: the screen stays awake while a ride is waiting, running or paused, and while the results are open (`wakeSync()`). Settings has a switch (`freehub.wake`, on by default).
+- Workouts are watts-only. Heart-rate target workouts and the HR step engine were removed (the HR strap still records and displays). Old saved plans or custom sessions that name a removed session or carry an `hr` field are ignored safely.
+- The ride autosaves to History every 60 s. "Save to history" and "Done" now open the saved ride (chart, stats, insights) instead of a blank dashboard.
+- Desktop/tablet data fields: larger values, and the unit sits in a bottom-left corner badge that mirrors the icon badge (CSS only: the `<small>` unit is repositioned).

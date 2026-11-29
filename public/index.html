@@ -207,7 +207,7 @@
   .tag { font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:1px 7px; margin-left:8px; vertical-align:2px; }
   .bfield { display:block; margin:10px 0; }
   .bfield input[type=text] { width:100%; margin-top:6px; font-size:15px; padding:10px 12px; }
-  .steprows { display:grid; grid-template-columns:minmax(0,1fr) 72px 72px 72px 76px 86px auto; gap:6px; align-items:center; }
+  .steprows { display:grid; grid-template-columns:minmax(0,1fr) 72px 72px 72px 86px auto; gap:6px; align-items:center; }
   .steprows .hd { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--mute); }
   .steprows input[type=number], .steprows input[type=text] { width:100%; padding:8px 9px; font-size:14px; }
   .rowbtns { display:flex; gap:4px; }
@@ -642,6 +642,7 @@
   /* Settings */
   .gearBtn, .conn .gearBtn, header .gearBtn { width:40px; height:40px; padding:0 !important; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:50%; } .gearBtn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; } .gearBtn span { display:none; }
   .setSec { margin-top:16px; } .setSec + .setSec { margin-top:22px; }
+  .setRow { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--line); cursor:pointer; } .setRow:first-of-type { margin-top:6px; } .setRow input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--accent); } .setRow b { display:block; font-size:14px; } .setRow .sub { display:block; margin:3px 0 0; font-size:12.5px; }
   .themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
   .themeCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .themeCard b { font-size:14px; margin-top:6px; } .themeCard .sub { margin:0; font-size:12px; }
   .themeCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -654,6 +655,28 @@
   .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
   @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
   @media (max-width:1100px) and (orientation:portrait) { .hdrMenu .gearBtn { width:auto; height:auto; padding:9px 16px !important; border-radius:10px; } .hdrMenu .gearBtn span { display:inline; } }
+
+  /* Data fields: big values, unit in a bottom-left corner badge that mirrors the icon badge top-right */
+  @media (min-width:900px) and (min-height:600px) {
+    .tiles .tile:not(.big) .val { font-size:clamp(36px,min(6.2vh,4vw),76px); margin-top:8px; letter-spacing:-.5px; }
+    .tiles .tile:not(.big) #time { font-size:clamp(32px,min(5.6vh,3.2vw),58px); margin-top:12px; }
+    .tiles .tile:not(.big) .label { font-size:12px; }
+    .tiles .tile:not(.big) .val small, .tiles .tile.big .pcol:not(.ptarget) .val small { position:absolute; left:0; bottom:0; margin:0; min-width:72px; height:34px; padding:0 16px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--text2); background:var(--hair); border-top:1px solid var(--line); border-right:1px solid var(--line); border-radius:0 16px 0 0; text-transform:uppercase; }
+    .tiles .tile.big #zone { margin-left:104px; }
+    .tiles .tile:not(.big) .subrow > span:first-child { margin-left:84px; font-size:13px; }
+    .tiles .tile:not(.big) .subrow > span:last-child { font-size:14px; }
+    .tiles .tile:not(.big) .sub { padding-bottom:2px; }
+  }
+  @media (min-width:900px) and (min-height:600px) and (max-height:860px) {   /* shorter laptop screens: tighter tiles so the number clears the badge */
+    .tiles .tile:not(.big) { padding:11px 16px 10px; }
+    .tiles .tile:not(.big) .label { font-size:11px; }
+    .tiles .tile:not(.big) .val { font-size:clamp(30px,min(5vh,3.8vw),52px); margin-top:2px; }
+    .tiles .tile:not(.big) #time { font-size:clamp(28px,min(4.6vh,3vw),44px); margin-top:6px; }
+    .tiles .tile:not(.big) .val small, .tiles .tile.big .pcol:not(.ptarget) .val small { height:26px; min-width:60px; padding:0 12px; font-size:11px; border-radius:0 12px 0 0; }
+    .tiles .tile:not(.big) .subrow > span:first-child { margin-left:70px; }
+    .tiles .tile.big #zone { margin-left:84px; }
+    .tiles .tile.big .val { font-size:clamp(56px,9vh,104px); }
+  }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -797,14 +820,14 @@
 </section>
 
 <section class="tiles">
-  <div class="tile big"><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>W</small></div></div>
+  <div class="tile big"><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
       <div class="parrow" id="pArrow" aria-hidden="true"></div>
       <div class="pcol ptarget" id="pTarget"><div class="label">Target</div><div class="val" id="tgt">--<small>W</small></div></div></div>
       <div class="sub" id="zone">Zone –</div><span class="avgr" id="pavgR">avg --</span></div>
   <div class="tile"><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
   <div class="tile"><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
   <div class="tile"><div class="label">Speed</div><div class="val" id="speed">--<small>km/h</small></div><div class="sub subrow"><span></span><span id="speedAvg">avg --</span></div></div>
-  <div class="tile" id="t7"><div class="label" id="t7Label">Norm. power</div><div class="val" id="t7v">--<small id="t7u">W</small></div><div class="sub subrow"><span></span><span id="t7Sub"></span></div></div>
+  <div class="tile" id="t7"><div class="label" id="t7Label">Norm. power</div><div class="val" id="t7v">--<small id="t7u">Watts</small></div><div class="sub subrow"><span></span><span id="t7Sub"></span></div></div>
   <div class="tile"><div class="label">Distance</div><div class="val" id="dist">0.00<small>km</small></div><div class="sub subrow"><span></span><span id="kjSub">0 kJ burned</span></div></div>
   <div class="tile"><div class="label">Time</div><div class="val" id="time">0:00:00</div><div class="sub subrow"><span></span><span></span></div></div>
 </section>
@@ -858,6 +881,7 @@
       <button id="btnUpload" class="primary">Upload to Strava</button>
       <button id="btnDownload">Download .tcx</button>
       <button id="btnImage">Save image</button>
+      <button id="btnKeep">Save to history</button>
       <button id="btnResume">Resume ride</button>
       <button id="btnDiscard" class="ghost-danger">Discard</button>
     </div>
@@ -885,9 +909,9 @@
       <div class="cathead"><h2 id="bTitle">New session</h2></div>
       <label class="bfield"><span class="label">Name</span><input type="text" id="bName" maxlength="60" placeholder="e.g. Tuesday Threshold"></label>
       <label class="bfield"><span class="label">Description (optional)</span><input type="text" id="bDesc" maxlength="240" placeholder="What is this session for?"></label>
-      <div class="label" style="margin:16px 0 8px">Steps — targets are % of your FTP. Fill “to” to make a ramp, leave it empty for a flat step. Fill “Cadence” (e.g. 55-65) for a low- or high-cadence step; Freehub shows the target and tells you to speed up or slow down. Fill “Hold HR” and the app adjusts your power to keep that heart rate (From % is the starting power).</div>
+      <div class="label" style="margin:16px 0 8px">Steps — targets are % of your FTP. Fill “to” to make a ramp, leave it empty for a flat step. Fill “Cadence” (e.g. 55-65) for a low- or high-cadence step; Freehub shows the target and tells you to speed up or slow down.</div>
       <div class="steprows" id="bRows"></div>
-      <div class="mactions"><button id="bAddStep">＋ Step</button><button id="bAddIv">＋ Intervals</button><button id="bAddHr" title="The app adjusts ERG power to keep your heart rate at a target">＋ Heart-rate step</button></div>
+      <div class="mactions"><button id="bAddStep">＋ Step</button><button id="bAddIv">＋ Intervals</button></div>
       <div class="ivform" id="ivForm">
         <label>Reps<input type="number" id="ivReps" value="5" min="1" max="50"></label>
         <label>On (min)<input type="number" id="ivOnMin" value="5" min="0.25" step="0.25"></label>
@@ -937,6 +961,9 @@
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
     </div>
+  </div>
+  <div class="setSec"><div class="label">Riding</div>
+    <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
   </div>
   <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
@@ -1141,6 +1168,7 @@ function updateButtons() {
   $('state').classList.toggle('wait', st === 'waiting' && !modalOpen);
   $('wkStart').disabled = !connected() || (!isFreeSel() && !ftmsControl) || wk.active || modalOpen;
   const b = document.body.dataset; b.ride = live_ ? 'on' : 'off'; b.st = st; b.conn = connected() ? '1' : '0';
+  wakeSync();
   $('state').textContent = modalOpen ? 'Finishing' : { idle:'Idle', waiting:'Start pedalling to begin', running:'Riding', paused:'Paused' }[st];
 }
 $('btnStart').onclick = start;
@@ -1160,6 +1188,7 @@ function tick() {
   s.np30.push(p); if (s.np30.length > 30) s.np30.shift();
   if (s.np30.length === 30) { const a = s.np30.reduce((x,y)=>x+y,0)/30; s.npSum4 += a**4; s.npN++; }
   history.push({ p, h }); if (history.length > 300) history.shift();
+  if (s.elapsed % 60 === 0) saveRide();                              // autosave, so a crash or reload never loses the ride
   workoutTick();
 }
 
@@ -1236,7 +1265,10 @@ $('btnResume').onclick = () => { closeModal(); resume(); };
 $('btnDiscard').onclick = () => { $('discardConfirm').style.display = 'flex'; };
 $('btnDiscardNo').onclick = () => { $('discardConfirm').style.display = 'none'; };
 $('btnDiscardYes').onclick = () => { deleteRide(); rideId = null; resetAll(); toast('Ride discarded.'); };
-$('btnDone').onclick = async () => { await saveRide(); rideId = null; resetAll(); };
+$('btnDone').onclick = $('btnKeep').onclick = async () => {
+  const id = rideId; await saveRide(); rideId = null; resetAll();
+  if (id) { await loadRides(); if (rides.some(r => r.id === id)) { $('histOverlay').classList.add('open'); openRide(id); } }   // stay on the results: open the saved ride instead of a blank screen
+};
 $('btnImage').onclick = $('btnImage2').onclick = () => saveShareImage();
 $('btnDownload').onclick = () => {
   const a = document.createElement('a');
@@ -1271,7 +1303,6 @@ async function doUpload() {
 
 // ---------- Workouts (ERG mode) ----------
 const S = (label, mins, from, to = from) => ({ label, dur: Math.round(mins * 60), from, to });   // from/to = fraction of FTP
-const H = (label, mins, bpm, start = .6) => ({ ...S(label, mins, start), hr: bpm });   // heart-rate step: Freehub steers ERG power to hold bpm (start = first guess, fraction of FTP)
 const CAD = (st, lo, hi) => ({ ...st, cad: [lo, hi] });   // cadence guide for a step (rpm range)
 const WORKOUTS = [
   { id:'erg', name:'ERG Check (10 min)', desc:'A gentle test to confirm your Hub follows the targets: easy → steady → a short push → easy. Targets change at each beep.',
@@ -1294,14 +1325,6 @@ const WORKOUTS = [
     steps:(() => { const a=[S('Warm-up',10,.5,.7)];
       for (let set=1; set<=2; set++) { for (let r=1; r<=8; r++) { a.push(S(`Set ${set} · Hard ${r}/8`,.5,1.2), S(`Set ${set} · Easy ${r}/8`,.5,.5)); } if (set<2) a.push(S('Recovery',5,.55)); }
       a.push(S('Cool-down',5,.6,.4)); return a; })() },
-  { id:'ab60', name:'Aerobic Base 60 (HR 120)', desc:'Easy aerobic ride. After a short warm-up, Freehub adjusts your power to keep your heart rate at 120 bpm for 50 minutes. Edit the bpm in Sessions to suit your own Zone 2.',
-    steps:[ S('Warm-up',5,.45,.6), H('Aerobic · HR 120',50,120), S('Cool-down',5,.55,.4) ] },
-  { id:'ab90', name:'Aerobic Base 90 (HR 122)', desc:'A longer steady ride for building your aerobic engine. 70 minutes holding 122 bpm, with a warm-up and cool-down.',
-    steps:[ S('Warm-up',10,.45,.6), H('Aerobic · HR 122',70,122), S('Cool-down',10,.55,.4) ] },
-  { id:'abl', name:'Aerobic Ladder 80 (HR 120→128)', desc:'Three 20-minute blocks, each 4 bpm higher than the last (120, 124, 128 bpm). Stays in the aerobic zone while teaching you to hold a slightly higher effort.',
-    steps:[ S('Warm-up',10,.45,.6), H('Block 1 · HR 120',20,120), H('Block 2 · HR 124',20,124,.65), H('Block 3 · HR 128',20,128,.68), S('Cool-down',10,.55,.4) ] },
-  { id:'rec45', name:'Recovery Spin 45 (HR 110)', desc:'Very easy legs-turning ride for the day after hard work. Holds 110 bpm; stop earlier if you feel flat.',
-    steps:[ S('Warm-up',5,.4,.5), H('Recovery · HR 110',35,110,.5), S('Cool-down',5,.5,.35) ] },
   { id:'lct55', name:'Low Cadence Torque 5×5 (55–65 rpm)', desc:'Strength-endurance on the bike. Five 5-minute blocks at 80% FTP while pedalling slowly at 55–65 rpm, so every pedal stroke is heavy. Spin out at 90–100 rpm between blocks. Stay seated, keep your core tight and stop if you feel knee pain.',
     steps:(() => { const a=[S('Warm-up',10,.5,.7)]; for (let r=1; r<=5; r++) { a.push(CAD(S(`Torque ${r}/5`,5,.8),55,65)); if (r<5) a.push(CAD(S('Spin out',3,.5),90,100)); } a.push(S('Cool-down',7,.6,.4)); return a; })() },
   { id:'lct60', name:'Low Cadence Endurance 3×10 (60–70 rpm)', desc:'An easier introduction to low-cadence work: three 10-minute blocks at 70% FTP at 60–70 rpm with 4-minute spin-outs. Build up to this before the 5×5.',
@@ -1420,18 +1443,17 @@ const pct = v => Math.round(v * 100);
 function openBuilder(src, id) {
   draft = { id, name: src ? src.name : '', desc: src ? (src.desc || '') : '',
     steps: (src ? src.steps : [ { label:'Warm-up', dur:600, from:.5, to:.7 }, { label:'Main set', dur:1200, from:.9, to:.9 }, { label:'Cool-down', dur:300, from:.6, to:.4 } ])
-      .map(st => ({ label: st.label, min: +(st.dur / 60).toFixed(2), from: pct(st.from), to: st.to !== st.from ? pct(st.to) : '', hr: st.hr || '', cad: st.cad ? (st.cad[0] + '-' + st.cad[1]) : '' })) };
+      .map(st => ({ label: st.label, min: +(st.dur / 60).toFixed(2), from: pct(st.from), to: st.to !== st.from ? pct(st.to) : '', cad: st.cad ? (st.cad[0] + '-' + st.cad[1]) : '' })) };
   $('bTitle').textContent = id ? 'Edit session' : 'New session'; $('bName').value = draft.name; $('bDesc').value = draft.desc; $('bErr').textContent = ''; $('ivForm').style.display = 'none';
   showCat('build'); renderRows(); setTimeout(() => $('bName').focus(), 30);
 }
 function renderRows() {
   const last = draft.steps.length - 1;
-  $('bRows').innerHTML = ['Step name', 'Minutes', 'From %', 'To %', 'Hold HR', 'Cadence', ''].map(h => `<div class="hd">${h}</div>`).join('') + draft.steps.map((st, i) =>
+  $('bRows').innerHTML = ['Step name', 'Minutes', 'From %', 'To %', 'Cadence', ''].map(h => `<div class="hd">${h}</div>`).join('') + draft.steps.map((st, i) =>
     `<input type="text" data-i="${i}" data-k="label" value="${esc(st.label)}" maxlength="60">
      <input type="number" data-i="${i}" data-k="min" value="${st.min}" min="0.25" step="0.25">
      <input type="number" data-i="${i}" data-k="from" value="${st.from}" min="20" max="250">
      <input type="number" data-i="${i}" data-k="to" value="${st.to}" min="20" max="250" placeholder="same">
-     <input type="number" data-i="${i}" data-k="hr" value="${st.hr || ''}" min="60" max="200" placeholder="bpm">
      <input type="text" data-i="${i}" data-k="cad" value="${esc(st.cad || '')}" placeholder="rpm" title="e.g. 55-65 or 60">
      <div class="rowbtns"><button data-i="${i}" data-a="up" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button><button data-i="${i}" data-a="down" ${i === last ? 'disabled' : ''} title="Move down">↓</button><button data-i="${i}" data-a="rm" class="ghost-danger" title="Remove">✕</button></div>`).join('');
   drawDraft();
@@ -1439,12 +1461,11 @@ function renderRows() {
 function draftDef(strict) {
   const steps = []; let err = '';
   draft.steps.forEach((st, i) => {
-    const min = parseFloat(st.min), hr = parseFloat(st.hr) || 0, from = parseFloat(st.from) || (hr ? 55 : NaN), to = hr || st.to === '' || st.to == null ? from : parseFloat(st.to);
+    const min = parseFloat(st.min), from = parseFloat(st.from) || NaN, to = st.to === '' || st.to == null ? from : parseFloat(st.to);
     let cad = null; if (String(st.cad || '').trim()) { const m = String(st.cad).trim().match(/^(\d{2,3})\s*(?:[-–]\s*(\d{2,3}))?$/); const lo = m ? +m[1] : 0, hi = m ? (m[2] ? +m[2] : lo + 5) : 0, lo2 = m && !m[2] ? lo - 5 : lo;
       if (!m || lo2 < 30 || hi > 160 || lo2 > hi) { if (!err) err = `Step ${i + 1}: cadence should look like 55-65 (rpm) or a single number.`; return; } cad = [lo2, hi]; }
-    if (hr && !(hr >= 60 && hr <= 200)) { if (!err) err = `Step ${i + 1}: heart-rate target must be between 60 and 200 bpm.`; return; }
     if (!(min > 0) || !(from >= 20 && from <= 250) || !(to >= 20 && to <= 250)) { if (!err) err = `Step ${i + 1}: minutes must be above 0 and targets between 20% and 250% of FTP.`; return; }
-    steps.push({ label: (st.label || '').trim() || `Step ${i + 1}`, dur: Math.round(min * 60), from: from / 100, to: to / 100, ...(hr ? { hr } : {}), ...(cad ? { cad } : {}) });
+    steps.push({ label: (st.label || '').trim() || `Step ${i + 1}`, dur: Math.round(min * 60), from: from / 100, to: to / 100, ...(cad ? { cad } : {}) });
   });
   if (strict && !err && !steps.length) err = 'Add at least one step.';
   return { def: steps.length ? finalize({ steps }) : null, err };
@@ -1463,7 +1484,6 @@ $('bRows').addEventListener('click', e => {
 });
 const insertAt = () => { const n = draft.steps.length; return n && /cool|down/i.test(draft.steps[n - 1].label) ? n - 1 : n; };   // keep a trailing cool-down last
 $('bAddStep').onclick = () => { const l = draft.steps[draft.steps.length - 1]; draft.steps.splice(insertAt(), 0, { label:'New step', min: l ? l.min : 5, from: l ? l.from : 70, to:'' }); renderRows(); };
-$('bAddHr').onclick = () => { draft.steps.splice(insertAt(), 0, { label:'Steady HR', min: 60, from: 55, to:'', hr: 120 }); renderRows(); };
 $('bAddIv').onclick = () => { const f = $('ivForm'); f.style.display = f.style.display === 'flex' ? 'none' : 'flex'; };
 $('ivAdd').onclick = () => {
   const n = Math.max(1, Math.min(50, parseInt($('ivReps').value) || 1)), on = parseFloat($('ivOnMin').value), onP = parseFloat($('ivOnPct').value), off = parseFloat($('ivOffMin').value), offP = parseFloat($('ivOffPct').value);
@@ -1506,18 +1526,8 @@ function beep(freq = 880, ms = 140) {
 function currentTarget() {
   const st = wk.def.steps[wk.idx], ftp = +$('ftp').value || 200;
   if (st.free) return 0;
-  if (st.hr) { if (wk.hrPower == null) wk.hrPower = st.from * ftp; return Math.round(wk.hrPower); }
   const f = st.dur ? st.from + (st.to - st.from) * Math.min(1, wk.stepElapsed / st.dur) : st.from;
   return Math.round(ftp * f);
-}
-// Heart-rate steps: every 10 s nudge the ERG power toward the HR target. HR lags effort by a minute or so, so the nudges are small.
-function hrControl(st) {
-  const ftp = +$('ftp').value || 200; if (wk.hrPower == null) wk.hrPower = st.from * ftp;
-  if (live.hr) { wk.hrBuf.push(live.hr); if (wk.hrBuf.length > 10) wk.hrBuf.shift(); }
-  if (wk.stepElapsed % 10 || wk.hrBuf.length < 5 || !((live.power || 0) > 5)) return;
-  const avgHr = wk.hrBuf.reduce((a, b) => a + b, 0) / wk.hrBuf.length, err = st.hr - avgHr;
-  if (Math.abs(err) < 2) return;                                   // close enough, leave the power alone
-  wk.hrPower = Math.max(.3 * ftp, Math.min(1.1 * ftp, wk.hrPower + Math.max(-4, Math.min(4, err * .4))));
 }
 function applyTarget(force) {
   if (wk.def.steps[wk.idx].free) { if (lastTarget !== 'free') { lastTarget = 'free'; writeCtl([0x00]).then(() => writeCtl([0x11, 0,0, 0,0, 40, 51])).catch(() => {}); } return; }   // test efforts: no ERG, you set the pace
@@ -1527,8 +1537,8 @@ function applyTarget(force) {
 function wkInfo() {
   const d = wk.def, st = d.steps[wk.idx], nx = d.steps[wk.idx + 1], ftp = +$('ftp').value || 200;
   const left = stepDur() - wk.stepElapsed;
-  return { name: d.name, step: st.hr ? `${st.label} · ♥ ${st.hr} bpm` : st.cad ? `${st.label} · ${st.cad[0]}–${st.cad[1]} rpm` : st.label, target: currentTarget(), left, totalLeft: left + (d.total - d.offsets[wk.idx] - st.dur),
-           next: nx && nx.free ? `${nx.label} · free effort, you set the power · ${mmss(nx.dur)}` : nx && nx.hr ? `${nx.label} · ♥ ${nx.hr} bpm · ${mmss(nx.dur)}` : nx ? `${nx.label}${nx.cad ? ` · ${nx.cad[0]}–${nx.cad[1]} rpm` : ''} · ${Math.round(ftp * nx.from)}${nx.to !== nx.from ? '→' + Math.round(ftp * nx.to) : ''} W · ${mmss(nx.dur)}` : 'Finish' };
+  return { name: d.name, step: st.cad ? `${st.label} · ${st.cad[0]}–${st.cad[1]} rpm` : st.label, target: currentTarget(), left, totalLeft: left + (d.total - d.offsets[wk.idx] - st.dur),
+           next: nx && nx.free ? `${nx.label} · free effort, you set the power · ${mmss(nx.dur)}` : nx ? `${nx.label}${nx.cad ? ` · ${nx.cad[0]}–${nx.cad[1]} rpm` : ''} · ${Math.round(ftp * nx.from)}${nx.to !== nx.from ? '→' + Math.round(ftp * nx.to) : ''} W · ${mmss(nx.dur)}` : 'Finish' };
 }
 async function startWorkout() {
   if (wk.active || modalOpen) return;
@@ -1538,7 +1548,7 @@ async function startWorkout() {
   const def = WORKOUTS.find(w => w.id === $('wkSel').value);
   if (session.state === 'idle') start(); else if (session.state === 'paused') resume();   // 'waiting' / 'running': keep going
   session.workoutName = def.name; session.workoutDef = def;
-  wk = { active:true, def, idx:0, stepElapsed:0, extra:0, actual:[], tickAt:performance.now(), hrPower:null, hrBuf:[] }; lastTarget = null;
+  wk = { active:true, def, idx:0, stepElapsed:0, extra:0, actual:[], tickAt:performance.now() }; lastTarget = null;
   try { actx = actx || new AudioContext(); actx.resume(); } catch {}
   beep(1040, 260); updateButtons(); pushState();
   await writeCtl([0x00]).catch(() => {}); await writeCtl([0x07]).catch(() => {});   // take control, then start, then set the first target
@@ -1549,13 +1559,11 @@ function workoutTick() {
   wk.stepElapsed++; wk.tickAt = performance.now();
   const st = wk.def.steps[wk.idx];
   wk.actual.push({ x: wk.def.offsets[wk.idx] + Math.min(wk.stepElapsed, st.dur), p: live.power ?? 0 });
-  if (st.hr) hrControl(st);
   const left = stepDur() - wk.stepElapsed;
   if (left <= 0) nextStep(); else { if (left <= 3) beep(660, 90); applyTarget(); }
 }
 function nextStep() {
-  wk.idx++; wk.stepElapsed = 0; wk.extra = 0; wk.hrBuf = [];
-  { const ns = wk.def.steps[wk.idx], f = +$('ftp').value || 200; wk.hrPower = ns && ns.hr ? (live.power > 5 ? Math.min(live.power, 1.1 * f) : ns.from * f) : null; }
+  wk.idx++; wk.stepElapsed = 0; wk.extra = 0;
   if (wk.idx >= wk.def.steps.length) {
     wk.active = false; beep(1200, 500); updateButtons(); testResult();
     writeCtl([0x00]).then(() => writeCtl([0x11, 0,0, 0,0, 40, 51])).catch(() => {});   // back to a flat free ride
@@ -1664,7 +1672,7 @@ document.addEventListener('mousemove', e => {
   ptip.style.setProperty('--zc', st.free ? '' : ZONES[zi][3]);
   ptip.innerHTML = `<div class="zb${zi === 3 && !st.free ? ' dk' : ''}">${st.free ? 'Free' : 'Zone ' + (zi + 1)}</div><div class="ph">${esc(lab)}</div><div class="pv">` + (st.free ? `<span class="pw" style="font-size:20px">Free effort</span>` : `<span class="pw">${a === b ? a : a + '→' + b}<small>W</small></span><span class="pp">${pct}</span>`) + `</div>`
     + row('Time', `${mmss(d.offsets[i])} – ${mmss(d.offsets[i] + st.dur)}`) + row('Length', mmss(st.dur))
-    + (st.hr ? row('Heart rate', `♥ ${st.hr} bpm`) : '') + (st.cad ? row('Cadence', `${st.cad[0]}–${st.cad[1]} rpm`) : '');
+    + (st.cad ? row('Cadence', `${st.cad[0]}–${st.cad[1]} rpm`) : '');
   ptip.style.display = 'block'; const w = ptip.offsetWidth; ptip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px'; ptip.style.top = (e.clientY + 16) + 'px';
 });
 function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual,sc} for rendering to an image
@@ -1701,8 +1709,7 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
     const showW = !mini && !st.free && Math.min(x1, W - padR) - Math.max(x0, padL) > (ramp ? 100 : 40) * sc && Y(0) - (ramp ? Math.max(y0, y1) : Math.min(y0, y1)) > 26 * sc, yTop = ramp ? Math.max(y0, y1) : Math.min(y0, y1), yOff = showW ? 17 * sc : 0;
     if (showW) { const f = g.font; g.font = `700 ${12 * sc}px Nunito, -apple-system, Helvetica, Arial, sans-serif`; g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(wTxt, cx, yTop + 6 * sc); g.font = f; }
     if (st.free && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('free effort', (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
-    if (st.cad && !st.hr && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`${st.cad[0]}–${st.cad[1]} rpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
-    if (st.hr && !mini && x1 - x0 > 50 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`♥ ${st.hr} bpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
+    if (st.cad && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`${st.cad[0]}–${st.cad[1]} rpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
   });
   if (!o && wk.active) { g.fillStyle = bare ? 'rgba(11,11,25,.66)' : C.dim; g.fillRect(padL, padT, Math.max(0, X(pos) - padL), ph); }   // dim what's done
   g.restore();
@@ -1845,7 +1852,7 @@ let t7Mode = '';
 function renderRouteBits() {
   const s = session, on = rtLive(), isRoute = $('mainTile').dataset.view === 'route';
   if ((on ? 'c' : 'n') !== t7Mode) {
-    t7Mode = on ? 'c' : 'n'; $('t7Label').textContent = on ? 'Climbed' : 'Norm. power'; $('t7u').textContent = on ? 'm' : 'W';
+    t7Mode = on ? 'c' : 'n'; $('t7Label').textContent = on ? 'Climbed' : 'Norm. power'; $('t7u').textContent = on ? 'm' : 'Watts';
     const ic = on ? RT_ICONS.climbed : RT_ICONS.np, b = $('t7').querySelector('.tbadge'); if (b) { b.style.setProperty('--ic', ic[0]); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[1]}</svg>`; }
   }
   if (on) { $('t7v').firstChild.nodeValue = Math.round(gainAt(rt.pos)); rset('t7Sub', rt.hasEle ? `of ${Math.round(rt.climb)} m` : 'no elevation'); rset('kjSub', `of ${(rt.total / 1000).toFixed(1)} km`); }
@@ -1983,10 +1990,9 @@ function render() {
   $('power').firstChild.nodeValue = p ?? '--'; $('power').style.color = z ? z[2] : '';
   $('zone').textContent = z ? `Zone ${z[0]} · ${z[1]}` : 'Zone –';
   const row = $('pTarget').parentNode; row.classList.toggle('hasTarget', !!wk.active);
-  const hrStep = wk.active && wk.def.steps[wk.idx].hr, freeStep = wk.active && wk.def.steps[wk.idx].free;
-  if (hrStep) $('zone').textContent += ` · holding ♥ ${hrStep} bpm`;
+  const freeStep = wk.active && wk.def.steps[wk.idx].free;
   if (freeStep) $('zone').textContent += ' · free effort: you set the power';
-  if (wk.active && !hrStep && !freeStep) {                       // required power on the right; arrow when you're 5 W or more off it
+  if (wk.active && !freeStep) {                       // required power on the right; arrow when you're 5 W or more off it
     const t = currentTarget(), diff = p == null ? 0 : p - t, off = p != null && session.state === 'running' && Math.abs(diff) >= 5;
     $('tgt').firstChild.nodeValue = t; $('tgt').classList.toggle('hit', p != null && !off);
     const up = off && diff < 0, key = off ? (up ? 'up' : 'down') : '';
@@ -2315,8 +2321,6 @@ $('btnProg').onclick = openProgress;
 const TEMPLATES = [
   { id:'t-ftp4', name:'4-Week FTP Builder', desc:'Three indoor sessions a week: an ERG check to start, sweet spot to build, and a 30/30 session for top-end. Week 4 eases off.', weeks:4,
     days:[ [null,'erg',null,'ss',null,null,'ss30'], [null,'3030',null,'ss',null,null,'ss30'], [null,'3030',null,'ss30',null,null,'kos'], [null,'erg',null,'3030',null,null,null] ] },
-  { id:'t-base4', name:'4-Week Aerobic Base (Bike)', desc:'Three easy heart-rate rides a week, building duration and finishing with a lighter recovery week. Adjust the days to fit around your runs.', weeks:4,
-    days:[ [null,'ab60',null,'ab60',null,null,'ab90'], [null,'ab60',null,'abl',null,null,'ab90'], [null,'ab90',null,'abl',null,null,'ab90'], [null,'rec45',null,'ab60',null,null,'ab60'] ] },
   { id:'t-hybrid8', name:'8-Week Hybrid Cycling Plan (Mon & Wed)', desc:'Two bike sessions a week, Mondays and Wednesdays, to sit alongside your running. Weeks 1–3 build sweet spot and aerobic base, week 4 absorbs, weeks 5–7 extend FTP with some VO2, and week 8 tapers and retests FTP.', weeks:8,
     days:[ ['hy1m',null,'hy1w',null,null,null,null], ['hy2m',null,'hy2w',null,null,null,null], ['hy3m',null,'hy3w',null,null,null,null], ['hy4m',null,'hy4w',null,null,null,null],
            ['hy5m',null,'hy5w',null,null,null,null], ['hy6m',null,'hy6w',null,null,null,null], ['hy7m',null,'hy7w',null,null,null,null], ['hy8m',null,'hy8w',null,null,null,null] ] },
@@ -2751,6 +2755,25 @@ if (window.FREEHUB_WEB) {
 loadStrava();
 
 // ---- Settings ----
+const getSet = (k, d) => { try { const v = localStorage.getItem('freehub.' + k); return v == null ? d : v === '1'; } catch { return d; } };
+const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : '0'); } catch {} };
+const wakeOn = () => getSet('wake', true);
+$('setWake').checked = wakeOn();
+$('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
+// Keep the screen awake for the whole ride (and while the results are on screen). Needs the tab to stay visible.
+let wakeLock = null, wakeBusy = false;
+async function wakeSync() {
+  if (wakeBusy) return; wakeBusy = true;
+  try {
+    const want = wakeOn() && (modalOpen || (session && ['waiting', 'running', 'paused'].includes(session.state)));
+    if (want && !wakeLock && navigator.wakeLock && document.visibilityState === 'visible') {
+      const l = await navigator.wakeLock.request('screen'); wakeLock = l; l.addEventListener('release', () => { if (wakeLock === l) wakeLock = null; });
+    } else if (!want && wakeLock) { const l = wakeLock; wakeLock = null; await l.release(); }
+  } catch {}
+  wakeBusy = false;
+}
+document.addEventListener('visibilitychange', wakeSync);
+setInterval(wakeSync, 20000);
 function openSettings() { $('setOverlay').classList.add('open'); const cur = document.querySelector('.themeCard[aria-checked="true"]'); if (cur) cur.focus(); }
 function closeSettings() { $('setOverlay').classList.remove('open'); }
 $('btnSettings').onclick = openSettings; $('setClose').onclick = closeSettings;
