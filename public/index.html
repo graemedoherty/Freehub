@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://graemedoherty.github.io/Freehub/images/share.png?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b3fd6">
-<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : '#0a0a0a'; } } catch (e) {}</script>
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   /* Colour tokens. Violet is the default; Light and Minimal dark override them at the end of this block. */
   :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
@@ -47,6 +47,17 @@
     --tilefilter:grayscale(1) invert(1) brightness(.6) contrast(1.05); --tiletint:rgba(10,10,10,.4);
     --ftp:#ffffff; --pos:#ffffff; --pline:#f5f5f5; --dim:rgba(10,10,10,.68); --dimbar:rgba(10,10,10,.96);
     --dangerBg:#1d1111; --dangerLine:#4a2323; --warnBg:#1f1a10; --warnLine:#4d4020; --warnText:#e8d3a0; --strava-text:#ff8a4d; --ic-force:#b5b5b5; --is-light:1; }
+  :root[data-theme="dusk"] {
+    --bg:#262a5e; --card:#30367a; --card2:#383f88; --line:#454c9c; --line2:#565eb0; --grid:#3d4494; --text:#f2f3ff; --text2:#d0d3f6; --mute:#949ad2;
+    --accent:#8e96f2; --accent2:#5f68cf; --accent-lt:#a3aaf9; --tint:rgba(142,150,242,.14); --fill:rgba(122,130,228,.32); --glow:rgba(132,140,242,.5);
+    --blue:#6fb3ff; --pink:#ff6b7a; --good:#3fdc8a; --amber:#ffc65a; --bad:#ff7b86; --hr:#ff8a9b; --grad:linear-gradient(135deg,#5f68cf,#8a92ee); --on-accent:#fff;
+    --hair:rgba(255,255,255,.06); --dot:#5a63b5; --scrim:rgba(14,16,50,.8); --shadow:rgba(8,10,44,.62); --glass:rgba(42,47,106,.9); --glass2:rgba(42,47,106,.95);
+    --toast:#3c4392; --toast-text:#f2f3ff; --map:#2a2f68; --mapedge:#1b1e4c; --mapgrid:rgba(150,158,244,.2); --mix:38,43,98;
+    --tilefilter:invert(1) hue-rotate(215deg) saturate(.5) brightness(.75) contrast(1.05); --tiletint:rgba(38,42,94,.42);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f2f6fc; --dim:rgba(38,42,94,.68); --dimbar:rgba(32,36,84,.96);
+    --dangerBg:#3a2048; --dangerLine:#6d3a74; --warnBg:#3d3560; --warnLine:#7d6d3a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
+  :root[data-theme="dusk"] body { background:radial-gradient(1200px 700px at 85% -10%,#4a52a6 0%,transparent 60%),linear-gradient(160deg,#2c316c,#222658); background-attachment:fixed; }
+  :root[data-theme="dusk"] .tile, :root[data-theme="dusk"] .modal { box-shadow:0 14px 30px -14px rgba(8,10,44,.75), inset 0 1px 0 rgba(255,255,255,.06); border-color:transparent; }
   * { box-sizing:border-box; }
   @font-face { font-family:'Nunito'; src:url(fonts/nunito.woff2) format('woff2'); font-weight:200 1000; font-style:normal; font-display:swap; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:Nunito,ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif; }
@@ -652,6 +663,7 @@
   .tp-btn { position:absolute; left:8%; right:8%; bottom:8%; height:15%; border-radius:99px; background:var(--pacc); }
   .themeCard[data-theme="violet"] { --pbg:#0b0b19; --pcard:#14142a; --pline:#2a2a4a; --pacc:linear-gradient(135deg,#7b5cff,#a27bff); }
   .themeCard[data-theme="light"] { --pbg:#f3f2fa; --pcard:#ffffff; --pline:#dedcee; --pacc:linear-gradient(135deg,#6a4cf0,#8b6cff); }
+  .themeCard[data-theme="dusk"] { --pbg:#262a5e; --pcard:#30367a; --pline:#454c9c; --pacc:linear-gradient(135deg,#5f68cf,#8a92ee); }
   .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
   @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
   @media (max-width:1100px) and (orientation:portrait) { .hdrMenu .gearBtn { width:auto; height:auto; padding:9px 16px !important; border-radius:10px; } .hdrMenu .gearBtn span { display:inline; } }
@@ -960,6 +972,7 @@
       <button type="button" class="themeCard" role="radio" aria-checked="true" data-theme="violet"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Violet</b><span class="sub">Dark with purple accents</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="dusk"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Dusk</b><span class="sub">Soft indigo, glowing cards</span></button>
     </div>
   </div>
   <div class="setSec"><div class="label">Riding</div>
@@ -1673,7 +1686,7 @@ function updateWorkoutUi() {
   $('wkNext').textContent = (hardNext && i.left <= 15 ? '⚡ Get ready — ' : '') + i.next;
 }
 // ---- Themes: CSS variables drive the page; C mirrors them for canvas and SVG drawing ----
-const THEME_IDS = ['violet', 'light', 'mono'];
+const THEME_IDS = ['violet', 'light', 'mono', 'dusk'];
 let C = {};
 function readTheme() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
@@ -1686,7 +1699,7 @@ function applyTheme(id, save) {
   if (!THEME_IDS.includes(id)) id = 'violet';
   document.documentElement.dataset.theme = id;
   if (save !== false) try { localStorage.setItem('freehub.theme', id); } catch {}
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a' }[id];
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e' }[id];
   readTheme(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; }
   document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
   try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
