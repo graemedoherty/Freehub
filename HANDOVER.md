@@ -131,3 +131,5 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 **Zwift .zwo import**: "Import .zwo" in the Session catalogue header (`parseZwo`/`zwoImportFile`). Supports Warmup, Cooldown, Ramp, SteadyState, IntervalsT, FreeRide and MaxEffort (both become free-mode steps), plus Cadence. Text events and unknown tags are skipped (the toast names them). The workout is saved straight to your custom sessions.
 
 **Dusk theme**: fourth theme (`data-theme="dusk"`), soft indigo with periwinkle accents and glowing cards, inspired by a dashboard reference. Tokens live beside the others in `index.html` and `companion.html`; `THEME_IDS`, the head script, the theme-color map and the Settings card all list it.
+
+**Ember theme**: fifth theme (`data-theme="ember"`), dark grey with red accents and a red gradient Power tile, inspired by a radio-app reference. Same token pattern as Dusk, in `index.html` and `companion.html`.
