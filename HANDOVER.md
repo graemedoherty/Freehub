@@ -41,7 +41,7 @@ Run it with `node server.js` and open `http://localhost:<port>` in Chrome. Web B
 - `free` steps release ERG control (trainer returns to simulation mode) and the UI shows FREE.
 - Cadence steps use `CAD(st, lo, hi)`.
 - Tests: `ramp` (FTP = 75 percent of best 1-minute power) and `ftp20` (FTP = 95 percent of 20-minute average). `testResult()` opens an overlay with "Use X W as my FTP" / "Keep".
-- Presets include Sweet Spot, threshold, VO2, endurance, low cadence torque (`lct55`, `lct60`), plus the two FTP tests.
+- Presets include Sweet Spot, threshold, VO2, endurance, low cadence torque (`lct55`, `lct60`), plus a library block (pyramid, rolling hills, tempo, sweet spot 3×10/2×20/SST short-medium-long, over-unders, sandwich, threshold 2×20, VO2 5×3/5×4, Gorby, McCarthy, Wringer, Z6 repeats, microbursts) whose steps were built from short written descriptions and are approximate, plus the two FTP tests.
 - Session builder supports power, HR and cadence columns. Custom sessions are saved to `data/store/custom.json` (migrated from localStorage `hubrider.custom`).
 - Chart: `drawProfile(cv, t0, t1, pos, o)` canvas renderer with interval separators, watt labels inside blocks wide enough, hover tooltip (`#ptip`) via `canvas._geo`. Options: `mini`, `bare` (`cv._bare`, no axes, used over video), `o` for image rendering.
 
@@ -127,3 +127,5 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 - Workouts are watts-only. Heart-rate target workouts and the HR step engine were removed (the HR strap still records and displays). Old saved plans or custom sessions that name a removed session or carry an `hr` field are ignored safely.
 - The ride autosaves to History every 60 s. "Save to history" and "Done" now open the saved ride (chart, stats, insights) instead of a blank dashboard.
 - Desktop/tablet data fields: larger values, and the unit sits in a bottom-left corner badge that mirrors the icon badge (CSS only: the `<small>` unit is repositioned).
+
+**Zwift .zwo import**: "Import .zwo" in the Session catalogue header (`parseZwo`/`zwoImportFile`). Supports Warmup, Cooldown, Ramp, SteadyState, IntervalsT, FreeRide and MaxEffort (both become free-mode steps), plus Cadence. Text events and unknown tags are skipped (the toast names them). The workout is saved straight to your custom sessions.
