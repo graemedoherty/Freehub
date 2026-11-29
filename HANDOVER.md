@@ -121,3 +121,9 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 - Canvas and SVG drawing read the same tokens through `C` (`readTheme()`), refreshed by `applyTheme()`. This covers the workout charts, route map and elevation, the summary chart, the Progress charts and the ride image (`buildShareImage`, which is also what goes to Strava).
 - The YouTube full-screen HUD and strip stay dark in every theme on purpose, because they sit on top of video.
 - The phone companion follows the theme: `snapshot()` sends `theme` and `companion.html` applies it. Its palette now matches the app (it was lime before).
+
+## Ride fixes (after the first real ride)
+- Wake Lock: the screen stays awake while a ride is waiting, running or paused, and while the results are open (`wakeSync()`). Settings has a switch (`freehub.wake`, on by default).
+- Heart-rate workout steps now hold steady watts by default. The old "nudge the power to hold the bpm" behaviour is now opt-in (Settings, `freehub.hrAdjust`).
+- The ride autosaves to History every 60 s. "Save to history" and "Done" now open the saved ride (chart, stats, insights) instead of a blank dashboard.
+- Desktop/tablet data fields: larger values, and the unit sits in a bottom-left corner badge that mirrors the icon badge (CSS only: the `<small>` unit is repositioned).
