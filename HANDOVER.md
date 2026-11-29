@@ -127,3 +127,5 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 - Workouts are watts-only. Heart-rate target workouts and the HR step engine were removed (the HR strap still records and displays). Old saved plans or custom sessions that name a removed session or carry an `hr` field are ignored safely.
 - The ride autosaves to History every 60 s. "Save to history" and "Done" now open the saved ride (chart, stats, insights) instead of a blank dashboard.
 - Desktop/tablet data fields: larger values, and the unit sits in a bottom-left corner badge that mirrors the icon badge (CSS only: the `<small>` unit is repositioned).
+
+**Zwift .zwo import**: "Import .zwo" in the Session catalogue header (`parseZwo`/`zwoImportFile`). Supports Warmup, Cooldown, Ramp, SteadyState, IntervalsT, FreeRide and MaxEffort (both become free-mode steps), plus Cadence. Text events and unknown tags are skipped (the toast names them). The workout is saved straight to your custom sessions.

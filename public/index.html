@@ -901,7 +901,7 @@
 <div class="overlay" id="catOverlay">
   <div class="modal cat-modal" role="dialog" aria-modal="true" aria-label="Session catalogue">
     <div id="catList">
-      <div class="cathead"><h2>Session catalogue</h2><button id="catNew" class="primary">＋ New session</button><button id="catClose">Close</button></div>
+      <div class="cathead"><h2>Session catalogue</h2><button id="catNew" class="primary">＋ New session</button><button id="catZwo" title="Import a Zwift .zwo workout file">Import .zwo</button><input type="file" id="zwoFile" accept=".zwo,text/xml,application/xml" hidden><button id="catClose">Close</button></div>
       <div class="sub" id="catNote" style="margin:-6px 0 14px"></div>
       <div class="catgrid" id="catGrid"></div>
     </div>
@@ -1507,6 +1507,47 @@ $('bSave').onclick = () => {
   updateWorkoutUi(); showCat('list'); renderCatalogue(); toast(`Saved “${name}”.`, 2500);
 };
 $('catNew').onclick = () => openBuilder(null, null);
+// ---------- Import a Zwift .zwo workout ----------
+function parseZwo(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/xml');
+  if (doc.getElementsByTagName('parsererror').length || !doc.getElementsByTagName('workout')[0]) throw new Error('That doesn’t look like a .zwo workout file.');
+  const tx = n => { const e = doc.getElementsByTagName(n)[0]; return e ? (e.textContent || '').trim() : ''; };
+  const num = (el, k) => { const v = parseFloat(el.getAttribute(k)); return isFinite(v) ? v : NaN; };
+  const fr = v => v > 3 ? v / 100 : v;                       // power is a fraction of FTP (0.75); tolerate 75
+  const steps = [], skipped = new Set();
+  const cadOf = el => { const c = num(el, 'Cadence'); return c >= 35 && c <= 150 ? { cad: [Math.max(30, Math.round(c) - 5), Math.round(c) + 5] } : {}; };
+  const add = (label, sec, from, to, extra) => { if (sec > 0 && from > 0 && to > 0) steps.push({ label, dur: Math.round(sec), from: +fr(from).toFixed(3), to: +fr(to).toFixed(3), ...extra }); };
+  for (const el of [...doc.getElementsByTagName('workout')[0].children]) {
+    const t = el.tagName, d = num(el, 'Duration'), nm = n => el.getAttribute('label') || n;
+    if (t === 'Warmup') add(nm('Warm-up'), d, num(el, 'PowerLow') || .5, num(el, 'PowerHigh') || .75, cadOf(el));
+    else if (t === 'Cooldown') add(nm('Cool-down'), d, num(el, 'PowerLow') || .6, num(el, 'PowerHigh') || .4, cadOf(el));
+    else if (t === 'Ramp') add(nm('Ramp'), d, num(el, 'PowerLow'), num(el, 'PowerHigh'), cadOf(el));
+    else if (t === 'SteadyState') add(nm('Steady'), d, num(el, 'Power'), num(el, 'Power'), cadOf(el));
+    else if (t === 'FreeRide' || t === 'MaxEffort') add(t === 'FreeRide' ? 'Free ride' : 'Max effort', d, .6, .6, { free: true });
+    else if (t === 'IntervalsT') {
+      const n = Math.min(Math.max(Math.round(num(el, 'Repeat')) || 1, 1), 100), on = num(el, 'OnDuration'), off = num(el, 'OffDuration'), po = num(el, 'OnPower'), pf = num(el, 'OffPower');
+      for (let i = 1; i <= n; i++) { add(`Interval ${i}/${n}`, on, po, po, cadOf(el)); if (off > 0) add(`Recover ${i}/${n}`, off, pf || .5, pf || .5); }
+    } else skipped.add(t);
+  }
+  if (!steps.length) throw new Error('No usable steps were found in that .zwo file.');
+  if (steps.length > 600) throw new Error('That workout has too many steps.');
+  return { name: tx('name'), desc: [tx('description'), tx('author') ? 'By ' + tx('author') + '.' : ''].filter(Boolean).join(' '), steps, skipped: [...skipped] };
+}
+async function zwoImportFile(file) {
+  if (!file) return;
+  try {
+    if (file.size > 1e6) throw new Error('That file is too big to be a .zwo workout.');
+    const z = parseZwo(await file.text()), name = (z.name || file.name.replace(/\.zwo$/i, '')).slice(0, 80) || 'Imported workout';
+    const id = 'c' + Date.now().toString(36);
+    WORKOUTS.push(finalize({ id, name, desc: z.desc.slice(0, 600), steps: z.steps })); saveCustom();
+    refreshSelect(wk.active ? $('wkSel').value : id); try { localStorage.setItem('hubrider.sel', $('wkSel').value); } catch {}
+    updateWorkoutUi(); showCat('list'); renderCatalogue();
+    toast(`Imported “${name}” (${Math.round(WORKOUTS[WORKOUTS.length - 1].total / 60)} min).` + (z.skipped.length ? ` Skipped unsupported items: ${z.skipped.join(', ')}.` : ''), 5000);
+  } catch (e) { toast(e.message || 'Could not read that .zwo file.', 6000); }
+}
+$('catZwo').onclick = () => $('zwoFile').click();
+$('zwoFile').onchange = e => { zwoImportFile(e.target.files[0]); e.target.value = ''; };
+
 
 try { const v = localStorage.getItem('hubrider.ftp'); if (v) $('ftp').value = v; } catch {}
 $('ftp').addEventListener('input', () => { if (wk.active) applyTarget(true); });
