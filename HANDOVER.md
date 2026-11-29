@@ -114,3 +114,10 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 - "Free ride (no plan)" is the first option in the workout picker (`__free`); Start runs `start()` instead of `startWorkout()`. "Connect Zwift Hub" replaces Start until a trainer is connected.
 - No page scrolling: `main.app` fills the viewport minus `--hdr` and `--bar` (bottom bar). The averages, ERG target, free-ride switch, weight and speed source moved into the "Ride details" sheet (header button `#btnMore`, `#moreSheet`).
 - Colours: violet accent, power zones follow a 7-zone-style palette (grey, blue, green, yellow, orange, red, purple; Z6 purple above 146%).
+
+## Settings and themes
+- Gear button in the header opens Settings (`#setOverlay`). The first section is the theme picker: Violet (default), Light, Minimal dark. The choice is saved in localStorage `freehub.theme` and applied by a small inline script before first paint.
+- All colours are CSS variables in the `:root` block in `index.html`; `:root[data-theme="light"]` and `[data-theme="mono"]` override them. Do not add hard-coded colours to the UI. Use a token, or add one to all three blocks.
+- Canvas and SVG drawing read the same tokens through `C` (`readTheme()`), refreshed by `applyTheme()`. This covers the workout charts, route map and elevation, the summary chart, the Progress charts and the ride image (`buildShareImage`, which is also what goes to Strava).
+- The YouTube full-screen HUD and strip stay dark in every theme on purpose, because they sit on top of video.
+- The phone companion follows the theme: `snapshot()` sends `theme` and `companion.html` applies it. Its palette now matches the app (it was lime before).

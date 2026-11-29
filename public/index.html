@@ -18,8 +18,35 @@
 <meta name="twitter:image" content="https://graemedoherty.github.io/Freehub/images/share.png?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b3fd6">
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
-  :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --text:#f4f3fb; --mute:#9a98b8; --accent:#9b7bff; --accent2:#6a4cf0; --blue:#4da3ff; --pink:#ff5d73; --good:#3ddc97; --amber:#ffc247; --grad:linear-gradient(135deg,#7b5cff,#a27bff); }
+  /* Colour tokens. Violet is the default; Light and Minimal dark override them at the end of this block. */
+  :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
+    --accent:#9b7bff; --accent2:#6a4cf0; --accent-lt:#a98bff; --tint:rgba(139,100,255,.12); --fill:rgba(139,100,255,.24); --glow:rgba(139,100,255,.55);
+    --blue:#4da3ff; --pink:#ff5d73; --good:#3ddc97; --amber:#ffc247; --bad:#ff8a9b; --hr:#ff8fa3; --grad:linear-gradient(135deg,#7b5cff,#a27bff); --on-accent:#fff;
+    --hair:rgba(255,255,255,.055); --dot:#35527a; --scrim:rgba(4,10,20,.78); --shadow:rgba(0,0,0,.6); --glass:rgba(20,20,42,.88); --glass2:rgba(20,20,42,.92);
+    --toast:#222244; --toast-text:#f4f3fb; --map:#0e0e20; --mapedge:#07071a; --mapgrid:rgba(31,52,83,.35); --mix:15,28,49;
+    --tilefilter:invert(1) hue-rotate(200deg) saturate(.45) brightness(.72) contrast(1.05); --tiletint:rgba(11,11,25,.38);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f2f6fc; --dim:rgba(11,11,25,.66); --dimbar:rgba(11,11,25,.96);
+    --dangerBg:#2a1119; --dangerLine:#5b2230; --warnBg:#3a2a10; --warnLine:#7a5a1a; --warnText:#ffd9a0; --strava-text:#ff8a4d; --ic-force:initial; --is-light:0; }
+  :root[data-theme="light"] { color-scheme:light;
+    --bg:#f3f2fa; --card:#ffffff; --card2:#f8f7fe; --line:#dedcee; --line2:#cdcae4; --grid:#e8e6f4; --text:#1c1a33; --text2:#4a4868; --mute:#6f6d8c;
+    --accent:#6a4cf0; --accent2:#5439d6; --accent-lt:#6a4cf0; --tint:rgba(106,76,240,.09); --fill:rgba(106,76,240,.16); --glow:rgba(106,76,240,.3);
+    --blue:#2f7fe0; --pink:#e0405a; --good:#12865a; --amber:#b87a00; --bad:#d3304a; --hr:#e0405a; --grad:linear-gradient(135deg,#6a4cf0,#8b6cff); --on-accent:#fff;
+    --hair:rgba(40,30,90,.05); --dot:#b9b6d2; --scrim:rgba(28,26,51,.42); --shadow:rgba(40,30,90,.22); --glass:rgba(255,255,255,.92); --glass2:rgba(255,255,255,.95);
+    --toast:#2a2848; --toast-text:#ffffff; --map:#e9e8f5; --mapedge:#ffffff; --mapgrid:rgba(106,76,240,.1); --mix:255,255,255;
+    --tilefilter:saturate(.55) brightness(1.03); --tiletint:rgba(255,255,255,.14);
+    --ftp:#1c1a33; --pos:#1c1a33; --pline:#1c1a33; --dim:rgba(243,242,250,.72); --dimbar:rgba(243,242,250,.96);
+    --dangerBg:#fdecef; --dangerLine:#f1b5c0; --warnBg:#fff4d6; --warnLine:#e3bf62; --warnText:#6b4a00; --strava-text:#c23d00; --ic-force:initial; --is-light:1; }
+  :root[data-theme="mono"] {
+    --bg:#0a0a0a; --card:#121212; --card2:#181818; --line:#262626; --line2:#333333; --grid:#1b1b1b; --text:#ededed; --text2:#bdbdbd; --mute:#858585;
+    --accent:#e6e6e6; --accent2:#ffffff; --accent-lt:#f2f2f2; --tint:rgba(255,255,255,.07); --fill:rgba(255,255,255,.13); --glow:rgba(255,255,255,.22);
+    --blue:#8fb2d6; --pink:#e07a8a; --good:#5ec896; --amber:#d9b25a; --bad:#ff8c8c; --hr:#e07a8a; --grad:linear-gradient(135deg,#f4f4f4,#d4d4d4); --on-accent:#0a0a0a;
+    --hair:rgba(255,255,255,.04); --dot:#3a3a3a; --scrim:rgba(0,0,0,.72); --shadow:rgba(0,0,0,.7); --glass:rgba(18,18,18,.9); --glass2:rgba(18,18,18,.94);
+    --toast:#222222; --toast-text:#ededed; --map:#0d0d0d; --mapedge:#000000; --mapgrid:rgba(255,255,255,.05); --mix:15,15,15;
+    --tilefilter:grayscale(1) invert(1) brightness(.6) contrast(1.05); --tiletint:rgba(10,10,10,.4);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f5f5f5; --dim:rgba(10,10,10,.68); --dimbar:rgba(10,10,10,.96);
+    --dangerBg:#1d1111; --dangerLine:#4a2323; --warnBg:#1f1a10; --warnLine:#4d4020; --warnText:#e8d3a0; --strava-text:#ff8a4d; --ic-force:#b5b5b5; --is-light:1; }
   * { box-sizing:border-box; }
   @font-face { font-family:'Nunito'; src:url(fonts/nunito.woff2) format('woff2'); font-weight:200 1000; font-style:normal; font-display:swap; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:Nunito,ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif; }
@@ -28,15 +55,15 @@
   .conn { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .pill { font-size:12px; color:var(--mute); padding:6px 10px; border:1px solid var(--line); border-radius:99px; display:flex; align-items:center; gap:6px; }
   .pill.wait { color:var(--text); border-color:var(--pink); animation:glow .9s ease-in-out infinite alternate; }
-  .dot { width:8px; height:8px; border-radius:50%; background:#35527a; transition:.2s; } .dot.on { background:var(--good); box-shadow:0 0 8px var(--good); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--dot); transition:.2s; } .dot.on { background:var(--good); box-shadow:0 0 8px var(--good); }
   button { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 16px; border-radius:10px; transition:.15s; }
   button:hover:not(:disabled) { border-color:var(--mute); } button:disabled { opacity:.4; cursor:not-allowed; }
-  button.primary { background:var(--grad); border-color:transparent; font-weight:700; color:#fff; }
+  button.primary { background:var(--grad); border-color:transparent; font-weight:700; color:var(--on-accent); }
   button.primary:hover:not(:disabled) { filter:brightness(1.12); border-color:transparent; }
   button.linked { background:rgba(61,220,151,.14); border-color:var(--good); color:var(--good); font-weight:600; }
   button.linked:hover:not(:disabled) { background:rgba(61,220,151,.22); border-color:var(--good); }
   button.danger { background:#d63a52; border-color:#d63a52; }
-  button.ghost-danger { color:#ff8a9b; }
+  button.ghost-danger { color:var(--bad); }
   main { max-width:1400px; margin:0 auto; padding:20px 28px 48px; display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:24px; align-items:start; }
   .side { position:sticky; top:20px; }
 
@@ -46,18 +73,18 @@
   .timer .label { margin-bottom:2px; }
 
   .tile { position:relative; overflow:hidden; }
-  #ptip { position:fixed; display:none; z-index:200; pointer-events:none; min-width:220px; max-width:290px; background:#14142a; border:1px solid #34345c; border-radius:14px; padding:12px 14px 8px; font-size:13px; box-shadow:0 12px 32px rgba(0,0,0,.55); overflow:hidden; }
+  #ptip { position:fixed; display:none; z-index:200; pointer-events:none; min-width:220px; max-width:290px; background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:12px 14px 8px; font-size:13px; box-shadow:0 12px 32px var(--shadow); overflow:hidden; }
   #ptip .zb { position:absolute; top:0; right:0; padding:0 14px; height:34px; display:flex; align-items:center; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:#fff; background:var(--zc,rgba(255,255,255,.08)); border-radius:0 0 0 14px; }
   #ptip .zb.dk { color:#14142a; }
-  #ptip .ph { font-size:13px; font-weight:700; color:#e9e8ff; line-height:1.25; padding-right:78px; min-height:22px; }
+  #ptip .ph { font-size:13px; font-weight:700; color:var(--text); line-height:1.25; padding-right:78px; min-height:22px; }
   #ptip .pv { display:flex; align-items:baseline; gap:10px; margin:8px 0 11px; flex-wrap:wrap; }
   #ptip .pw { font-size:28px; font-weight:800; letter-spacing:-.01em; line-height:1; } #ptip .pw small { font-size:13px; font-weight:700; color:var(--mute); margin-left:3px; }
   #ptip .pp { font-size:13px; font-weight:700; color:var(--mute); }
-  #ptip .pr { display:flex; justify-content:space-between; gap:16px; padding:6px 0; border-top:1px solid #2a2a4a; color:#cfcdea; font-size:12.5px; } #ptip .pr span:first-child { color:var(--mute); }
+  #ptip .pr { display:flex; justify-content:space-between; gap:16px; padding:6px 0; border-top:1px solid var(--line); color:var(--text2); font-size:12.5px; } #ptip .pr span:first-child { color:var(--mute); }
   #ytMode { position:absolute; inset:0; z-index:1; background:#000; display:none; } #ytMode.open { display:block; } #ytMode.full { position:fixed; inset:0; z-index:30; }
   #ytStage, #ytPlayer { position:absolute; inset:0; width:100%; height:100%; border:0; } #ytPlayer iframe { width:100%; height:100%; border:0; }
   #ytMsg .sub { color:rgba(255,255,255,.8); text-shadow:0 1px 6px rgba(0,0,0,.6); }
-  #ytMsg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 40px; pointer-events:none; color:#f2f6fc; } #ytMode.full #ytMsg { padding:0 380px 0 40px; } #ytMsg .big { font-size:26px; font-weight:700; margin-bottom:8px; } #ytMsg.err .big { color:#ff8a9b; } #ytMsg:empty, #ytMsg.hide { display:none; } #ytMsg a { pointer-events:auto; color:#a98bff; }
+  #ytMsg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 40px; pointer-events:none; color:#f2f6fc; } #ytMode.full #ytMsg { padding:0 380px 0 40px; } #ytMsg .big { font-size:26px; font-weight:700; margin-bottom:8px; } #ytMsg.err .big { color:var(--bad); } #ytMsg:empty, #ytMsg.hide { display:none; } #ytMsg a { pointer-events:auto; color:#a98bff; }
   #ytBar { position:absolute; top:0; left:0; right:0; display:flex; gap:8px; align-items:center; padding:10px 14px; background:linear-gradient(rgba(4,10,20,.92),rgba(4,10,20,0)); transition:opacity .4s; z-index:2; } #ytBar.fade { opacity:0; } #ytBar .grow { flex:1; }
   #ytUrl { flex:0 1 460px; min-width:120px; background:rgba(21,16,31,.92); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; } #ytUrl:focus { outline:none; border-color:var(--accent); }
   #ytBar button { padding:8px 14px; }
@@ -84,8 +111,8 @@
   #ytHud .ygrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #ytHud .ygrid .yc { padding:11px 15px; border-radius:22px; }
   #ytHud .ybar { height:6px; background:rgba(255,255,255,.18); border-radius:9px; overflow:hidden; margin:8px 0 5px; } #ytHud .ybar i { display:block; height:100%; width:0; background:#a98bff; border-radius:9px; }
   #ytHud #yWk { display:none; } #ytHud.hasT #yWk, #ytHud.hasW #yWk { display:block; }
-  .tbadge { position:absolute; top:0; right:0; width:54px; height:48px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.055); border-left:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0 16px 0 18px; }
-  .tbadge svg { width:24px; height:24px; fill:none; stroke:var(--ic,#2dd4bf); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic,#2dd4bf) 55%,transparent)); }
+  .tbadge { position:absolute; top:0; right:0; width:54px; height:48px; display:flex; align-items:center; justify-content:center; background:var(--hair); border-left:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0 16px 0 18px; }
+  .tbadge svg { width:24px; height:24px; fill:none; stroke:var(--ic-force,var(--ic,#2dd4bf)); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ic,#2dd4bf) calc(55% * (1 - var(--is-light))),transparent)); }
   .row1 .tbadge { width:68px; height:60px; } .row1 .tbadge svg { width:30px; height:30px; }
   .row3 .tbadge, .row2 .tile:not(.big) .tbadge { width:42px; height:38px; } .row3 .tbadge svg, .row2 .tile:not(.big) .tbadge svg { width:19px; height:19px; }
   .tile { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; }
@@ -93,8 +120,8 @@
   .val { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:6px; line-height:1; }
   .val small { font-size:15px; font-weight:500; color:var(--mute); margin-left:6px; }
   .sub { font-size:13px; color:var(--mute); margin-top:8px; font-variant-numeric:tabular-nums; }
-  .subrow { display:flex; justify-content:space-between; align-items:baseline; gap:10px; min-height:1.3em; } .subrow > span:last-child { margin-left:auto; font-weight:700; color:#c5d1e4; white-space:nowrap; }
-  .tile.big .avgr { position:absolute; right:22px; bottom:16px; font-size:13px; font-weight:700; color:#c5d1e4; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .subrow { display:flex; justify-content:space-between; align-items:baseline; gap:10px; min-height:1.3em; } .subrow > span:last-child { margin-left:auto; font-weight:700; color:var(--text2); white-space:nowrap; }
+  .tile.big .avgr { position:absolute; right:22px; bottom:16px; font-size:13px; font-weight:700; color:var(--text2); font-variant-numeric:tabular-nums; white-space:nowrap; }
 
   .row1 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .row1 .tile { padding:24px 28px; background:linear-gradient(160deg,var(--card2),var(--card)); }
@@ -103,7 +130,7 @@
   .row2 { display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; margin-top:16px; }
   .pwrow { display:flex; align-items:flex-end; gap:12px; } .pcol { min-width:0; }
   .ptarget { display:none; margin-left:auto; margin-right:46px; text-align:right; } .pwrow.hasTarget .ptarget { display:block; }
-  .ptarget .val { color:var(--mute); } .ptarget .val.hit { color:#a98bff; }
+  .ptarget .val { color:var(--mute); } .ptarget .val.hit { color:var(--accent-lt); }
   .parrow { display:none; flex:1; justify-content:center; align-self:center; } .pwrow.hasTarget .parrow { display:flex; }
   .parrow svg { width:84px; height:84px; opacity:0; transition:opacity .2s; } .parrow svg.on { opacity:1; }
   .row2 .big .val { font-size:72px; transition:color .3s; }
@@ -116,7 +143,7 @@
   .panel label { font-size:13px; color:var(--mute); display:flex; gap:8px; align-items:center; }
   input[type=number], input[type=text] { background:var(--bg); border:1px solid var(--line); color:var(--text); padding:8px 10px; border-radius:8px; width:90px; font:inherit; }
   input:focus { outline:none; border-color:var(--accent); }
-  #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#222244; border:1px solid var(--line); padding:12px 18px; border-radius:12px; display:none; max-width:80%; z-index:50; }
+  #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--toast); color:var(--toast-text); border:1px solid var(--line); padding:12px 18px; border-radius:12px; display:none; max-width:80%; z-index:50; }
   a { color:var(--accent); }
 
   .qrmin { display:none; flex-direction:column; align-items:center; gap:10px; }
@@ -136,15 +163,15 @@
   #wkChart { height:200px; } #wkZoom { height:210px; }
   .wkcap { margin:10px 0 6px; }
   .wkactive.alert { border-color:var(--pink); animation:glow .8s ease-in-out infinite alternate; }
-  @keyframes glow { from { box-shadow:0 0 0 rgba(139,100,255,0); } to { box-shadow:0 0 26px rgba(139,100,255,.55); } }
+  @keyframes glow { from { box-shadow:0 0 0 transparent; } to { box-shadow:0 0 26px var(--glow); } }
   #wkDesc { margin-top:10px; }
   .banner { display:none; margin-top:10px; text-align:center; }
   /* ---- Finish dialog ---- */
-  .overlay { position:fixed; inset:0; background:rgba(4,10,20,.78); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:40; padding:20px; }
+  .overlay { position:fixed; inset:0; background:var(--scrim); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:40; padding:20px; }
   .overlay.open { display:flex; animation:fade .18s ease; }
   @keyframes fade { from { opacity:0 } to { opacity:1 } }
   @keyframes rise { from { transform:translateY(14px); opacity:0 } to { transform:none; opacity:1 } }
-  .modal { width:min(640px,100%); max-height:94vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 28px; box-shadow:0 30px 80px rgba(0,0,0,.6); animation:rise .22s ease; }
+  .modal { width:min(640px,100%); max-height:94vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 28px; box-shadow:0 30px 80px var(--shadow); animation:rise .22s ease; }
   .modal h2 { margin:4px 0 2px; font-size:26px; }
   .mstats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }
   .mstat { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
@@ -156,11 +183,11 @@
   .mactions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
   .mactions .primary { flex:1 1 180px; padding:13px 16px; }
   #mStatus { margin-top:12px; font-size:14px; min-height:20px; }
-  #mStatus.ok { color:var(--good); } #mStatus.err { color:#ff8a9b; } #mStatus.busy { color:var(--mute); }
+  #mStatus.ok { color:var(--good); } #mStatus.err { color:var(--bad); } #mStatus.busy { color:var(--mute); }
   .spin { display:inline-block; width:12px; height:12px; border:2px solid var(--mute); border-top-color:var(--accent); border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:6px; }
   @keyframes sp { to { transform:rotate(360deg) } }
   #mChart { height:110px; margin-top:12px; background:var(--bg); border:1px solid var(--line); border-radius:12px; }
-  .confirm { display:none; margin-top:14px; padding:12px 14px; border:1px solid #5b2230; background:#2a1119; border-radius:12px; align-items:center; gap:10px; flex-wrap:wrap; }
+  .confirm { display:none; margin-top:14px; padding:12px 14px; border:1px solid var(--dangerLine); background:var(--dangerBg); border-radius:12px; align-items:center; gap:10px; flex-wrap:wrap; }
   .confirm span { flex:1 1 200px; font-size:14px; }
 
   /* ---- Session catalogue ---- */
@@ -190,20 +217,20 @@
   .ivform input { width:78px; }
   #bChart { width:100%; height:170px; display:block; background:var(--bg); border:1px solid var(--line); border-radius:12px; margin-top:14px; }
   .brand .logo { width:38px; height:38px; border-radius:9px; display:block; }
-  .pdot { display:none; width:8px; height:8px; border-radius:50%; background:#3ddc97; margin-left:7px; vertical-align:1px; } .pdot.on { display:inline-block; }
+  .pdot { display:none; width:8px; height:8px; border-radius:50%; background:var(--good); margin-left:7px; vertical-align:1px; } .pdot.on { display:inline-block; }
   .histtotals { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
   .htile { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .htile .v { font-size:20px; font-weight:700; margin-top:4px; } .htile .s { font-size:12.5px; color:var(--mute); margin-top:2px; }
   .histrow { display:grid; grid-template-columns:130px minmax(0,1.6fr) repeat(4,minmax(0,.7fr)) 14px; gap:12px; align-items:center; padding:12px 14px; background:var(--bg); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; cursor:pointer; font-variant-numeric:tabular-nums; font-size:14px; }
   .histrow:hover { border-color:var(--accent); } .histrow .n { font-weight:600; } .histrow .m { font-size:11.5px; color:var(--mute); }
-  .sdot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#3ddc97; }
-  #hMsg.ok, #peErr.ok { color:#3ddc97; } #hMsg.err { color:#ff8a9b; }
+  .sdot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--good); }
+  #hMsg.ok, #peErr.ok { color:var(--good); } #hMsg.err { color:var(--bad); }
   .weektabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 12px; } .weektabs button.on { background:var(--accent); border-color:var(--accent); }
   .pdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
   .pday { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:6px; min-height:150px; }
-  .pday.today { border-color:var(--accent); } .pday.done { border-color:#3ddc97; } .pday .pdh { font-size:12.5px; color:var(--mute); } .pday .pdh b { color:var(--text); }
+  .pday.today { border-color:var(--accent); } .pday.done { border-color:var(--good); } .pday .pdh { font-size:12.5px; color:var(--mute); } .pday .pdh b { color:var(--text); }
   .pday canvas { width:100%; height:44px; display:block; background:var(--card); border-radius:6px; } .pdn { font-size:13px; font-weight:600; line-height:1.25; }
-  .pstat { font-size:12px; color:var(--mute); margin-top:auto; } .pstat.done { color:#3ddc97; font-weight:600; } .pstat.missed { color:#ff8a9b; } .pstat.today { color:var(--accent); font-weight:600; }
-  .planbar { height:6px; background:var(--card); border-radius:99px; overflow:hidden; margin-top:8px; } .planbar i { display:block; height:100%; background:linear-gradient(90deg,#7b5cff,#a98bff); }
+  .pstat { font-size:12px; color:var(--mute); margin-top:auto; } .pstat.done { color:var(--good); font-weight:600; } .pstat.missed { color:var(--bad); } .pstat.today { color:var(--accent); font-weight:600; }
+  .planbar { height:6px; background:var(--card); border-radius:99px; overflow:hidden; margin-top:8px; } .planbar i { display:block; height:100%; background:var(--grad); }
   .today-banner { display:flex; gap:14px; align-items:center; margin:12px 0; padding:14px 16px; border:1px solid var(--accent); border-radius:12px; background:var(--bg); }
   .pmatrix { display:grid; grid-template-columns:60px repeat(7,minmax(0,1fr)); gap:6px; align-items:center; } .pmatrix select { width:100%; font-size:12.5px; padding:6px 4px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; }
   .insight { margin-top:12px; padding:14px 16px; background:var(--bg); border:1px solid var(--line); border-radius:14px; }
@@ -212,7 +239,7 @@
   .zbar { display:flex; height:10px; border-radius:6px; overflow:hidden; background:var(--line); margin:6px 0 6px; } .zbar i { display:block; height:100%; }
   .zleg { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:11.5px; color:var(--mute); } .zleg span::before { content:''; display:inline-block; width:8px; height:8px; border-radius:3px; background:var(--c); margin-right:5px; }
   .notes { margin:10px 0 0; padding-left:18px; font-size:14px; line-height:1.5; } .notes li { margin:4px 0; }
-  .feel { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; align-items:center; } .feel .label { width:100%; } .feel button { padding:7px 11px; font-size:13px; border-radius:10px; } .feel button.on { border-color:var(--accent); color:var(--accent); background:rgba(139,100,255,.08); }
+  .feel { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; align-items:center; } .feel .label { width:100%; } .feel button { padding:7px 11px; font-size:13px; border-radius:10px; } .feel button.on { border-color:var(--accent); color:var(--accent); background:var(--tint); }
   .progtiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
   .pcard { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; } .pcard h3 { margin:0 0 4px; font-size:15px; } .pcard .sub { margin:0 0 8px; } .pcard svg { width:100%; height:auto; display:block; }
   .ztable { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; } .ztable td { padding:7px 4px; border-top:1px solid var(--line); } .ztable td:first-child::before { content:''; display:inline-block; width:9px; height:9px; border-radius:3px; background:var(--c); margin-right:8px; } .ztable td:last-child { text-align:right; font-weight:700; }
@@ -228,9 +255,9 @@
   .nav { display:flex; gap:10px; flex-wrap:wrap; margin-left:8px; }
   .nav button, .conn button, .conn .pill { height:40px; border-radius:20px; padding:0 18px; font-size:14px; font-weight:700; display:inline-flex; align-items:center; gap:8px; }
   .conn .pill { padding:0 14px; font-size:13px; background:var(--card); }
-  .nav button.on { border-color:var(--accent); background:rgba(139,100,255,.12); color:var(--accent); }
+  .nav button.on { border-color:var(--accent); background:var(--tint); color:var(--accent); }
   .qrwrap { position:relative; }
-  .qrpop { display:none; position:absolute; right:0; top:48px; z-index:35; width:250px; padding:16px; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 22px 56px rgba(0,0,0,.6); }
+  .qrpop { display:none; position:absolute; right:0; top:48px; z-index:35; width:250px; padding:16px; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 22px 56px var(--shadow); }
   .qrpop.open { display:block; }
   .qrbox { background:#fff; padding:10px; border-radius:14px; }
   .qrurl { font-size:12px; color:var(--mute); word-break:break-all; text-align:center; }
@@ -240,12 +267,12 @@
   .mtHead { display:flex; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); flex:none; }
   .seg { display:inline-flex; gap:4px; padding:4px; background:var(--bg); border:1px solid var(--line); border-radius:18px; }
   .seg button { border:0; background:transparent; height:30px; padding:0 16px; border-radius:14px; font-size:13px; font-weight:700; color:var(--mute); }
-  .seg button.on { background:var(--grad); color:#fff; }
+  .seg button.on { background:var(--grad); color:var(--on-accent); }
   .mtNote { font-size:13px; color:var(--mute); margin-left:auto; }
   .mtBody { position:relative; flex:1; min-height:0; }
   .view { position:absolute; inset:0; display:none; overflow:auto; padding:16px 18px; }
   .mainTile[data-view=workout] #viewWorkout, .mainTile[data-view=route] #viewRoute { display:block; }
-  #viewRoute { padding:0; overflow:hidden; background:#0e0e20; }
+  #viewRoute { padding:0; overflow:hidden; background:var(--map); }
   .stripCard { flex:none; height:176px; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:12px 18px 10px; display:flex; flex-direction:column; gap:4px; min-width:0; }
   .stripHead { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
   .stripHead .meta { font-size:13px; font-weight:700; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -265,32 +292,32 @@
   .tiles .tile:not(.big) .tbadge { width:42px; height:38px; } .tiles .tile:not(.big) .tbadge svg { width:19px; height:19px; }
   .more { padding:20px 24px 110px; display:grid; gap:0; }
   .mgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; }
-  .bottombar { position:sticky; bottom:0; z-index:20; display:flex; align-items:center; gap:12px; padding:14px 24px 16px; background:linear-gradient(rgba(11,11,25,0),rgba(11,11,25,.96) 40%); }
+  .bottombar { position:sticky; bottom:0; z-index:20; display:flex; align-items:center; gap:12px; padding:14px 24px 16px; background:linear-gradient(transparent,var(--dimbar) 40%); }
   .bottombar button { height:48px; border-radius:24px; padding:0 28px; font-weight:800; font-size:16px; }
   .bottombar .pill { height:44px; padding:0 16px; font-size:14px; font-weight:700; background:var(--card); }
-  .chip { height:44px; padding:0 16px; border-radius:22px; display:inline-flex; align-items:center; font-size:14px; font-weight:800; background:rgba(139,100,255,.12); border:1px solid var(--accent); color:var(--accent); }
+  .chip { height:44px; padding:0 16px; border-radius:22px; display:inline-flex; align-items:center; font-size:14px; font-weight:800; background:var(--tint); border:1px solid var(--accent); color:var(--accent); }
   #wkCard .wkactive { margin-top:0; }
 
   /* ---- Route view ---- */
   #rtMap { position:absolute; inset:0; width:100%; height:100%; display:block; background:transparent; }
   #viewRoute:not(.has) #rtMap, #viewRoute:not(.has) .rtHud { display:none; }
   #viewRoute.has .rtEmpty { display:none; }
-  .rtEmpty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at 50% 40%,#1a1a3a,#0e0e20 70%); }
+  .rtEmpty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; background:radial-gradient(circle at 50% 40%,var(--card2),var(--map) 70%); }
   #viewRoute.drag .rtEmpty, #viewRoute.drag { outline:2px dashed var(--accent); outline-offset:-10px; }
   .rtEmptyCard { max-width:470px; text-align:center; } .rtEmptyCard .big { font-size:26px; font-weight:800; margin-bottom:8px; } .rtEmptyCard .mactions { justify-content:center; }
   .rtSaved { display:flex; flex-direction:column; gap:8px; margin-top:16px; text-align:left; }
   .rtSaved button { text-align:left; display:flex; justify-content:space-between; gap:12px; border-radius:14px; }
   .rtSaved button span:last-child { color:var(--mute); font-size:13px; }
-  .rtc { position:absolute; padding:12px 16px; border-radius:18px; background:rgba(20,20,42,.88); border:1px solid var(--line); z-index:2; }
+  .rtc { position:absolute; padding:12px 16px; border-radius:18px; background:var(--glass); border:1px solid var(--line); z-index:2; }
   #rtInfo { left:16px; top:16px; max-width:280px; } .rtName { font-size:18px; font-weight:800; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rtMeta { font-size:13px; font-weight:600; color:var(--mute); margin-top:2px; }
   #rtNext { left:310px; top:16px; display:none; border-color:var(--pink); font-size:15px; font-weight:800; max-width:calc(100% - 340px); }
   .rtLegend { left:16px; top:100px; display:flex; flex-direction:column; gap:6px; padding:10px 14px; } .rtLegend div { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; } .rtLegend .label { display:block; }
   .rtLegend i { display:inline-block; width:22px; height:6px; border-radius:3px; }
   #rtGradeBox { right:16px; bottom:16px; text-align:right; border-color:#27c4a8; } .rtg { font-size:40px; font-weight:800; line-height:1.05; font-variant-numeric:tabular-nums; }
   .rtbar { position:absolute; left:16px; right:190px; bottom:16px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; z-index:2; }
-  .rtbar button, .rtbar select { height:36px; font-size:13px; font-weight:700; border-radius:18px; padding:0 14px; background:rgba(20,20,42,.92); }
+  .rtbar button, .rtbar select { height:36px; font-size:13px; font-weight:700; border-radius:18px; padding:0 14px; background:var(--glass2); }
   .rtbar select { border:1px solid var(--line); color:var(--text); max-width:200px; font-family:inherit; }
-  .rtbar label { font-size:12px; font-weight:700; color:var(--mute); display:flex; align-items:center; gap:6px; background:rgba(20,20,42,.92); border:1px solid var(--line); border-radius:18px; padding:0 6px 0 12px; height:36px; } .rtbar label select { border:0; background:transparent; padding:0 4px; }
+  .rtbar label { font-size:12px; font-weight:700; color:var(--mute); display:flex; align-items:center; gap:6px; background:var(--glass2); border:1px solid var(--line); border-radius:18px; padding:0 6px 0 12px; height:36px; } .rtbar label select { border:0; background:transparent; padding:0 4px; }
   .rtAttr { display:none; position:absolute; right:12px; top:8px; font-size:11px; color:var(--mute); z-index:2; } #viewRoute.tilesOn .rtAttr { display:block; }
 
   /* ---- YouTube: embedded in the tile vs full screen ---- */
@@ -313,24 +340,24 @@
   @media (max-width:1100px) { main.app { height:auto; } }
 
   /* dark, slim scrollbars everywhere (sessions list, history, tiles) */
-  :root { color-scheme: dark; }
-  * { scrollbar-width: thin; scrollbar-color: #34345c transparent; }
+  /* colour-scheme is set per theme in the token block */
+  * { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
   *::-webkit-scrollbar { width: 10px; height: 10px; }
   *::-webkit-scrollbar-track { background: transparent; }
-  *::-webkit-scrollbar-thumb { background: #34345c; border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
-  *::-webkit-scrollbar-thumb:hover { background: #3b5f8f; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--mute); background-clip: content-box; }
   *::-webkit-scrollbar-corner { background: transparent; }
 
   /* Strava guided setup, data modal, browser warning */
   [hidden] { display:none !important; }
-  #browserWarn { background:#3a2a10; border-bottom:1px solid #7a5a1a; color:#ffd9a0; padding:9px 16px; font-size:14px; text-align:center; }
+  #browserWarn { background:var(--warnBg); border-bottom:1px solid var(--warnLine); color:var(--warnText); padding:9px 16px; font-size:14px; text-align:center; }
   .steps { margin:14px 0 6px; padding-left:22px; display:grid; gap:12px; font-size:14.5px; line-height:1.5; }
   .steps li::marker { color:var(--accent); font-weight:800; }
   .steps code, .kbox { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13.5px; color:var(--accent); }
   .hint { font-size:12.5px; color:var(--mute); margin-top:4px; line-height:1.45; }
   .fld { display:grid; gap:4px; margin-top:12px; font-size:13px; color:var(--mute); }
   .fld input { width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:11px 12px; border-radius:10px; font:inherit; font-size:15px; }
-  #setupMsg, #dataMsg { margin-top:12px; font-size:13.5px; min-height:18px; } #setupMsg.ok, #dataMsg.ok { color:var(--good); } #setupMsg.bad, #dataMsg.bad { color:#ff8a9b; }
+  #setupMsg, #dataMsg { margin-top:12px; font-size:13.5px; min-height:18px; } #setupMsg.ok, #dataMsg.ok { color:var(--good); } #setupMsg.bad, #dataMsg.bad { color:var(--bad); }
   .qrfb { display:block; margin-top:12px; text-align:center; font-size:12.5px; color:var(--mute); text-decoration:underline; }
 
   /* ===== Responsive: desktop keeps the pills; phones and small windows get a menu ===== */
@@ -348,10 +375,10 @@
   html { -webkit-text-size-adjust:100%; } button, select { touch-action:manipulation; }
 
   @media (max-width:1100px), (orientation:landscape) and (max-height:520px) {
-    header.top { position:sticky; top:0; z-index:35; flex-wrap:nowrap; gap:10px; padding:8px 14px; padding-top:calc(8px + env(safe-area-inset-top)); padding-left:max(14px,env(safe-area-inset-left)); padding-right:max(14px,env(safe-area-inset-right)); background:rgba(11,11,25,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    header.top { position:sticky; top:0; z-index:35; flex-wrap:nowrap; gap:10px; padding:8px 14px; padding-top:calc(8px + env(safe-area-inset-top)); padding-left:max(14px,env(safe-area-inset-left)); padding-right:max(14px,env(safe-area-inset-right)); background:color-mix(in srgb,var(--bg) 94%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
     .brand h1 { font-size:17px; } .brand .logo { width:30px; height:30px; }
     .burger, .miniStatus { display:inline-flex; }
-    .hdrMenu { display:none; position:absolute; left:10px; right:10px; top:calc(100% + 6px); flex-direction:column; gap:12px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.65); max-height:calc(100dvh - var(--hdr,56px) - 14px); overflow:auto; }
+    .hdrMenu { display:none; position:absolute; left:10px; right:10px; top:calc(100% + 6px); flex-direction:column; gap:12px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px var(--shadow); max-height:calc(100dvh - var(--hdr,56px) - 14px); overflow:auto; }
     header.menuOpen .hdrMenu { display:flex; }
     .hdrMenu .nav, .hdrMenu .conn { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; width:100%; }
     .hdrMenu .nav button, .hdrMenu .conn button { height:48px; width:100%; justify-content:center; border-radius:14px; font-size:15px; padding:0 10px; }
@@ -373,7 +400,7 @@
     .tiles .tile.big .val { font-size:clamp(60px,21vw,96px); }
     .tiles .tile:not(.big) .tbadge { width:36px; height:32px; }
     .more { padding:14px 12px calc(120px + env(safe-area-inset-bottom)); }
-    .bottombar { flex-wrap:wrap; gap:8px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); padding-left:max(12px,env(safe-area-inset-left)); padding-right:max(12px,env(safe-area-inset-right)); background:linear-gradient(rgba(11,11,25,0),rgba(11,11,25,.97) 22%); }
+    .bottombar { flex-wrap:wrap; gap:8px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); padding-left:max(12px,env(safe-area-inset-left)); padding-right:max(12px,env(safe-area-inset-right)); background:linear-gradient(transparent,var(--dimbar) 22%); }
     .bottombar > span[style] { display:none; }
     .bottombar .pill, .bottombar .chip { height:28px; padding:0 10px; font-size:12px; }
     .bottombar button { flex:1 1 0; min-width:0; height:50px; padding:0 6px; font-size:15px; }
@@ -487,14 +514,14 @@
 
   /* ===== Redesign: one thing in focus per screen, no page scrolling ===== */
   :root { --bar:0px; }
-  .more { position:fixed; left:0; right:0; bottom:0; z-index:70; max-height:84dvh; overflow:auto; margin:0 auto; max-width:980px; background:var(--card); border:1px solid var(--line); border-bottom:0; border-radius:24px 24px 0 0; padding:18px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(108%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; box-shadow:0 -20px 60px rgba(0,0,0,.55); }
+  .more { position:fixed; left:0; right:0; bottom:0; z-index:70; max-height:84dvh; overflow:auto; margin:0 auto; max-width:980px; background:var(--card); border:1px solid var(--line); border-bottom:0; border-radius:24px 24px 0 0; padding:18px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(108%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; box-shadow:0 -20px 60px var(--shadow); }
   .more.open { transform:none; visibility:visible; transition:transform .25s ease; }
-  #moreBack { position:fixed; inset:0; z-index:65; background:rgba(3,3,12,.62); opacity:0; pointer-events:none; transition:opacity .2s; } #moreBack.open { opacity:1; pointer-events:auto; }
+  #moreBack { position:fixed; inset:0; z-index:65; background:var(--scrim); opacity:0; pointer-events:none; transition:opacity .2s; } #moreBack.open { opacity:1; pointer-events:auto; }
   .moreHead { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; } .moreHead h2 { margin:0; font-size:19px; }
   .more .chart { margin-top:16px; }
 
   main.app { height:max(520px,calc(100dvh - var(--hdr,64px) - var(--bar,76px))); }
-  .bottombar { background:linear-gradient(rgba(11,11,25,0),rgba(11,11,25,.96) 40%); }
+  .bottombar { background:linear-gradient(transparent,var(--dimbar) 40%); }
   .mainTile[data-view=workout] #viewWorkout { display:flex; flex-direction:column; overflow:hidden; }
   #wkCard { display:flex; flex-direction:column; flex:1; min-height:0; gap:10px; }
   #wkCard > * { flex:none; }
@@ -593,7 +620,7 @@
   .miniBtn .dot { width:9px; height:9px; margin:0; } .miniBtn:has(.dot.on) { border-color:rgba(61,220,151,.55); }
   #btnStrava { background:#fc4c02; border-color:#fc4c02; color:#fff; font-weight:700; }
   #btnStrava:hover:not(:disabled) { background:#e04400; border-color:#e04400; }
-  #btnStrava.linked { background:rgba(252,76,2,.12); border-color:#fc4c02; color:#ff8a4d; }
+  #btnStrava.linked { background:rgba(252,76,2,.12); border-color:#fc4c02; color:var(--strava-text); }
   #btnStrava.linked:hover:not(:disabled) { background:rgba(252,76,2,.22); }
   @media (max-width:1100px), (orientation:landscape) and (max-height:520px) {
     .hdrMenu .conn .pill, .hdrMenu #btnTrainer, .hdrMenu #btnHr { display:none; }
@@ -611,6 +638,22 @@
   @media (max-width:480px) { .zbLab b { font-size:9.5px; letter-spacing:-.3px; } .zbLab small { font-size:9px; } .zbTrack i { font-size:10px; } }
   @media (orientation:landscape) and (max-height:520px) { .zoneBar { display:none; } }
   @media (max-width:1100px) and (orientation:portrait) and (max-height:700px) { .zbLab small { display:none; } .zbTrack { height:18px; } }
+
+  /* Settings */
+  .gearBtn, .conn .gearBtn, header .gearBtn { width:40px; height:40px; padding:0 !important; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:50%; } .gearBtn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; } .gearBtn span { display:none; }
+  .setSec { margin-top:16px; } .setSec + .setSec { margin-top:22px; }
+  .themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .themeCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .themeCard b { font-size:14px; margin-top:6px; } .themeCard .sub { margin:0; font-size:12px; }
+  .themeCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .tpv { position:relative; display:block; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:var(--pbg); border:1px solid var(--pline); }
+  .tpv i, .tpv u { display:block; text-decoration:none; } .tp-bar { position:absolute; left:8%; right:8%; top:9%; height:9%; border-radius:99px; background:var(--pcard); border:1px solid var(--pline); }
+  .tpv .tp-card { position:absolute; left:8%; right:8%; top:25%; bottom:30%; border-radius:7px; background:var(--pcard); border:1px solid var(--pline); display:flex; align-items:flex-end; gap:4%; padding:5% 6% 0; } .tpv .tp-card u { flex:1; height:var(--h); background:var(--c); border-radius:3px 3px 0 0; }
+  .tp-btn { position:absolute; left:8%; right:8%; bottom:8%; height:15%; border-radius:99px; background:var(--pacc); }
+  .themeCard[data-theme="violet"] { --pbg:#0b0b19; --pcard:#14142a; --pline:#2a2a4a; --pacc:linear-gradient(135deg,#7b5cff,#a27bff); }
+  .themeCard[data-theme="light"] { --pbg:#f3f2fa; --pcard:#ffffff; --pline:#dedcee; --pacc:linear-gradient(135deg,#6a4cf0,#8b6cff); }
+  .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
+  @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
+  @media (max-width:1100px) and (orientation:portrait) { .hdrMenu .gearBtn { width:auto; height:auto; padding:9px 16px !important; border-radius:10px; } .hdrMenu .gearBtn span { display:inline; } }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -637,6 +680,7 @@
     <button id="btnStrava" title="Checking Strava…">Strava…</button>
     <button id="btnMore" title="Averages, ERG target, free-ride switch and rider settings">Ride details</button>
     <button id="btnData" hidden title="Backup, restore and feedback">Data &amp; help</button>
+    <button id="btnSettings" class="gearBtn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
     <div class="qrwrap" id="qrWrap">
       <button id="btnQr" aria-haspopup="true" aria-expanded="false" title="Open the companion on your phone">Phone app</button>
       <div class="qrpop" id="qrPop" role="dialog" aria-label="Phone companion">
@@ -854,7 +898,7 @@
       </div>
       <canvas id="bChart"></canvas>
       <div class="sub" id="bSummary" style="margin-top:8px"></div>
-      <div class="sub" id="bErr" style="color:#ff8a9b;min-height:18px;margin-top:6px"></div>
+      <div class="sub" id="bErr" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
       <div class="mactions"><button id="bSave" class="primary">Save session</button><button id="bCancel">Cancel</button></div>
     </div>
   </div>
@@ -883,6 +927,18 @@
   <div class="mactions"><button class="primary" id="dataExport">Download backup</button><button id="dataImport" type="button">Restore backup…</button><input type="file" id="dataFile" accept=".json,application/json" hidden></div>
   <div id="dataMsg" role="status"></div>
   <div class="mactions"><button id="dataStrava" type="button">Strava keys…</button><a href="https://github.com/graemedoherty/Freehub/issues/new/choose" target="_blank" rel="noopener"><button type="button">Send feedback</button></a><button id="dataClose" type="button">Close</button></div>
+</div></div>
+<div class="overlay" id="setOverlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Settings" style="max-width:600px">
+  <h2>Settings</h2>
+  <div class="setSec"><div class="label">Theme</div>
+    <div class="sub" style="margin:2px 0 12px">Changes the whole app, including the ride image saved after a session.</div>
+    <div class="themes" role="radiogroup" aria-label="Theme">
+      <button type="button" class="themeCard" role="radio" aria-checked="true" data-theme="violet"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Violet</b><span class="sub">Dark with purple accents</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
+    </div>
+  </div>
+  <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
 <div class="overlay" id="testOverlay"><div class="modal" role="dialog" aria-modal="true" aria-label="FTP test result" style="max-width:520px"><div id="testBody"></div></div></div>
 <div class="overlay" id="progOverlay"><div class="modal cat-modal" role="dialog" aria-modal="true" aria-label="Progress"><div id="progBody"></div></div></div>
@@ -1132,9 +1188,9 @@ function drawSummaryChart() {
     pts.push({ p: a.reduce((x,y)=>x+y.p,0)/a.length, h: a.reduce((x,y)=>x+y.h,0)/a.length }); }
   const maxP = Math.max(100, ...pts.map(x=>x.p)) * 1.1;
   const path = (key, max) => { g.beginPath(); pts.forEach((pt,i)=>{ const x=i/(n-1)*w, y=h-(pt[key]/max)*(h-8)-2; i?g.lineTo(x,y):g.moveTo(x,y); }); };
-  path('p', maxP); g.lineTo(w,h); g.lineTo(0,h); g.closePath(); g.fillStyle='rgba(139,100,255,.24)'; g.fill();
-  path('p', maxP); g.strokeStyle='#a98bff'; g.lineWidth=2; g.stroke();
-  if (pts.some(x=>x.h)) { path('h', 200); g.strokeStyle='#ff8fa3'; g.lineWidth=1.5; g.stroke(); }
+  path('p', maxP); g.lineTo(w,h); g.lineTo(0,h); g.closePath(); g.fillStyle=C.fill; g.fill();
+  path('p', maxP); g.strokeStyle=C.acc; g.lineWidth=2; g.stroke();
+  if (pts.some(x=>x.h)) { path('h', 200); g.strokeStyle=C.hr; g.lineWidth=1.5; g.stroke(); }
 }
 function openSummary() {
   if (modalOpen || !(session.state === 'running' || session.state === 'paused')) return;
@@ -1567,6 +1623,26 @@ function updateWorkoutUi() {
   $('wkNextLabel').textContent = nx ? `Next up · in ${mmss(i.left)}` : 'Last step';
   $('wkNext').textContent = (hardNext && i.left <= 15 ? '⚡ Get ready — ' : '') + i.next;
 }
+// ---- Themes: CSS variables drive the page; C mirrors them for canvas and SVG drawing ----
+const THEME_IDS = ['violet', 'light', 'mono'];
+let C = {};
+function readTheme() {
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  C = { id: document.documentElement.dataset.theme || 'violet', bg: v('--bg'), card: v('--card'), card2: v('--card2'), line: v('--line'), line2: v('--line2'), grid: v('--grid'), text: v('--text'), mute: v('--mute'),
+        acc: v('--accent-lt'), fill: v('--fill'), hr: v('--hr'), ftp: v('--ftp'), pos: v('--pos'), pline: v('--pline'), dim: v('--dim'), map: v('--map'), mapedge: v('--mapedge'), mapgrid: v('--mapgrid'),
+        tilef: v('--tilefilter'), tilet: v('--tiletint'), mix: v('--mix').split(',').map(Number), pink: v('--pink'), blue: v('--blue') };
+}
+readTheme();
+function applyTheme(id, save) {
+  if (!THEME_IDS.includes(id)) id = 'violet';
+  document.documentElement.dataset.theme = id;
+  if (save !== false) try { localStorage.setItem('freehub.theme', id); } catch {}
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a' }[id];
+  readTheme(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; }
+  document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
+  try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
+  if ($('mChart') && $('overlay').classList.contains('open')) { try { drawSummaryChart(); } catch {} }
+}
 const ZONES = [['Z1 Recovery', 0, .55, '#66667a'], ['Z2 Endurance', .55, .75, '#5b8fd6'], ['Z3 Tempo', .75, .9, '#5aae85'], ['Z4 Threshold', .9, 1.05, '#f5c842'], ['Z5 VO2 max', 1.05, 1.2, '#d8793a'], ['Z6 Anaerobic', 1.2, 1.46, '#c1323f'], ['Z7 Neuromuscular', 1.46, 2, '#85309f']];
 const zoneColor = f => ZONES[f < .55 ? 0 : f < .75 ? 1 : f < .9 ? 2 : f < 1.05 ? 3 : f < 1.2 ? 4 : f < 1.46 ? 5 : 6][3];
 function playPos() {
@@ -1606,13 +1682,13 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
   g.font = `${11*sc}px Nunito, -apple-system, Helvetica, Arial, sans-serif`; g.textBaseline = 'middle';
   // watt grid + labels
   for (let w = 0; !mini && !bare && w <= maxW; w += stepW) {
-    g.strokeStyle = w === 0 ? '#34345c' : '#222244'; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, Y(w)); g.lineTo(W - padR, Y(w)); g.stroke();
-    g.fillStyle = '#9a98b8'; g.textAlign = 'right'; g.fillText(w, padL - 6, Y(w));
+    g.strokeStyle = w === 0 ? C.line2 : C.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, Y(w)); g.lineTo(W - padR, Y(w)); g.stroke();
+    g.fillStyle = C.mute; g.textAlign = 'right'; g.fillText(w, padL - 6, Y(w));
   }
   // time axis
   const tick = (t1 - t0) <= 900 ? 120 : (t1 - t0) <= 2400 ? 300 : 600;
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  for (let t = Math.ceil(t0 / tick) * tick; !mini && !bare && t <= t1; t += tick) { g.fillStyle = '#9a98b8'; g.fillText(mmss(t), X(t), H - 5); }
+  for (let t = Math.ceil(t0 / tick) * tick; !mini && !bare && t <= t1; t += tick) { g.fillStyle = C.mute; g.fillText(mmss(t), X(t), H - 5); }
   // workout profile
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   d.steps.forEach((st, i) => {
@@ -1628,20 +1704,20 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
     if (st.cad && !st.hr && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`${st.cad[0]}–${st.cad[1]} rpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
     if (st.hr && !mini && x1 - x0 > 50 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`♥ ${st.hr} bpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
   });
-  if (!o && wk.active) { g.fillStyle = 'rgba(11,11,25,.66)'; g.fillRect(padL, padT, Math.max(0, X(pos) - padL), ph); }   // dim what's done
+  if (!o && wk.active) { g.fillStyle = bare ? 'rgba(11,11,25,.66)' : C.dim; g.fillRect(padL, padT, Math.max(0, X(pos) - padL), ph); }   // dim what's done
   g.restore();
   // FTP line
-  g.strokeStyle = bare ? 'rgba(255,255,255,.55)' : '#ffffff'; g.lineWidth = bare ? 1 : 1.5; g.beginPath(); g.moveTo(padL, Y(ftp)); g.lineTo(W - padR, Y(ftp)); g.stroke();
-  g.fillStyle = '#ffffff'; g.textAlign = 'right'; g.textBaseline = 'bottom'; if (!mini && !bare) g.fillText(`FTP ${ftp}`, W - padR - 4, Y(ftp) - 3);
+  g.strokeStyle = bare ? 'rgba(255,255,255,.55)' : C.ftp; g.lineWidth = bare ? 1 : 1.5; g.beginPath(); g.moveTo(padL, Y(ftp)); g.lineTo(W - padR, Y(ftp)); g.stroke();
+  g.fillStyle = C.ftp; g.textAlign = 'right'; g.textBaseline = 'bottom'; if (!mini && !bare) g.fillText(`FTP ${ftp}`, W - padR - 4, Y(ftp) - 3);
   const actual = o ? o.actual : (wk.active ? wk.actual : null); if (!actual || !actual.length) return;
   // actual power
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   g.beginPath(); let started = false;
   actual.forEach(a => { if (a.x < t0 - 5) return; const x = X(a.x), y = Y(a.p); started ? g.lineTo(x, y) : g.moveTo(x, y); started = true; });
-  g.strokeStyle = '#f2f6fc'; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
+  g.strokeStyle = C.pline; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
   // now marker
-  if (!o) { const px = X(pos); if (bare) { g.shadowColor = 'rgba(139,100,255,.9)'; g.shadowBlur = 10; } g.strokeStyle = bare ? '#a98bff' : '#ffffff'; g.lineWidth = bare ? 3 : 2; g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ph); g.stroke();
-  g.fillStyle = bare ? '#a98bff' : '#ffffff'; g.beginPath(); g.moveTo(px - 6, padT); g.lineTo(px + 6, padT); g.lineTo(px, padT + 9); g.closePath(); g.fill(); g.shadowBlur = 0; }
+  if (!o) { const px = X(pos); if (bare) { g.shadowColor = 'rgba(139,100,255,.9)'; g.shadowBlur = 10; } g.strokeStyle = bare ? '#a98bff' : C.pos; g.lineWidth = bare ? 3 : 2; g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ph); g.stroke();
+  g.fillStyle = bare ? '#a98bff' : C.pos; g.beginPath(); g.moveTo(px - 6, padT); g.lineTo(px + 6, padT); g.lineTo(px, padT + 9); g.closePath(); g.fill(); g.shadowBlur = 0; }
   g.restore();
 }
 function drawWorkout(covered) {
@@ -1808,33 +1884,33 @@ function rtTilesDraw(g, v) {
   const wx0 = v.cx - v.W / 2 / v.s, wx1 = v.cx + v.W / 2 / v.s, wy0 = v.cy - v.H / 2 / v.s, wy1 = v.cy + v.H / 2 / v.s;
   const tx0 = Math.floor(wx0 * n), tx1 = Math.floor(wx1 * n), ty0 = Math.max(0, Math.floor(wy0 * n)), ty1 = Math.min(n - 1, Math.floor(wy1 * n));
   if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 60) return;
-  g.save(); g.filter = 'invert(1) hue-rotate(200deg) saturate(.45) brightness(.72) contrast(1.05)';
+  g.save(); g.filter = C.tilef;
   for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
     const t = rtTile(z, ((tx % n) + n) % n, ty); if (!t.ok) continue;
     g.drawImage(t, v.W / 2 + (tx / n - v.cx) * v.s, v.H / 2 + (ty / n - v.cy) * v.s, ts + .5, ts + .5);
   }
-  g.restore(); g.fillStyle = 'rgba(11,11,25,.38)'; g.fillRect(0, 0, v.W, v.H);
+  g.restore(); g.fillStyle = C.tilet; g.fillRect(0, 0, v.W, v.H);
 }
 function rtBase(W, H, dpr) {
   const key = `${W}x${H}x${dpr}|${rt.id}|${rt.tiles}|${rt.tilesLoaded}`; if (rt.base && rt.baseKey === key) return rt.base;
   const cv = rt.base || (rt.base = document.createElement('canvas')); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); const v = rtView(W, H), n = rt.n;
-  g.fillStyle = '#0e0e20'; g.fillRect(0, 0, W, H);
+  g.fillStyle = C.map; g.fillRect(0, 0, W, H);
   if (rt.tiles) rtTilesDraw(g, v);
-  else { g.strokeStyle = 'rgba(31,52,83,.35)'; g.lineWidth = 1; g.beginPath(); for (let x = 30; x < W; x += 60) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = 30; y < H; y += 60) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke(); }
+  else { g.strokeStyle = C.mapgrid; g.lineWidth = 1; g.beginPath(); for (let x = 30; x < W; x += 60) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = 30; y < H; y += 60) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke(); }
   const X = new Float32Array(n), Y = new Float32Array(n);
   for (let i = 0; i < n; i++) { X[i] = W / 2 + (rt.wx[i] - v.cx) * v.s; Y[i] = H / 2 + (rt.wy[i] - v.cy) * v.s; }
   rt.proj = { X, Y }; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(X[0], Y[0]); for (let i = 1; i < n; i++) g.lineTo(X[i], Y[i]); g.strokeStyle = '#07071a'; g.lineWidth = 13; g.stroke();
+  g.beginPath(); g.moveTo(X[0], Y[0]); for (let i = 1; i < n; i++) g.lineTo(X[i], Y[i]); g.strokeStyle = C.mapedge; g.lineWidth = 13; g.stroke();
   g.globalAlpha = .45; g.lineWidth = 7;
   for (const [i0, i1, c] of rt.runs) { g.beginPath(); g.moveTo(X[i0], Y[i0]); for (let i = i0 + 1; i <= i1; i++) g.lineTo(X[i], Y[i]); g.strokeStyle = c; g.stroke(); }
   g.globalAlpha = 1;
   // kilometre markers
   const km = rt.total / 1000, sk = [1, 2, 5, 10, 20, 50].find(s => km / s <= 10) || 100;
   g.font = '800 11px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let k = sk; k * 1000 < rt.total - 300; k += sk) { const i = Math.round(k * 1000 / rt.step); g.beginPath(); g.arc(X[i], Y[i], 10, 0, 7); g.fillStyle = '#14142a'; g.fill(); g.strokeStyle = '#2a2a4a'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#9a98b8'; g.fillText(k, X[i], Y[i] + .5); }
-  g.beginPath(); g.arc(X[0], Y[0], 9, 0, 7); g.fillStyle = '#e8f0ff'; g.fill(); g.strokeStyle = '#07071a'; g.lineWidth = 3; g.stroke();
-  g.beginPath(); g.arc(X[n - 1], Y[n - 1], 9, 0, 7); g.fillStyle = '#07071a'; g.fill(); g.strokeStyle = '#a98bff'; g.lineWidth = 3; g.stroke();
+  for (let k = sk; k * 1000 < rt.total - 300; k += sk) { const i = Math.round(k * 1000 / rt.step); g.beginPath(); g.arc(X[i], Y[i], 10, 0, 7); g.fillStyle = C.card; g.fill(); g.strokeStyle = C.line; g.lineWidth = 1.5; g.stroke(); g.fillStyle = C.mute; g.fillText(k, X[i], Y[i] + .5); }
+  g.beginPath(); g.arc(X[0], Y[0], 9, 0, 7); g.fillStyle = '#e8f0ff'; g.fill(); g.strokeStyle = C.mapedge; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(X[n - 1], Y[n - 1], 9, 0, 7); g.fillStyle = C.mapedge; g.fill(); g.strokeStyle = C.acc; g.lineWidth = 3; g.stroke();
   rt.baseKey = key; return cv;
 }
 function rtDraw() {
@@ -1854,8 +1930,8 @@ function rtDraw() {
     }
   }
   g.globalAlpha = 1;
-  g.beginPath(); g.arc(rx, ry, 21, 0, 7); g.fillStyle = 'rgba(139,100,255,.22)'; g.fill();
-  g.beginPath(); g.arc(rx, ry, 11, 0, 7); g.fillStyle = '#a98bff'; g.fill(); g.strokeStyle = '#07071a'; g.lineWidth = 3.5; g.stroke();
+  g.beginPath(); g.arc(rx, ry, 21, 0, 7); g.fillStyle = C.fill; g.fill();
+  g.beginPath(); g.arc(rx, ry, 11, 0, 7); g.fillStyle = C.acc; g.fill(); g.strokeStyle = C.mapedge; g.lineWidth = 3.5; g.stroke();
 }
 
 // ---- Elevation strip ----
@@ -1868,7 +1944,7 @@ function rtElev(cv, bare) {
   const span = Math.max(60, hi - lo), lo2 = lo - span * .15, hi2 = lo2 + span * 1.35;
   const X = i => padL + i * rt.step / rt.total * pw, Y = e => padT + ph - (e - lo2) / (hi2 - lo2) * ph, base = padT + ph, px = padL + rt.pos / rt.total * pw;
   const poly = (i0, i1) => { g.beginPath(); g.moveTo(X(i0), base); for (let i = i0; i <= i1; i++) g.lineTo(X(i), Y(rt.ele[i])); g.lineTo(X(i1) + .8, Y(rt.ele[i1])); g.lineTo(X(i1) + .8, base); g.closePath(); };
-  const mix = (hex, a) => { const v = parseInt(hex.slice(1), 16), r = v >> 16, gg = (v >> 8) & 255, b = v & 255; return `rgb(${Math.round(15 + (r - 15) * a)},${Math.round(28 + (gg - 28) * a)},${Math.round(49 + (b - 49) * a)})`; };   // opaque, so neighbouring pieces leave no seams
+  const mix = (hex, a) => { const v = parseInt(hex.slice(1), 16), r = v >> 16, gg = (v >> 8) & 255, b = v & 255; const [mr, mg, mb] = C.mix; return `rgb(${Math.round(mr + (r - mr) * a)},${Math.round(mg + (gg - mg) * a)},${Math.round(mb + (b - mb) * a)})`; };   // opaque, so neighbouring pieces leave no seams
   for (const pass of [0, 1]) {
     g.save(); if (pass) { g.beginPath(); g.rect(0, 0, px, H); g.clip(); }
     for (const [i0, i1, c] of rt.runs) { poly(i0, i1); g.fillStyle = mix(c, pass ? .78 : .28); g.fill(); }
@@ -1878,11 +1954,11 @@ function rtElev(cv, bare) {
   for (const [i0, i1, c] of rt.runs) { g.beginPath(); for (let i = i0; i <= i1; i++) i === i0 ? g.moveTo(X(i), Y(rt.ele[i])) : g.lineTo(X(i), Y(rt.ele[i])); g.strokeStyle = c; g.stroke(); }
   if (!bare) {
     const km = rt.total / 1000, sk = [1, 2, 5, 10, 20, 50].find(s => km / s <= 10) || 100;
-    g.font = '700 11px Nunito, sans-serif'; g.fillStyle = '#9a98b8'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = '700 11px Nunito, sans-serif'; g.fillStyle = C.mute; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     for (let k = 0; k * 1000 <= rt.total; k += sk) { const x = padL + k * 1000 / rt.total * pw; g.fillText(k === 0 ? '0 km' : k, Math.min(W - 14, Math.max(14, x)), H - 4); }
   }
-  g.strokeStyle = '#a98bff'; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(px, padT); g.lineTo(px, base); g.stroke(); g.setLineDash([]);
-  g.beginPath(); g.arc(px, Y(eleAt(rt.pos)), 7, 0, 7); g.fillStyle = '#a98bff'; g.fill(); g.strokeStyle = '#14142a'; g.lineWidth = 3; g.stroke();
+  g.strokeStyle = C.acc; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(px, padT); g.lineTo(px, base); g.stroke(); g.setLineDash([]);
+  g.beginPath(); g.arc(px, Y(eleAt(rt.pos)), 7, 0, 7); g.fillStyle = C.acc; g.fill(); g.strokeStyle = C.card; g.lineWidth = 3; g.stroke();
 }
 let _stripT = 0;
 function drawStripCard(view) {
@@ -1898,8 +1974,9 @@ function drawStripCard(view) {
 // ---------- Rendering ----------
 function zoneInfo(p) {
   const f = +$('ftp').value || 200, r = p / f;
-  return r < .55 ? [1,'Recovery','#8a88a2'] : r < .75 ? [2,'Endurance','#5b8fd6'] : r < .9 ? [3,'Tempo','#5bb086']
-       : r < 1.05 ? [4,'Threshold','#f5c842'] : r < 1.2 ? [5,'VO2max','#d97b3a'] : r < 1.46 ? [6,'Anaerobic','#e0505c'] : [7,'Neuromuscular','#b45fd0'];
+  const ink = C.id === 'light' ? ['#6b6b82','#2f6fc2','#2a8a5c','#a67c00','#c0601a','#c1323f','#85309f'] : ['#8a88a2','#5b8fd6','#5bb086','#f5c842','#d97b3a','#e0505c','#b45fd0'];
+  const i = r < .55 ? 0 : r < .75 ? 1 : r < .9 ? 2 : r < 1.05 ? 3 : r < 1.2 ? 4 : r < 1.46 ? 5 : 6;
+  return [i + 1, ['Recovery','Endurance','Tempo','Threshold','VO2max','Anaerobic','Neuromuscular'][i], ink[i]];
 }
 function render() {
   const s = session, p = live.power, z = p != null ? zoneInfo(p) : null;
@@ -1914,14 +1991,14 @@ function render() {
     $('tgt').firstChild.nodeValue = t; $('tgt').classList.toggle('hit', p != null && !off);
     const up = off && diff < 0, key = off ? (up ? 'up' : 'down') : '';
     if ($('pArrow').dataset.k !== key) { $('pArrow').dataset.k = key;
-      $('pArrow').innerHTML = `<svg viewBox="0 0 24 24" class="${off ? 'on' : ''}" fill="${up ? '#a98bff' : '#ff4d6d'}"><title>${up ? 'Push harder' : 'Ease off'}</title><path d="${up ? 'M12 3 2.5 14H8v7h8v-7h5.5z' : 'M12 21 2.5 10H8V3h8v7h5.5z'}"/></svg>`; }
+      $('pArrow').innerHTML = `<svg viewBox="0 0 24 24" class="${off ? 'on' : ''}" fill="${up ? C.acc : '#ff4d6d'}"><title>${up ? 'Push harder' : 'Ease off'}</title><path d="${up ? 'M12 3 2.5 14H8v7h8v-7h5.5z' : 'M12 21 2.5 10H8V3h8v7h5.5z'}"/></svg>`; }
   } else if (wk.active) { $('tgt').firstChild.nodeValue = freeStep ? '--' : currentTarget(); $('tgt').classList.remove('hit'); if ($('pArrow').dataset.k) { $('pArrow').dataset.k = ''; $('pArrow').innerHTML = ''; }
   } else if ($('pArrow').dataset.k) { $('pArrow').dataset.k = ''; $('pArrow').innerHTML = ''; }
   $('hr').firstChild.nodeValue = live.hr ?? '--'; $('hrAvg').textContent = `avg ${avg(s.hrSum, s.hrN)} bpm`;
   $('cad').firstChild.nodeValue = live.cadence != null ? Math.round(live.cadence) : '--'; $('cadAvgR').textContent = `avg ${avg(s.cadSum, s.cadN)} rpm`;
   { const cs = wk.active && wk.def.steps[wk.idx].cad, c = live.cadence, el = $('cadAvg'); el.style.color = ''; el.textContent = '';
     if (cs) { const lo = cs[0], hi = cs[1]; el.textContent = `Target ${lo}–${hi} rpm`;
-      if (c != null && session.state === 'running') { if (c < lo - 3) { el.textContent = `▲ Speed up · ${lo}–${hi} rpm`; el.style.color = '#a98bff'; } else if (c > hi + 3) { el.textContent = `▼ Slow down · ${lo}–${hi} rpm`; el.style.color = '#ff4d6d'; } else { el.style.color = '#a98bff'; } } } }
+      if (c != null && session.state === 'running') { if (c < lo - 3) { el.textContent = `▲ Speed up · ${lo}–${hi} rpm`; el.style.color = C.acc; } else if (c > hi + 3) { el.textContent = `▼ Slow down · ${lo}–${hi} rpm`; el.style.color = '#ff4d6d'; } else { el.style.color = C.acc; } } } }
   $('time').textContent = fmtTime(s.elapsed);
   $('speed').firstChild.nodeValue = live.speed != null ? live.speed.toFixed(1) : '--';
   $('speedAvg').textContent = `avg ${s.spdN ? (s.spdSum/s.spdN).toFixed(1) : '--'} km/h`;
@@ -1942,7 +2019,7 @@ function drawChart() {
   const cv = $('chart'), dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== w*dpr) { cv.width = w*dpr; cv.height = h*dpr; }
   const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
-  g.strokeStyle = '#2a2a4a'; g.lineWidth = 1;
+  g.strokeStyle = C.line; g.lineWidth = 1;
   for (let i=0;i<=4;i++){ const y=h*i/4; g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
   if (history.length < 2) return;
   const maxP = Math.max(300, ...history.map(x=>x.p)) * 1.1, maxH = 200;
@@ -1951,8 +2028,8 @@ function drawChart() {
     g.strokeStyle = color; g.lineWidth = 2; g.stroke();
     if (fill) { g.lineTo((history.length-1)/299*w, h); g.lineTo(0,h); g.closePath(); g.fillStyle = fill; g.fill(); }
   };
-  line('p', maxP, '#a98bff', 'rgba(139,100,255,.18)');
-  if (history.some(x=>x.h)) line('h', maxH, '#ff8fa3');
+  line('p', maxP, C.acc, C.fill);
+  if (history.some(x=>x.h)) line('h', maxH, C.hr);
 }
 render();
 
@@ -2007,32 +2084,32 @@ function drawSeriesChart(g, x, y, w, h, series) {
   const n = Math.min(P.length, 320), step = P.length / n, pick = arr => { const o = []; for (let i = 0; i < n; i++) { const a = arr.slice(Math.floor(i * step), Math.max(Math.floor((i + 1) * step), Math.floor(i * step) + 1)); o.push(a.reduce((q, r) => q + r, 0) / a.length); } return o; };
   const pw = pick(P), hr = pick(series.hr || []), maxP = Math.max(150, ...pw) * 1.15;
   const path = (arr, max) => { g.beginPath(); arr.forEach((v, i) => { const px = x + i / (n - 1) * w, py = y + h - (v / max) * h; i ? g.lineTo(px, py) : g.moveTo(px, py); }); };
-  g.strokeStyle = '#222244'; g.lineWidth = 1; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(x, y + h * i / 4); g.lineTo(x + w, y + h * i / 4); g.stroke(); }
-  path(pw, maxP); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fillStyle = 'rgba(139,100,255,.28)'; g.fill();
-  path(pw, maxP); g.strokeStyle = '#a98bff'; g.lineWidth = 4; g.lineJoin = 'round'; g.stroke();
-  if (hr.some(v => v)) { path(hr, 200); g.strokeStyle = '#ff8fa3'; g.lineWidth = 3.5; g.stroke(); }
+  g.strokeStyle = C.grid; g.lineWidth = 1; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(x, y + h * i / 4); g.lineTo(x + w, y + h * i / 4); g.stroke(); }
+  path(pw, maxP); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fillStyle = C.fill; g.fill();
+  path(pw, maxP); g.strokeStyle = C.acc; g.lineWidth = 4; g.lineJoin = 'round'; g.stroke();
+  if (hr.some(v => v)) { path(hr, 200); g.strokeStyle = C.hr; g.lineWidth = 3.5; g.stroke(); }
 }
 function buildShareImage(rec) {
   rec = rec || rideRecord();
   const W = 1600, H = 1200, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d'), def = defOf(rec), ftp = rec.ftp || 200, FONT = 'Nunito, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif', X0 = 120, X1 = W - 120;
-  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#1b1b36'); bg.addColorStop(1, '#0b0b19'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, C.card2); bg.addColorStop(1, C.bg); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   // Strava puts a "Virtual" badge over the top-left corner, so the title starts below it.
   let fs = 68; g.font = `700 ${fs}px ${FONT}`; while (g.measureText(rec.name).width > X1 - X0 && fs > 34) { fs -= 2; g.font = `700 ${fs}px ${FONT}`; }
-  g.fillStyle = '#f2f6fc'; g.fillText(rec.name, X0, 262);
-  g.fillStyle = '#9a98b8'; g.font = `400 30px ${FONT}`;
+  g.fillStyle = C.text; g.fillText(rec.name, X0, 262);
+  g.fillStyle = C.mute; g.font = `400 30px ${FONT}`;
   g.fillText(new Date(rec.start).toLocaleString([], { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + (def ? `  ·  FTP ${ftp} W` : ''), X0, 316);
   const items = [['TIME', fmtTime(rec.elapsed)], ['DISTANCE', (rec.distance / 1000).toFixed(1) + ' km'], ['AVG POWER', rec.avgPower ? rec.avgPower + ' W' : '–'],
                  ['NORM. POWER', rec.np ? rec.np + ' W' : '–'], ['AVG HR', rec.avgHr ? rec.avgHr + ' bpm' : '–']];
   items.forEach((it, i) => { const x = X0 + i * 272;
-    g.fillStyle = '#9a98b8'; g.font = `600 20px ${FONT}`; g.fillText(it[0].split('').join(String.fromCharCode(8202)), x, 410);
-    g.fillStyle = '#ffffff'; g.font = `700 52px ${FONT}`; g.fillText(it[1], x, 472); });
+    g.fillStyle = C.mute; g.font = `600 20px ${FONT}`; g.fillText(it[0].split('').join(String.fromCharCode(8202)), x, 410);
+    g.fillStyle = C.text; g.font = `700 52px ${FONT}`; g.fillText(it[1], x, 472); });
   if (def) {
     const sub = document.createElement('canvas'), actual = (rec.wkActual || []).map(a => ({ x: a[0], p: a[1] }));
     drawProfile(sub, 0, def.total, 0, { W: X1 - X0, H: 500, def, ftp, actual, sc: 2.1 }); g.drawImage(sub, X0, 528);
   } else drawSeriesChart(g, X0 + 20, 540, X1 - X0 - 40, 470, rec.series || {});
-  g.fillStyle = '#9a98b8'; g.font = `400 24px ${FONT}`; g.fillText(def ? 'Planned workout  ·  white line = your power' : 'Power (purple)  ·  Heart rate (pink)', X0, 1108);
+  g.fillStyle = C.mute; g.font = `400 24px ${FONT}`; g.fillText(def ? 'Planned workout  ·  line = your power' : 'Power (purple)  ·  Heart rate (pink)', X0, 1108);
   g.textAlign = 'right'; g.font = `800 34px ${FONT}`; const lg = g.createLinearGradient(X1 - 200, 0, X1, 0); lg.addColorStop(0, '#4da3ff'); lg.addColorStop(.6, '#8c6df5'); lg.addColorStop(1, '#ff5d73');
   const wmW = g.measureText('FREEHUB').width; g.fillStyle = lg; g.fillText('FREEHUB', X1, 1112);
   if (markImg.complete && markImg.naturalWidth) { g.save(); g.beginPath(); g.roundRect ? g.roundRect(X1 - wmW - 18 - 56, 1112 - 44, 56, 56, 12) : g.rect(X1 - wmW - 74, 1068, 56, 56); g.clip(); g.drawImage(markImg, X1 - wmW - 18 - 56, 1112 - 44, 56, 56); g.restore(); }
@@ -2193,17 +2270,17 @@ function driftResult(d) {
 // ---- Progress screen ----
 function svgBars(vals, labels, color, unit) {
   const W = 600, H = 150, pL = 34, pB = 22, pT = 8, n = vals.length, max = Math.max(1, ...vals) * 1.15, bw = (W - pL) / n; let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
-  for (let i = 0; i <= 3; i++) { const y = pT + (H - pT - pB) * (1 - i / 3), v = max * i / 3; s += `<line x1="${pL}" x2="${W}" y1="${y}" y2="${y}" stroke="#2a2a4a"/><text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#9a98b8" font-size="11">${v.toFixed(v < 10 ? 1 : 0)}</text>`; }
-  vals.forEach((v, i) => { const h = (H - pT - pB) * v / max, x = pL + i * bw + bw * .18; s += `<rect x="${x.toFixed(1)}" y="${(H - pB - h).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${Math.max(h, 0).toFixed(1)}" rx="4" fill="${color}"><title>${labels[i]}: ${v.toFixed(1)} ${unit || ''}</title></rect><text x="${(x + bw * .32).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#9a98b8" font-size="10">${labels[i]}</text>`; });
+  for (let i = 0; i <= 3; i++) { const y = pT + (H - pT - pB) * (1 - i / 3), v = max * i / 3; s += `<line x1="${pL}" x2="${W}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${pL - 6}" y="${y + 4}" text-anchor="end" style="fill:var(--mute)" font-size="11">${v.toFixed(v < 10 ? 1 : 0)}</text>`; }
+  vals.forEach((v, i) => { const h = (H - pT - pB) * v / max, x = pL + i * bw + bw * .18; s += `<rect x="${x.toFixed(1)}" y="${(H - pB - h).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${Math.max(h, 0).toFixed(1)}" rx="4" fill="${color}"><title>${labels[i]}: ${v.toFixed(1)} ${unit || ''}</title></rect><text x="${(x + bw * .32).toFixed(1)}" y="${H - 6}" text-anchor="middle" style="fill:var(--mute)" font-size="10">${labels[i]}</text>`; });
   return s + '</svg>';
 }
 function svgLine(vals, labels, color, dec) {
   const W = 600, H = 150, pL = 40, pB = 22, pT = 10, n = vals.length; let lo = Math.min(...vals), hi = Math.max(...vals); const padv = (hi - lo || 1) * .25; lo -= padv; hi += padv;
   const X = i => pL + (n === 1 ? (W - pL) / 2 : i / (n - 1) * (W - pL - 12)), Y = v => pT + (H - pT - pB) * (1 - (v - lo) / (hi - lo)); let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
-  for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3, y = Y(v); s += `<line x1="${pL}" x2="${W}" y1="${y}" y2="${y}" stroke="#2a2a4a"/><text x="${pL - 6}" y="${y + 4}" text-anchor="end" fill="#9a98b8" font-size="11">${v.toFixed(dec)}</text>`; }
+  for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3, y = Y(v); s += `<line x1="${pL}" x2="${W}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${pL - 6}" y="${y + 4}" text-anchor="end" style="fill:var(--mute)" font-size="11">${v.toFixed(dec)}</text>`; }
   s += `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${vals.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`;
   vals.forEach((v, i) => { s += `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="${color}"><title>${labels[i]}: ${v.toFixed(dec)}</title></circle>`; });
-  s += `<text x="${X(0)}" y="${H - 6}" fill="#9a98b8" font-size="10" text-anchor="start">${labels[0]}</text>`; if (n > 1) s += `<text x="${X(n - 1)}" y="${H - 6}" fill="#9a98b8" font-size="10" text-anchor="end">${labels[n - 1]}</text>`;
+  s += `<text x="${X(0)}" y="${H - 6}" style="fill:var(--mute)" font-size="10" text-anchor="start">${labels[0]}</text>`; if (n > 1) s += `<text x="${X(n - 1)}" y="${H - 6}" style="fill:var(--mute)" font-size="10" text-anchor="end">${labels[n - 1]}</text>`;
   return s + '</svg>';
 }
 const shortDate = iso => new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short' });
@@ -2221,13 +2298,13 @@ function renderProgress() {
       <div class="htile"><div class="label">This week</div><div class="v">${hrs[11].toFixed(1)} h</div><div class="s">${rides.filter(r => new Date(r.start) >= thisWk).length} rides</div></div>
       <div class="htile"><div class="label">Last 4 weeks</div><div class="v">${last4.toFixed(1)} h / wk</div><div class="s">average</div></div>
       <div class="htile"><div class="label">Zone 2 (measured)</div><div class="v">${z2 ? z2.w + ' W' : '–'}</div><div class="s">${z2 ? `${z2.hr} bpm · ${z2pct}% of FTP` : 'Do a drift test'}</div></div></div>
-    <div class="pcard"><h3>Weekly riding hours</h3><div class="sub">Last 12 weeks. Build gently: about 10% more per week, with an easier week every fourth.</div>${svgBars(hrs, weeks.map(w => w.getDate() + '/' + (w.getMonth() + 1)), '#a98bff', 'h')}</div>
-    <div class="pcard"><h3>FTP history</h3><div class="sub">${fh.length > 1 ? 'Each point is a time you changed your FTP.' : 'Only one FTP value so far. Run a ramp or 20-minute test and it will show here.'}</div>${fh.length > 1 ? svgLine(fh.map(x => x.w), fh.map(x => shortDate(x.d)), '#4da3ff', 0) : ''}
-      <div class="zleg" style="margin-top:6px">${fh.slice(-5).reverse().map(x => `<span style="--c:#4da3ff">${shortDate(x.d)}: ${x.w} W (${esc(x.src)})</span>`).join('')}</div></div>
-    <div class="pcard"><h3>Aerobic efficiency</h3><div class="sub">Watts per heartbeat on steady rides. If this creeps up over weeks at the same effort, your aerobic base is growing.</div>${steady.length >= 2 ? svgLine(steady.map(r => r.an.ef), steady.map(r => shortDate(r.start)), '#a98bff', 2) : '<div class="sub">Ride a couple of steady Zone 2 rides with your heart-rate strap and the trend appears here.</div>'}</div>
-    <div class="pcard"><h3>Aerobic drift</h3><div class="sub">Lower is better. Under 5% on longer steady rides shows a solid aerobic engine.</div>${drifts.length >= 2 ? svgLine(drifts.map(r => r.an.drift), drifts.map(r => shortDate(r.start)), '#ff8fa3', 1) : '<div class="sub">Steady rides of 25 minutes or more with a heart-rate strap show up here.</div>'}</div>
+    <div class="pcard"><h3>Weekly riding hours</h3><div class="sub">Last 12 weeks. Build gently: about 10% more per week, with an easier week every fourth.</div>${svgBars(hrs, weeks.map(w => w.getDate() + '/' + (w.getMonth() + 1)), C.acc, 'h')}</div>
+    <div class="pcard"><h3>FTP history</h3><div class="sub">${fh.length > 1 ? 'Each point is a time you changed your FTP.' : 'Only one FTP value so far. Run a ramp or 20-minute test and it will show here.'}</div>${fh.length > 1 ? svgLine(fh.map(x => x.w), fh.map(x => shortDate(x.d)), C.blue, 0) : ''}
+      <div class="zleg" style="margin-top:6px">${fh.slice(-5).reverse().map(x => `<span style="--c:${C.blue}">${shortDate(x.d)}: ${x.w} W (${esc(x.src)})</span>`).join('')}</div></div>
+    <div class="pcard"><h3>Aerobic efficiency</h3><div class="sub">Watts per heartbeat on steady rides. If this creeps up over weeks at the same effort, your aerobic base is growing.</div>${steady.length >= 2 ? svgLine(steady.map(r => r.an.ef), steady.map(r => shortDate(r.start)), C.acc, 2) : '<div class="sub">Ride a couple of steady Zone 2 rides with your heart-rate strap and the trend appears here.</div>'}</div>
+    <div class="pcard"><h3>Aerobic drift</h3><div class="sub">Lower is better. Under 5% on longer steady rides shows a solid aerobic engine.</div>${drifts.length >= 2 ? svgLine(drifts.map(r => r.an.drift), drifts.map(r => shortDate(r.start)), C.hr, 1) : '<div class="sub">Steady rides of 25 minutes or more with a heart-rate strap show up here.</div>'}</div>
     <div class="pcard"><h3>Your power zones</h3><div class="sub">Based on an FTP of ${f} W.${z2 ? ` Your measured Zone 2 is ${z2.w} W (${z2pct}% of FTP)${z2pct > 75 ? ', above the usual 55–75%. Either your real FTP is higher than the number set, or your aerobic base is strong. A ramp test will tell you which.' : '.'}` : ' Do a Zone 2 drift test to measure your own.'}</div>
-      <table class="ztable">${zRows}${z2 ? `<tr style="--c:#fff"><td>Zone 2, measured</td><td>${z2.w} W · ${z2.hr} bpm</td></tr>` : ''}</table></div>
+      <table class="ztable">${zRows}${z2 ? `<tr style="--c:${C.text}"><td>Zone 2, measured</td><td>${z2.w} W · ${z2.hr} bpm</td></tr>` : ''}</table></div>
     <div class="sub" style="margin-top:6px">Guidance from standard training rules, not medical advice. Stop if you feel unwell.</div>`;
 }
 $('progBody').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.act === 'close') $('progOverlay').classList.remove('open'); });
@@ -2320,7 +2397,7 @@ function renderPlanEdit() {
       <div><span class="label">Weeks</span><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button data-act="wminus" ${pe.days.length <= 1 ? 'disabled' : ''}>−</button><b style="min-width:24px;text-align:center">${pe.days.length}</b><button data-act="wplus" ${pe.days.length >= 24 ? 'disabled' : ''}>＋</button></div></div></div>
     <div class="label" style="margin:12px 0 8px">Pick a session for each day (days follow the start date)</div>
     <div class="pmatrix"><div></div>${heads.map(h => `<div class="label" style="text-align:center">${h}</div>`).join('')}${pe.days.map((wd, wi) => `<div class="label">Week ${wi + 1}</div>` + wd.map((sid, d) => `<select data-w="${wi}" data-d="${d}">${opts(sid)}</select>`).join('')).join('')}</div>
-    <div class="sub" id="peErr" style="color:#ff8a9b;min-height:18px;margin-top:10px"></div>
+    <div class="sub" id="peErr" style="color:var(--bad);min-height:18px;margin-top:10px"></div>
     <div class="mactions"><button class="primary" data-act="psave">Save plan</button><button data-act="pcancel">Cancel</button>${pe.isNew ? '' : '<button class="ghost-danger" data-act="pdel">Delete plan</button>'}</div>`;
 }
 $('planBody').addEventListener('input', e => { if (planView === 'edit' && e.target.id === 'peName') pe.name = e.target.value; });
@@ -2673,11 +2750,20 @@ if (window.FREEHUB_WEB) {
 }
 loadStrava();
 
+// ---- Settings ----
+function openSettings() { $('setOverlay').classList.add('open'); const cur = document.querySelector('.themeCard[aria-checked="true"]'); if (cur) cur.focus(); }
+function closeSettings() { $('setOverlay').classList.remove('open'); }
+$('btnSettings').onclick = openSettings; $('setClose').onclick = closeSettings;
+$('setOverlay').addEventListener('mousedown', e => { if (e.target === $('setOverlay')) closeSettings(); });
+document.querySelectorAll('.themeCard').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+applyTheme(C.id, false);
+
 // ---------- Companion sync ----------
 function snapshot() {
   const s = session;
   const phase = modalOpen ? 'summary' : s.state;
-  return { ts: Date.now(), phase, trainer: connected(), strava: stravaConnected,
+  return { ts: Date.now(), theme: C.id, phase, trainer: connected(), strava: stravaConnected,
     live: { power: live.power, hr: live.hr, cadence: live.cadence != null ? Math.round(live.cadence) : null, speed: live.speed,
             zone: live.power != null ? zoneInfo(live.power).slice(0,3) : null },
     elapsed: s.elapsed, distance: s.distance, kj: Math.round(s.joules/1000),
