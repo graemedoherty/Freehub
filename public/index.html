@@ -720,10 +720,8 @@
     <nav class="nav" aria-label="Main">
       <button id="btnSessions" title="Browse your sessions or build a new one">Sessions</button>
       <button id="btnPlan" title="Your training plan">Plan<i class="pdot" id="planDot"></i></button>
-      <button id="btnRoute" title="Ride a real route from a GPX file">Route</button>
       <button id="btnHist" title="Past rides">History</button>
       <button id="btnProg" title="FTP history, fitness trends and your zones">Progress</button>
-      <button id="btnYt" title="Watch a YouTube video with your ride data">YouTube</button>
     </nav>
   <div class="conn">
     <div class="pill"><span class="dot" id="dotTrainer"></span><span id="txtTrainer">Trainer: not connected</span></div>
@@ -2645,7 +2643,6 @@ document.querySelectorAll('#ytHud .yc').forEach(c => {
   const b = document.createElement('div'); b.className = 'ytb'; b.style.setProperty('--ic', ic[0]); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[1]}</svg>`; c.appendChild(b);
 });
 setInterval(() => { if (ytFull()) ytUpdate(); }, 500);
-$('btnYt').onclick = () => setView('video');
 // The main tile shows one of three things: the workout, the route map, or a YouTube video. The video can also go full screen with data over it.
 let prevView = 'workout', ytFsReq = false;
 function setView(v) {
@@ -2654,7 +2651,6 @@ function setView(v) {
   if (cur === 'video') { ytLeaveFull(); try { if (ytReady && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch {} }
   mt.dataset.view = v; document.body.dataset.view = v; $('ytMode').classList.toggle('open', v === 'video');
   document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  $('btnRoute').classList.toggle('on', v === 'route'); $('btnYt').classList.toggle('on', v === 'video');
   drawWorkout._t = 0; rt.dirty = true; _stripT = 0;
   if (v === 'video') { ytApplySize(); try { const l = localStorage.getItem('freehub.yt'); if (l && !$('ytUrl').value) $('ytUrl').value = l; } catch {} ytUpdate(); ytWake(); if (!ytPlayer) setTimeout(() => $('ytUrl').focus(), 50); else if (ytReady && ytPlayer.playVideo) ytPlayer.playVideo(); }
 }
@@ -2679,7 +2675,7 @@ ytApplyGlass();
 // Commands from the phone companion. (Browsers only allow fullscreen from a click on this page, so ⛶ can't be triggered remotely; if it is already fullscreen it stays that way.)
 function ytRemote(cmd, url) {
   if (cmd === 'yt-open') {
-    if (!ytOpen()) $('btnYt').click();
+    if (!ytOpen()) setView('video');
     if (url && url.trim()) { $('ytUrl').value = url.trim(); ytGo(); }
     else if (!ytPlayer) { try { const l = localStorage.getItem('freehub.yt'); if (l) { $('ytUrl').value = l; ytGo(); } } catch {} }
     return;
@@ -2740,7 +2736,6 @@ $('rtDel').onclick = () => {
   rt.on = false; rt.id = null; try { localStorage.removeItem('freehub.rt.id'); } catch {} rtSyncUi(); toast('Route removed.', 2000);
 };
 document.querySelectorAll('.seg button').forEach(b => { b.onclick = () => setView(b.dataset.v); });
-$('btnRoute').onclick = () => setView('route');
 rtSyncUi();
 { const hd = document.querySelector('header.top'), bw = $('browserWarn'), sync = () => document.documentElement.style.setProperty('--hdr', (hd.offsetHeight + (bw.hidden ? 0 : bw.offsetHeight)) + 'px'); sync(); if (window.ResizeObserver) { const ro = new ResizeObserver(sync); ro.observe(hd); ro.observe(bw); } }
 
