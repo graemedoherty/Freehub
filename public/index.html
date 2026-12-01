@@ -660,7 +660,7 @@
   /* ===== Zone bar ===== */
   .zoneBar { flex:none; padding:0 2px; }
   .zbTrack { display:flex; gap:2px; height:22px; } .zbTrack i { display:flex; align-items:center; justify-content:center; font-style:normal; font-size:11px; font-weight:800; color:#fff; border-radius:4px; min-width:0; }
-  .zbTrack i:nth-child(1) { border-radius:8px 4px 4px 8px; } .zbTrack i:nth-child(4) { color:#14142a; } .zbTrack i:last-child { border-radius:4px 8px 8px 4px; }
+  .zbTrack i:nth-child(1) { border-radius:8px 4px 4px 8px; } .zbTrack i:last-child { border-radius:4px 8px 8px 4px; }
   .zbLab { display:flex; gap:2px; margin-top:3px; } .zbLab span { display:flex; flex-direction:column; align-items:center; min-width:0; line-height:1.15; }
   .zbLab b { font-size:11px; color:var(--text); font-weight:700; } .zbLab small { font-size:10px; color:var(--mute); }
   body[data-wk="1"] .zoneBar { display:none; }
@@ -708,6 +708,15 @@
     .tiles .tile.big #zone { margin-left:84px; }
     .tiles .tile.big .val { font-size:clamp(56px,9vh,104px); }
   }
+
+  /* Zone colours */
+  .znCards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .znCard { display:flex; flex-direction:column; align-items:stretch; gap:8px; text-align:left; padding:10px; border-radius:14px; background:var(--card2); border:1px solid var(--line); cursor:pointer; color:var(--text); }
+  .znCard b { font-size:13px; } .znCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .znStrip { display:flex; height:22px; border-radius:7px; overflow:hidden; gap:1px; } .znStrip i { flex:1; display:block; }
+  .znPicks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:flex-end; }
+  .znPickL { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--mute); font-weight:700; }
+  .znPickL input { width:44px; height:34px; padding:0; border:1px solid var(--line2); border-radius:8px; background:none; cursor:pointer; }
 
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
@@ -1083,6 +1092,11 @@
       <button type="button" class="layCard" role="radio" aria-checked="false" data-layout="float"><span class="lpv l-float"><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i></span><b>Wide</b><span class="sub">Fields above and below, guide full width</span></button>
     </div>
   </div>
+  <div class="setSec"><div class="label">Zone colours</div>
+    <div class="sub" style="margin:2px 0 12px">Colours for your power zones on the workout chart, power number, zone bar and ride summary. Pick a scheme, or tap a colour below to make your own.</div>
+    <div class="znCards" id="znCards" role="radiogroup" aria-label="Zone colour scheme"></div>
+    <div class="znPicks"><span id="znPicks" style="display:contents"></span><button type="button" id="znReset" style="margin-left:auto">Reset to Classic</button></div>
+  </div>
   <div class="setSec"><div class="label">Riding</div>
     <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
     <label class="setRow"><input type="checkbox" id="setCoach"><span><b>Show ride messages</b><span class="sub">Pop-up heads-ups during a session: what’s coming up, when an interval is about to end, and a summary when you finish.</span></span></label>
@@ -1279,7 +1293,7 @@ function resetAll() {
 let _zbk = '';
 function zbRender(ftp) {
   if (_zbk === String(ftp)) return; _zbk = String(ftp); const el = $('zoneBar'); if (!el) return;
-  el.innerHTML = '<div class="zbTrack">' + ZONES.map(z => `<i style="flex:${(z[2] - z[1]) * 100};background:${z[3]}">${z[0].slice(0, 2)}</i>`).join('') + '</div><div class="zbLab">' + ZONES.map(z => `<span style="flex:${(z[2] - z[1]) * 100}"><b>${Math.round(z[2] * 100)}%</b><small>${Math.round(z[2] * ftp)}</small></span>`).join('') + '</div>';
+  el.innerHTML = '<div class="zbTrack">' + ZONES.map(z => `<i style="flex:${(z[2] - z[1]) * 100};background:${z[3]};color:${onZone(z[3])}">${z[0].slice(0, 2)}</i>`).join('') + '</div><div class="zbLab">' + ZONES.map(z => `<span style="flex:${(z[2] - z[1]) * 100}"><b>${Math.round(z[2] * 100)}%</b><small>${Math.round(z[2] * ftp)}</small></span>`).join('') + '</div>';
 }
 const FREE_ID = '__free', isFreeSel = () => $('wkSel').value === FREE_ID;
 function updateButtons() {
@@ -1934,6 +1948,7 @@ function applyTheme(id, save) {
   if ($('hStack') && histRec) { try { drawStack($('hStack'), histRec.series || {}); } catch {} }
 }
 const ZONES = [['Z1 Recovery', 0, .55, '#66667a'], ['Z2 Endurance', .55, .75, '#5b8fd6'], ['Z3 Tempo', .75, .9, '#5aae85'], ['Z4 Threshold', .9, 1.05, '#f5c842'], ['Z5 VO2 max', 1.05, 1.2, '#d8793a'], ['Z6 Anaerobic', 1.2, 1.46, '#c1323f'], ['Z7 Neuromuscular', 1.46, 2, '#85309f']];
+const onZone = hex => { const n = parseInt(String(hex).replace('#', '').padEnd(6, '0').slice(0, 6), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (.2126 * r + .7152 * g + .0722 * b) / 255 > .62 ? '#14142a' : '#fff'; };
 const zoneColor = f => ZONES[f < .55 ? 0 : f < .75 ? 1 : f < .9 ? 2 : f < 1.05 ? 3 : f < 1.2 ? 4 : f < 1.46 ? 5 : 6][3];
 function playPos() {
   if (!wk.active) return 0;
@@ -1952,7 +1967,7 @@ document.addEventListener('mousemove', e => {
   const mid = (st.from + st.to) / 2, zi = mid < .55 ? 0 : mid < .75 ? 1 : mid < .9 ? 2 : mid < 1.05 ? 3 : mid < 1.2 ? 4 : mid < 1.46 ? 5 : 6, zn = ZONES[zi][0].split(' ')[0];
   const lab = st.label.replace(/\s*·\s*\d+\s*W\s*$/i, ''), row = (k, v) => `<div class="pr"><span>${k}</span><span>${v}</span></div>`;
   ptip.style.setProperty('--zc', st.free ? '' : ZONES[zi][3]);
-  ptip.innerHTML = `<div class="zb${zi === 3 && !st.free ? ' dk' : ''}">${st.free ? 'Free' : 'Zone ' + (zi + 1)}</div><div class="ph">${esc(lab)}</div><div class="pv">` + (st.free ? `<span class="pw" style="font-size:20px">Free effort</span>` : `<span class="pw">${a === b ? a : a + '→' + b}<small>W</small></span><span class="pp">${pct}</span>`) + `</div>`
+  ptip.innerHTML = `<div class="zb${!st.free && onZone(ZONES[zi][3]) !== '#fff' ? ' dk' : ''}">${st.free ? 'Free' : 'Zone ' + (zi + 1)}</div><div class="ph">${esc(lab)}</div><div class="pv">` + (st.free ? `<span class="pw" style="font-size:20px">Free effort</span>` : `<span class="pw">${a === b ? a : a + '→' + b}<small>W</small></span><span class="pp">${pct}</span>`) + `</div>`
     + row('Time', `${mmss(d.offsets[i])} – ${mmss(d.offsets[i] + st.dur)}`) + row('Length', mmss(st.dur))
     + (st.cad ? row('Cadence', `${st.cad[0]}–${st.cad[1]} rpm`) : '');
   ptip.style.display = 'block'; const w = ptip.offsetWidth; ptip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px'; ptip.style.top = (e.clientY + 16) + 'px';
@@ -1983,7 +1998,7 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   d.steps.forEach((st, i) => {
     const s0 = d.offsets[i], s1 = s0 + st.dur; if (s1 < t0 || s0 > t1) return;
-    const x0 = X(s0), x1 = X(s1), y0 = Y(st.from * ftp), y1 = Y(st.to * ftp), col = zoneColor((st.from + st.to) / 2), tcol = (st.from + st.to) / 2 >= .9 && (st.from + st.to) / 2 < 1.05 ? '#14142a' : '#fff';
+    const x0 = X(s0), x1 = X(s1), y0 = Y(st.from * ftp), y1 = Y(st.to * ftp), col = zoneColor((st.from + st.to) / 2), tcol = onZone(col);
     g.fillStyle = col; g.globalAlpha = bare ? .85 : 1;
     const gap = mini ? .5 : 1.5 * sc, bx0 = x0 + gap, bx1 = x1 - gap, base = Y(0), rr = Math.max(0, Math.min((mini ? 1.5 : 4 * sc), (bx1 - bx0) / 2, (base - Math.min(y0, y1)) / 2));
     g.beginPath(); g.moveTo(bx0, base); g.arcTo(bx0, y0, bx1, y1, rr); g.arcTo(bx1, y1, bx1, base, rr); g.lineTo(bx1, base); g.closePath(); g.fill();
@@ -2263,7 +2278,7 @@ function drawStripCard(view) {
 // ---------- Rendering ----------
 function zoneInfo(p) {
   const f = +$('ftp').value || 200, r = p / f;
-  const ink = C.id === 'light' ? ['#6b6b82','#2f6fc2','#2a8a5c','#a67c00','#c0601a','#c1323f','#85309f'] : ['#8a88a2','#5b8fd6','#5bb086','#f5c842','#d97b3a','#e0505c','#b45fd0'];
+  const ink = zoneInk();
   const i = r < .55 ? 0 : r < .75 ? 1 : r < .9 ? 2 : r < 1.05 ? 3 : r < 1.2 ? 4 : r < 1.46 ? 5 : 6;
   return [i + 1, ['Recovery','Endurance','Tempo','Threshold','VO2max','Anaerobic','Neuromuscular'][i], ink[i]];
 }
@@ -2474,6 +2489,55 @@ const histRec_inDetail = () => !!$('hImg');
 
 // ---- Coach foundations: ride analysis, how-it-felt rating, FTP history, Zone 2 profile, Progress screen ----
 const COACH_ZONES = ZONES.map((z, i) => i === 6 ? [z[0], z[1], 9, z[3]] : z);
+// ---------- Zone colour schemes (Settings > Zone colours) ----------
+const ZONE_SCHEMES = [
+  { id: 'classic', name: 'Classic', c: ['#66667a', '#5b8fd6', '#5aae85', '#f5c842', '#d8793a', '#c1323f', '#85309f'] },
+  { id: 'cb', name: 'Colour-blind safe', c: ['#999999', '#56B4E9', '#009E73', '#F0E442', '#E69F00', '#D55E00', '#CC79A7'] },
+  { id: 'heat', name: 'Heat', c: ['#6f7b9b', '#3f9fb3', '#7bc47f', '#f2d64b', '#f29a38', '#e5502f', '#a3223d'] },
+  { id: 'sunset', name: 'Sunset', c: ['#8b8fa8', '#5aa9e6', '#7fd1ae', '#ffd166', '#ff9f68', '#ff6b81', '#b04fd6'] },
+  { id: 'neon', name: 'Neon', c: ['#8a8fa3', '#00c2ff', '#19e68c', '#ffe600', '#ff8a00', '#ff2e63', '#b14cff'] },
+  { id: 'neoncyan', name: 'Neon cyan', c: ['#0e7490', '#0891b2', '#06b6d4', '#22d3ee', '#00e5ff', '#5cf2ff', '#b8faff'] },
+  { id: 'neonpink', name: 'Neon pink', c: ['#9d174d', '#be185d', '#db2777', '#ff2d95', '#ff4fae', '#ff7ac6', '#ffb3dd'] },
+  { id: 'synth', name: 'Synthwave', c: ['#4f46e5', '#7c3aed', '#a855f7', '#d946ef', '#ff2d95', '#ff5e7e', '#ffd166'] },
+  { id: 'blues', name: 'Blues (one colour)', c: ['#deebf7', '#c6dbef', '#9ecae1', '#6baed6', '#3e8ec4', '#1f6fb2', '#0b4f9a'] },
+  { id: 'greens', name: 'Greens (one colour)', c: ['#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c'] },
+  { id: 'purples', name: 'Purples (one colour)', c: ['#efedf5', '#dadaeb', '#bcbddc', '#9e9ac8', '#807dba', '#6a51a3', '#54278f'] },
+  { id: 'reds', name: 'Reds (one colour)', c: ['#fee0d2', '#fcbba1', '#fc9272', '#fb6a4a', '#ef3b2c', '#cb181d', '#a50f15'] },
+  { id: 'greys', name: 'Greys (one colour)', c: ['#e6e6e6', '#cfcfcf', '#b3b3b3', '#979797', '#7a7a7a', '#5e5e5e', '#444444'] },
+];
+const ZONE_NAMES = ['Recovery', 'Endurance', 'Tempo', 'Threshold', 'VO2 max', 'Anaerobic', 'Neuromuscular'];
+const HEX = /^#[0-9a-f]{6}$/i;
+let zoneState = { id: 'classic', custom: ZONE_SCHEMES[0].c.slice() }, zinkKey = '', zinkVal = [];
+const hexMix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+function zoneFills() { const sc = ZONE_SCHEMES.find(z => z.id === zoneState.id); return (sc ? sc.c : zoneState.custom).slice(); }
+function zoneInk() {   // text-safe versions of the zone colours for the current theme
+  const light = C.id === 'light', fills = zoneFills(), key = light + fills.join();
+  if (key === zinkKey) return zinkVal; zinkKey = key;
+  zinkVal = zoneState.id === 'classic' ? (light ? ['#6b6b82','#2f6fc2','#2a8a5c','#a67c00','#c0601a','#c1323f','#85309f'] : ['#8a88a2','#5b8fd6','#5bb086','#f5c842','#d97b3a','#e0505c','#b45fd0'])
+    : fills.map(f => light ? hexMix(f, '#000000', .32) : hexMix(f, '#ffffff', .14));
+  return zinkVal;
+}
+function applyZones(save) {
+  const f = zoneFills(); f.forEach((c, i) => { ZONES[i][3] = c; if (COACH_ZONES[i]) COACH_ZONES[i][3] = c; }); zinkKey = '';
+  if (save !== false) try { localStorage.setItem('freehub.zones', JSON.stringify(zoneState)); } catch {}
+  document.querySelectorAll('.znCard').forEach(b => b.setAttribute('aria-checked', b.dataset.zs === zoneState.id ? 'true' : 'false'));
+  document.querySelectorAll('.znPick').forEach((inp, i) => { inp.value = f[i]; });
+  try { drawWorkout(); drawChart(); zbRender(+$('ftp').value || 200); render(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; } } catch {}
+  if ($('mChart') && $('overlay').classList.contains('open')) { try { drawSummaryChart(); } catch {} }
+  try { pushState(); } catch {}
+}
+try { const z = JSON.parse(localStorage.getItem('freehub.zones') || 'null'); if (z && (z.id === 'custom' || ZONE_SCHEMES.some(s => s.id === z.id))) zoneState = { id: z.id, custom: Array.isArray(z.custom) && z.custom.length === 7 && z.custom.every(c => HEX.test(c)) ? z.custom : zoneState.custom }; } catch {}
+{
+  const strip = c => `<span class="znStrip">${c.map(x => `<i style="background:${x}"></i>`).join('')}</span>`;
+  $('znCards').innerHTML = ZONE_SCHEMES.map(z => `<button type="button" class="znCard" role="radio" aria-checked="false" data-zs="${z.id}">${strip(z.c)}<b>${z.name}</b></button>`).join('')
+    + `<button type="button" class="znCard" role="radio" aria-checked="false" data-zs="custom"><span class="znStrip" id="znCustomStrip"></span><b>Custom</b></button>`;
+  $('znPicks').innerHTML = ZONE_NAMES.map((n, i) => `<label class="znPickL"><input type="color" class="znPick" data-i="${i}" aria-label="Zone ${i + 1} ${n} colour"><span>Z${i + 1}</span></label>`).join('');
+  document.querySelectorAll('.znCard').forEach(b => b.onclick = () => { zoneState.id = b.dataset.zs; if (b.dataset.zs === 'custom') zoneState.custom = zoneState.custom.slice(); applyZones(); });
+  document.querySelectorAll('.znPick').forEach(inp => inp.oninput = () => { const f = zoneFills(); f[+inp.dataset.i] = inp.value; zoneState = { id: 'custom', custom: f }; applyZones(); });
+  $('znReset').onclick = () => { zoneState = { id: 'classic', custom: zoneState.custom }; applyZones(); };
+  const upd = applyZones; applyZones = function (save) { $('znCustomStrip').innerHTML = zoneState.custom.map(x => `<i style="background:${x}"></i>`).join(''); upd(save); };
+}
+applyZones(false);
 let profile = { ftpHistory: [], zone2: null }, pendingFtpSrc = null;
 const saveProfile = () => putJson('/api/store/profile', profile).catch(() => {});
 function logFtp(w, src) {

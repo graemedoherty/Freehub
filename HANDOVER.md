@@ -136,6 +136,8 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 
 **Layouts**: Settings > Layout (`freehub.layout`, `data-layout` on `<html>`, set before paint): Classic (default, fields right), Split (power/HR/cadence left, speed/NP/distance/time right, guide in the middle) and Wide (fields in a row above and below, guide full width). CSS-only via `display:contents` on `.tiles`; applies at 1101px and wider, smaller screens keep their own layouts.
 
+**Zone colours**: Settings > Zone colours (`freehub.zones` = {id, custom[7]}). `ZONE_SCHEMES` (classic, colour-blind safe, heat, sunset, neon, neon cyan, neon pink, synthwave, plus one-colour blues, greens, purples, reds and greys) plus a custom set of seven pickers. `applyZones()` writes the fills into `ZONES`/`COACH_ZONES` and redraws; `zoneInk()` derives text-safe colours per theme (classic keeps its hand-tuned ones); `onZone()` picks dark or white label text from brightness.
+
 **Ride messages**: `coach(kind,title,sub,ms)` pop-up (`#coach`, Settings > Riding > Show ride messages, `freehub.coach`). Fires from the workout engine: start (name, length, FTP), each new step (target and duration), halfway (steps of 10 min or more), 1 minute to go (steps of 3 min or more), 10-second heads-up naming the next step (flags a harder one), and a completion summary. Free rides get a start message.
 
 **Ride screen tweaks**: Skip, +1 min and End are small, quiet buttons on the "Full workout" caption line (`#wkCtl` in `.capRow`), freeing room for much larger step info on wide screens. Pop-up messages are larger and centre over the session panel on wide screens. Finished rides (review window and History) get stacked Speed/Power/Heart rate/Cadence charts with max and average (`drawStack`).
