@@ -709,6 +709,15 @@
     .tiles .tile.big .val { font-size:clamp(56px,9vh,104px); }
   }
 
+  /* Zone colours */
+  .znCards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .znCard { display:flex; flex-direction:column; align-items:stretch; gap:8px; text-align:left; padding:10px; border-radius:14px; background:var(--card2); border:1px solid var(--line); cursor:pointer; color:var(--text); }
+  .znCard b { font-size:13px; } .znCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .znStrip { display:flex; height:22px; border-radius:7px; overflow:hidden; gap:1px; } .znStrip i { flex:1; display:block; }
+  .znPicks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:flex-end; }
+  .znPickL { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--mute); font-weight:700; }
+  .znPickL input { width:44px; height:34px; padding:0; border:1px solid var(--line2); border-radius:8px; background:none; cursor:pointer; }
+
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
   .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -767,15 +776,6 @@
   @media (orientation:landscape) and (max-height:520px) { #coach { top:10px; padding:8px 18px 8px 14px; border-radius:14px; } #coach .ct { font-size:18px; } #coach .cs { font-size:13px; margin-top:2px; } }
   @media (max-width:700px) and (orientation:portrait) { #coach { top:15%; padding:12px 18px 12px 16px; } }
   @media (prefers-reduced-motion:reduce) { #coach { transition:none; } }
-
-  /* Zone colours */
-  .znCards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
-  .znCard { display:flex; flex-direction:column; align-items:stretch; gap:8px; text-align:left; padding:10px; border-radius:14px; background:var(--card2); border:1px solid var(--line); cursor:pointer; color:var(--text); }
-  .znCard b { font-size:13px; } .znCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-  .znStrip { display:flex; height:22px; border-radius:7px; overflow:hidden; gap:1px; } .znStrip i { flex:1; display:block; }
-  .znPicks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:flex-end; }
-  .znPickL { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--mute); font-weight:700; }
-  .znPickL input { width:44px; height:34px; padding:0; border:1px solid var(--line2); border-radius:8px; background:none; cursor:pointer; }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
