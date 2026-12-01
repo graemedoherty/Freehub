@@ -757,6 +757,16 @@
     html[data-layout=float] .tiles .tile .val small, html[data-layout=float] .tiles .tile.big .pcol .val small { position:static; display:inline; min-width:0; height:auto; padding:0; margin:0 0 0 7px; background:none; border:0; border-radius:0; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--mute); text-transform:uppercase; }
     html[data-layout=float] .tiles .tile.big .pcol.ptarget .val small { margin-left:5px; }
   }
+
+  /* Ride messages: heads-ups before interval changes, step details, and a session summary */
+  #coach { position:fixed; left:50%; top:22%; z-index:36; transform:translate(-50%,-14px); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; width:max-content; max-width:min(620px,92vw); padding:16px 28px 16px 22px; border-radius:20px; background:var(--glass2); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--line); border-left:7px solid var(--ck,var(--accent)); box-shadow:0 22px 54px -18px var(--shadow); }
+  #coach.show { opacity:1; transform:translate(-50%,0); }
+  #coach .ct { font-size:clamp(20px,2.6vw,30px); font-weight:800; letter-spacing:-.2px; line-height:1.15; }
+  #coach .cs { font-size:clamp(14px,1.5vw,18px); color:var(--text2); margin-top:5px; font-variant-numeric:tabular-nums; }
+  #coach.hard { --ck:var(--bad); } #coach.work { --ck:var(--accent); } #coach.steady { --ck:var(--blue); } #coach.easy, #coach.done { --ck:var(--good); } #coach.free { --ck:var(--amber); }
+  @media (orientation:landscape) and (max-height:520px) { #coach { top:10px; padding:8px 18px 8px 14px; border-radius:14px; } #coach .ct { font-size:18px; } #coach .cs { font-size:13px; margin-top:2px; } }
+  @media (max-width:700px) and (orientation:portrait) { #coach { top:15%; padding:12px 18px 12px 16px; } }
+  @media (prefers-reduced-motion:reduce) { #coach { transition:none; } }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -1052,6 +1062,7 @@
   </div>
   <div class="setSec"><div class="label">Riding</div>
     <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
+    <label class="setRow"><input type="checkbox" id="setCoach"><span><b>Show ride messages</b><span class="sub">Pop-up heads-ups during a session: what’s coming up, when an interval is about to end, and a summary when you finish.</span></span></label>
   </div>
   <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
@@ -1060,6 +1071,7 @@
 <div class="overlay" id="histOverlay"><div class="modal cat-modal" role="dialog" aria-modal="true" aria-label="Ride history"><div id="histBody"></div></div></div>
 <div class="overlay" id="planOverlay"><div class="modal cat-modal" role="dialog" aria-modal="true" aria-label="Training plan"><div id="planBody"></div></div></div>
 <div id="toast"></div>
+<div id="coach" role="status" aria-live="polite"><div class="ct" id="coachT"></div><div class="cs" id="coachS"></div></div>
 
 <script src="qrcode.js"></script>
 <script>
@@ -1223,19 +1235,20 @@ function start() {
   if (!wk.active) flatRide();                                                // neutral start: wipes any gradient the Hub kept from last time (route rides send theirs a second later)
   writeCtl([0x07]).catch(()=>{});
   timer = setInterval(tick, 1000); updateButtons(); pushState();
+  coach('steady', 'Start pedalling', 'Your session begins as soon as you do.', 5000);
 }
 const pedalling = () => (live.power || 0) > 5 || (live.cadence || 0) > 0;
 function begin() {
   if (session.state !== 'waiting') return;
   session.state = 'running'; session.startTime = new Date(); rideId = rid(session.startTime); rideFeel = null;
-  if (wk.active) wk.tickAt = performance.now();
+  if (wk.active) { wk.tickAt = performance.now(); coachWorkoutStart(); } else coach('steady', 'Ride started', `Free ride · FTP ${+$('ftp').value || 200} W`, 4000);
   beep(1040, 120); updateButtons(); pushState();
 }
 function cancelWaiting() { if (session.state === 'waiting') { resetAll(); toast('Cancelled — nothing was recorded.', 2500); } }
-function pause() { if (session.state !== 'running') return; session.state = 'paused'; updateButtons(); pushState(); }
+function pause() { if (session.state !== 'running') return; session.state = 'paused'; coachHide(); updateButtons(); pushState(); }
 function resume() { if (session.state !== 'paused') return; session.state = 'running'; writeCtl([0x07]).catch(()=>{}); if (wk.active) applyTarget(true); updateButtons(); pushState(); }
 function resetAll() {
-  endWorkout(false); clearInterval(timer); timer = null; if (rt.ride) flatRide(); rt.ride = false; writeCtl([0x08, 0x01]).catch(()=>{});
+  coachHide(); endWorkout(false); clearInterval(timer); timer = null; if (rt.ride) flatRide(); rt.ride = false; writeCtl([0x08, 0x01]).catch(()=>{});
   session = newSession(); history.length = 0; upload = { status:'idle', text:'', activityId:null };
   $('actName').value = ''; closeModal(); updateButtons(); pushState();
 }
@@ -1729,22 +1742,58 @@ async function startWorkout() {
   await writeCtl([0x00]).catch(() => {}); await writeCtl([0x07]).catch(() => {});   // take control, then start, then set the first target
   applyTarget(true);
 }
+
+// ---------- Ride messages (pop-up heads-ups) ----------
+let coachTimer = null;
+function coach(kind, title, sub, ms) {
+  if (!getSet('coach', true)) return;
+  const el = $('coach'); el.className = 'coach ' + kind; el.id = 'coach';
+  $('coachT').textContent = title; $('coachS').textContent = sub || ''; $('coachS').hidden = !sub;
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(coachTimer); coachTimer = setTimeout(() => el.classList.remove('show'), ms || 6000);
+}
+const coachHide = () => { clearTimeout(coachTimer); $('coach').classList.remove('show'); };
+function stepKind(st) { if (st.free) return 'free'; const f = Math.max(st.from, st.to); return f >= 1.05 ? 'hard' : f >= .85 ? 'work' : f < .6 ? 'easy' : 'steady'; }
+function stepLine(st) {
+  if (st.free) return `Free effort · you set the power · ${mmss(st.dur)}`;
+  const ftp = +$('ftp').value || 200, a = Math.round(ftp * st.from), b = Math.round(ftp * st.to);
+  return `${a === b ? a + ' W' : a + ' → ' + b + ' W'} · ${mmss(st.dur)}` + (st.cad ? ` · ${st.cad[0]}–${st.cad[1]} rpm` : '');
+}
+function coachStep() { const st = wk.def.steps[wk.idx]; coach(stepKind(st), st.label, stepLine(st), Math.min(7000, Math.max(3500, st.dur * 500))); }
+function coachWorkoutStart() {
+  const d = wk.def; coach('steady', d.name, `${mmss(d.total)} · ${d.steps.length} steps · FTP ${+$('ftp').value || 200} W`, 4500);
+  setTimeout(() => { if (wk.active && wk.def === d && wk.idx === 0) coachStep(); }, 5000);
+}
+function coachTick(left) {   // called every second while a workout runs; left = seconds remaining in this step
+  const d = wk.def, st = d.steps[wk.idx], nx = d.steps[wk.idx + 1], dur = stepDur();
+  if (dur >= 600 && left === Math.floor(dur / 2)) return coach('steady', 'Halfway through this step', `${st.label} · ${mmss(left)} to go`, 4000);
+  if (dur >= 180 && left === 60) return coach('steady', '1 minute to go', st.label, 4000);
+  if (left === 10 && dur >= 20) {
+    if (!nx) return coach('done', 'Last 10 seconds', 'Nearly there. Finish strong.', 5000);
+    const k = stepKind(nx), harder = !nx.free && !st.free && nx.from >= st.to + .08;
+    return coach(k, harder ? 'Get ready: harder in 10 seconds' : 'Up next in 10 seconds', `${nx.label} · ${stepLine(nx)}`, 7000);
+  }
+}
+function coachWorkoutDone() {
+  const s = session, n = Math.max(1, s.pN), avg = Math.round(s.pSum / n), kj = Math.round(s.joules / 1000);
+  coach('done', 'Workout complete', `${wk.def.name} · ${mmss(s.elapsed)} · avg ${avg} W · ${kj} kJ`, 10000);
+}
 function workoutTick() {
   if (!wk.active) return;
   wk.stepElapsed++; wk.tickAt = performance.now();
   const st = wk.def.steps[wk.idx];
   wk.actual.push({ x: wk.def.offsets[wk.idx] + Math.min(wk.stepElapsed, st.dur), p: live.power ?? 0 });
   const left = stepDur() - wk.stepElapsed;
-  if (left <= 0) nextStep(); else { if (left <= 3) beep(660, 90); applyTarget(); }
+  if (left <= 0) nextStep(); else { if (left <= 3) beep(660, 90); applyTarget(); coachTick(left); }
 }
 function nextStep() {
   wk.idx++; wk.stepElapsed = 0; wk.extra = 0;
   if (wk.idx >= wk.def.steps.length) {
     wk.active = false; beep(1200, 500); updateButtons(); testResult();
     writeCtl([0x00]).then(() => writeCtl([0x11, 0,0, 0,0, 40, 51])).catch(() => {});   // back to a flat free ride
-    toast('Workout complete! Trainer is back in free ride — keep spinning, then press Finish.', 8000); pushState(); return;
+    if (getSet('coach', true)) { coachWorkoutDone(); toast('Trainer is back in free ride. Keep spinning, then press Finish.', 8000); } else toast('Workout complete! Trainer is back in free ride — keep spinning, then press Finish.', 8000); pushState(); return;
   }
-  beep(1040, 260); applyTarget(true);
+  beep(1040, 260); applyTarget(true); coachStep();
 }
 function workoutSkip() { if (wk.active) { nextStep(); pushState(); } }
 function endWorkout(sendFreeRide) {
@@ -2930,7 +2979,7 @@ loadStrava();
 const getSet = (k, d) => { try { const v = localStorage.getItem('freehub.' + k); return v == null ? d : v === '1'; } catch { return d; } };
 const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : '0'); } catch {} };
 const wakeOn = () => getSet('wake', true);
-$('setWake').checked = wakeOn();
+$('setWake').checked = wakeOn(); $('setCoach').checked = getSet('coach', true); $('setCoach').onchange = e => { putSet('coach', e.target.checked); if (!e.target.checked) $('coach').classList.remove('show'); else coach('steady', 'Ride messages are on', 'You’ll see heads-ups like this during a session.', 3000); };
 $('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
 // Keep the screen awake for the whole ride (and while the results are on screen). Needs the tab to stay visible.
 let wakeLock = null, wakeBusy = false;
