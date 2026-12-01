@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://graemedoherty.github.io/Freehub/images/share.png?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b3fd6">
+<script>try { var _l = localStorage.getItem('freehub.layout'); if (_l === 'split' || _l === 'float') document.documentElement.setAttribute('data-layout', _l); } catch (e) {}</script>
 <script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   /* Colour tokens. Violet is the default; Light and Minimal dark override them at the end of this block. */
@@ -707,6 +708,55 @@
     .tiles .tile.big #zone { margin-left:84px; }
     .tiles .tile.big .val { font-size:clamp(56px,9vh,104px); }
   }
+
+  /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
+  .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
+  .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .lpv { display:grid; gap:4px; aspect-ratio:16/10; padding:7px; border-radius:10px; background:var(--bg); border:1px solid var(--line); } .lpv i { display:block; border-radius:3px; background:var(--line2); } .lpv i.m { background:var(--fill); border:1px solid var(--accent); }
+  .lpv.l-right { grid-template-columns:2fr 1fr; grid-template-rows:repeat(4,1fr); } .lpv.l-right i.m { grid-row:1/5; }
+  .lpv.l-split { grid-template-columns:1fr 2fr 1fr; grid-template-rows:repeat(4,1fr); } .lpv.l-split i.m { grid-column:2; grid-row:1/5; }
+  .lpv.l-float { grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 3fr 1fr; } .lpv.l-float i.m { grid-column:1/-1; grid-row:2; }
+  .layNote { font-size:12px; color:var(--mute); margin-top:10px; }
+  @media (max-width:520px) { .layCard { flex-direction:row; align-items:center; gap:12px; } .layCard .lpv { width:96px; flex:none; } .layCard b { margin:0; } .layCard > span.sub { display:none; } }
+  @media (max-width:1100px) { .laySec { display:none; } }
+
+  @media (min-width:1101px) {
+    /* split: half the data fields each side, session guide in the middle */
+    html[data-layout=split] main.app { grid-template-columns:minmax(240px,23vw) minmax(0,1fr) minmax(240px,23vw); grid-template-rows:repeat(4,minmax(0,1fr)); }
+    html[data-layout=split] .stage { grid-column:2; grid-row:1/5; }
+    html[data-layout=split] .tiles { display:contents; }
+    html[data-layout=split] .tiles .tile { min-height:0; }
+    html[data-layout=split] .tiles .tile:nth-child(1) { grid-column:1; grid-row:1/3; }
+    html[data-layout=split] .tiles .tile:nth-child(2) { grid-column:1; grid-row:3; }
+    html[data-layout=split] .tiles .tile:nth-child(3) { grid-column:1; grid-row:4; }
+    html[data-layout=split] .tiles .tile:nth-child(4) { grid-column:3; grid-row:1; }
+    html[data-layout=split] .tiles .tile:nth-child(5) { grid-column:3; grid-row:2; }
+    html[data-layout=split] .tiles .tile:nth-child(6) { grid-column:3; grid-row:3; }
+    html[data-layout=split] .tiles .tile:nth-child(7) { grid-column:3; grid-row:4; }
+    html[data-layout=split] .tiles .tile.big .pwrow { flex-wrap:wrap; gap:0 18px; } html[data-layout=split] .tiles .tile.big .parrow { display:none; }
+    html[data-layout=split] .tiles .tile.big .val { font-size:clamp(54px,9vh,96px); } html[data-layout=split] .tiles .tile.big .ptarget .val { font-size:clamp(26px,4vh,42px); }
+
+    /* float: data fields in a row above and below, session guide stretched across the middle */
+    html[data-layout=float] main.app { grid-template-columns:repeat(12,minmax(0,1fr)); grid-template-rows:auto minmax(0,1fr) auto; gap:14px; }
+    html[data-layout=float] .stage { grid-column:1/-1; grid-row:2; }
+    html[data-layout=float] .tiles { display:contents; }
+    html[data-layout=float] .tiles .tile { min-height:0; padding:10px 16px 12px; }
+    html[data-layout=float] .tiles .tile:nth-child(1) { grid-column:1/7; grid-row:1; }
+    html[data-layout=float] .tiles .tile:nth-child(2) { grid-column:7/10; grid-row:1; }
+    html[data-layout=float] .tiles .tile:nth-child(3) { grid-column:10/13; grid-row:1; }
+    html[data-layout=float] .tiles .tile:nth-child(4) { grid-column:1/4; grid-row:3; }
+    html[data-layout=float] .tiles .tile:nth-child(5) { grid-column:4/7; grid-row:3; }
+    html[data-layout=float] .tiles .tile:nth-child(6) { grid-column:7/10; grid-row:3; }
+    html[data-layout=float] .tiles .tile:nth-child(7) { grid-column:10/13; grid-row:3; }
+    html[data-layout=float] .tiles .tile .val { font-size:clamp(28px,4.6vh,46px); margin-top:4px; }
+    html[data-layout=float] .tiles .tile #time { font-size:clamp(28px,4.6vh,46px); margin-top:4px; }
+    html[data-layout=float] .tiles .tile.big .val { font-size:clamp(40px,6.2vh,66px); margin-top:0; }
+    html[data-layout=float] .tiles .tile.big .ptarget .val { font-size:clamp(28px,4.6vh,44px); margin-top:8px; }
+    html[data-layout=float] .tiles .tile.big #zone { margin:2px 0 0; padding-top:0; } html[data-layout=float] .tiles .tile:not(.big) .sub { display:none; }
+    html[data-layout=float] .tiles .tile .tbadge { width:36px; height:32px; } html[data-layout=float] .tiles .tile .tbadge svg { width:16px; height:16px; }
+    html[data-layout=float] .tiles .tile .val small, html[data-layout=float] .tiles .tile.big .pcol .val small { position:static; display:inline; min-width:0; height:auto; padding:0; margin:0 0 0 7px; background:none; border:0; border-radius:0; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--mute); text-transform:uppercase; }
+    html[data-layout=float] .tiles .tile.big .pcol.ptarget .val small { margin-left:5px; }
+  }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -990,6 +1040,14 @@
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="dusk"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Dusk</b><span class="sub">Soft indigo, glowing cards</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="ember"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Ember</b><span class="sub">Dark grey with red accents</span></button>
+    </div>
+  </div>
+  <div class="setSec laySec"><div class="label">Layout</div>
+    <div class="sub" style="margin:2px 0 12px">Where the data fields sit around the session guide. Applies on larger screens; phones and tablets keep their own layout.</div>
+    <div class="themes" role="radiogroup" aria-label="Layout">
+      <button type="button" class="layCard" role="radio" aria-checked="true" data-layout="right"><span class="lpv l-right"><i class="m"></i><i></i><i></i><i></i><i></i></span><b>Classic</b><span class="sub">Data fields on the right</span></button>
+      <button type="button" class="layCard" role="radio" aria-checked="false" data-layout="split"><span class="lpv l-split"><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Split</b><span class="sub">Fields either side, guide in the middle</span></button>
+      <button type="button" class="layCard" role="radio" aria-checked="false" data-layout="float"><span class="lpv l-float"><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i></span><b>Wide</b><span class="sub">Fields above and below, guide full width</span></button>
     </div>
   </div>
   <div class="setSec"><div class="label">Riding</div>
@@ -2893,6 +2951,18 @@ function closeSettings() { $('setOverlay').classList.remove('open'); }
 $('btnSettings').onclick = openSettings; $('setClose').onclick = closeSettings;
 $('setOverlay').addEventListener('mousedown', e => { if (e.target === $('setOverlay')) closeSettings(); });
 document.querySelectorAll('.themeCard').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+// ---------- Layout choice ----------
+const LAYOUT_IDS = ['right', 'split', 'float'];
+function applyLayout(id, save) {
+  if (!LAYOUT_IDS.includes(id)) id = 'right';
+  if (id === 'right') document.documentElement.removeAttribute('data-layout'); else document.documentElement.setAttribute('data-layout', id);
+  if (save !== false) try { localStorage.setItem('freehub.layout', id); } catch {}
+  document.querySelectorAll('.layCard').forEach(b => b.setAttribute('aria-checked', b.dataset.layout === id ? 'true' : 'false'));
+  rt.dirty = true; window.dispatchEvent(new Event('resize'));
+}
+document.querySelectorAll('.layCard').forEach(b => b.onclick = () => applyLayout(b.dataset.layout));
+try { applyLayout(localStorage.getItem('freehub.layout') || 'right', false); } catch { applyLayout('right', false); }
+
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
 applyTheme(C.id, false);
 
