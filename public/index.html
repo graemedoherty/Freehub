@@ -759,14 +759,29 @@
   }
 
   /* Ride messages: heads-ups before interval changes, step details, and a session summary */
-  #coach { position:fixed; left:50%; top:22%; z-index:36; transform:translate(-50%,-14px); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; width:max-content; max-width:min(620px,92vw); padding:16px 28px 16px 22px; border-radius:20px; background:var(--glass2); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--line); border-left:7px solid var(--ck,var(--accent)); box-shadow:0 22px 54px -18px var(--shadow); }
+  #coach { position:fixed; left:50%; top:16%; z-index:36; transform:translate(-50%,-14px); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; width:max-content; max-width:min(720px,94vw); padding:26px 40px 26px 32px; border-radius:26px; background:var(--glass2); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid var(--line); border-left:12px solid var(--ck,var(--accent)); box-shadow:0 28px 70px -20px var(--shadow); }
   #coach.show { opacity:1; transform:translate(-50%,0); }
-  #coach .ct { font-size:clamp(20px,2.6vw,30px); font-weight:800; letter-spacing:-.2px; line-height:1.15; }
-  #coach .cs { font-size:clamp(14px,1.5vw,18px); color:var(--text2); margin-top:5px; font-variant-numeric:tabular-nums; }
+  #coach .ct { font-size:clamp(30px,3.9vw,56px); font-weight:800; letter-spacing:-.5px; line-height:1.08; }
+  #coach .cs { font-size:clamp(18px,2.2vw,32px); color:var(--text2); margin-top:10px; font-variant-numeric:tabular-nums; line-height:1.25; }
   #coach.hard { --ck:var(--bad); } #coach.work { --ck:var(--accent); } #coach.steady { --ck:var(--blue); } #coach.easy, #coach.done { --ck:var(--good); } #coach.free { --ck:var(--amber); }
-  @media (orientation:landscape) and (max-height:520px) { #coach { top:10px; padding:8px 18px 8px 14px; border-radius:14px; } #coach .ct { font-size:18px; } #coach .cs { font-size:13px; margin-top:2px; } }
-  @media (max-width:700px) and (orientation:portrait) { #coach { top:15%; padding:12px 18px 12px 16px; } }
+  @media (orientation:landscape) and (max-height:520px) { #coach { top:8px; padding:12px 26px 12px 20px; border-radius:18px; border-left-width:9px; } #coach .ct { font-size:clamp(24px,4.6vh,34px); } #coach .cs { font-size:clamp(15px,3.4vh,22px); margin-top:4px; } }
+  @media (max-width:700px) and (orientation:portrait) { #coach { top:12%; padding:20px 24px 20px 20px; max-width:94vw; } #coach .ct { font-size:clamp(28px,8.4vw,40px); } #coach .cs { font-size:clamp(17px,4.8vw,24px); } }
   @media (prefers-reduced-motion:reduce) { #coach { transition:none; } }
+
+  /* Ride screen: controls sit under the "coming up" chart, so the step info above can be bigger */
+  .wkctl { display:flex; gap:10px; margin:12px 0 4px; } .wkctl button { flex:1; padding:12px 14px; font-size:15px; }
+  @media (max-height:520px) { .wkctl { margin:6px 0 2px; gap:6px; } .wkctl button { padding:7px 8px; font-size:13px; } }
+  @media (min-width:1101px) {
+    #wkCard .wkactive { padding:18px 22px; gap:20px; grid-template-columns:1.4fr 1.1fr 1.5fr 1.1fr; }
+    #wkCard .wkactive .val small { white-space:nowrap; }
+    #wkCard .wkactive .label { font-size:13px; letter-spacing:1.4px; }
+    #wkCard .wkactive .val { font-size:clamp(44px,6.8vh,76px); line-height:1.05; margin-top:6px; }
+    #wkCard .wkactive .val small { font-size:clamp(14px,1.8vh,20px); }
+    #wkCard .wkactive .wkNext { font-size:clamp(20px,3vh,32px); line-height:1.2; margin-top:8px; }
+  }
+  /* Finished ride: one chart per measure, like Strava */
+  #mChart, #hStack { display:block; width:100%; }
+  #hStack { margin-top:12px; background:var(--bg); border:1px solid var(--line); border-radius:12px; }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -821,9 +836,6 @@
       <span class="sub" id="wkMeta" style="margin:0"></span>
       <span style="flex:1"></span>
       <label class="beeps"><input type="checkbox" id="wkBeep" checked> Beeps</label>
-      <button id="wkSkip" style="display:none">⏭ Skip step</button>
-      <button id="wkExt" style="display:none">+1 min</button>
-      <button id="wkEnd" class="ghost-danger" style="display:none">End workout</button>
     </div>
     <div class="wkactive" id="wkActive" style="display:none">
       <div><div class="label" id="wkStepName">Step</div><div class="val" id="wkTarget">--<small>W target</small></div></div>
@@ -833,6 +845,11 @@
     </div>
     <div class="label wkcap" id="wkCapNow" style="display:none">Coming up — next 12 minutes</div>
     <canvas id="wkZoom" style="display:none"></canvas>
+    <div class="wkctl" id="wkCtl" style="display:none">
+      <button id="wkSkip">⏭ Skip step</button>
+      <button id="wkExt">+1 min</button>
+      <button id="wkEnd" class="ghost-danger">End workout</button>
+    </div>
     <div class="label wkcap" id="wkCapAll" style="display:none">Full workout</div>
     <canvas id="wkChart"></canvas>
     <div class="zoneBar" id="zoneBar" aria-label="Power zones for your FTP"></div>
@@ -1308,7 +1325,38 @@ function renderStats(st) {
     statTile('Max power', dash(st.maxPower), st.maxPower?'W':'') + statTile('Norm. power', dash(st.np), st.np?'W':'') +
     statTile('Energy', st.kj, 'kJ') + statTile('Avg HR', dash(st.avgHr), st.avgHr?'bpm':'') + statTile('Avg cadence', dash(st.avgCad), st.avgCad?'rpm':'');
 }
+
+// One chart per measure (speed, power, heart rate, cadence), each with max and average, over a shared time axis.
+function drawStack(cv, series, dt) {
+  if (!cv) return; dt = dt || 5;
+  const rows = [['Speed', 'km/h', series.spd, C.blue || C.acc, 1], ['Power', 'W', series.p, C.acc, 1], ['Heart rate', 'bpm', series.hr, C.hr, 0], ['Cadence', 'rpm', series.cad, C.pink || C.acc, 0]]
+    .filter(r => r[2] && r[2].length > 1 && (r[4] || r[2].some(v => v > 0)));
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth || cv.parentElement.clientWidth || 600, RH = 92, TOP = 26, H = TOP + rows.length * RH + 6;
+  cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!rows.length) return;
+  const FONT = 'Nunito, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif', LW = W < 460 ? 78 : 104, X0 = LW + 8, X1 = W - 10, CW = X1 - X0, n = rows[0][2].length, secs = (n - 1) * dt;
+  const mmss2 = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`; };
+  g.font = `600 11px ${FONT}`; g.fillStyle = C.mute; g.textBaseline = 'middle';
+  const ticks = Math.max(2, Math.min(6, Math.floor(CW / 90)));
+  for (let i = 0; i <= ticks; i++) { const x = X0 + CW * i / ticks; g.textAlign = i === 0 ? 'left' : i === ticks ? 'right' : 'center'; g.fillStyle = C.mute; g.fillText(i === 0 ? '0s' : mmss2(secs * i / ticks), x, TOP / 2 + 1);
+    g.strokeStyle = C.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(x, TOP - 3); g.lineTo(x, TOP + rows.length * RH); g.stroke(); }
+  rows.forEach(([name, unit, arr, col], r) => {
+    const y0 = TOP + r * RH, ch = RH - 14, cy = y0 + 6, pos = arr.filter(v => v > 0), max = pos.length ? Math.max(...pos) : 0;
+    const avg = pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : 0, top = Math.max(max, 1) * 1.08;
+    if (r) { g.strokeStyle = C.line; g.beginPath(); g.moveTo(8, y0 - 1.5); g.lineTo(X1, y0 - 1.5); g.stroke(); }
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = C.text; g.font = `700 14px ${FONT}`; g.fillText(name, 10, y0 + 24);
+    g.fillStyle = C.mute; g.font = `500 12px ${FONT}`; const f = v => unit === 'km/h' ? v.toFixed(1) : Math.round(v);
+    g.fillText(`Max ${f(max)}`, 10, y0 + 43); g.fillText(`Avg ${f(avg)}`, 10, y0 + 59); g.fillText(unit, 10, y0 + 75);
+    const px = i => X0 + i / (n - 1) * CW, py = v => cy + ch - Math.min(1, v / top) * ch;
+    g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(px(i), py(v)) : g.moveTo(px(i), py(v)));
+    g.lineTo(X1, cy + ch); g.lineTo(X0, cy + ch); g.closePath(); g.globalAlpha = .14; g.fillStyle = col; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(px(i), py(v)) : g.moveTo(px(i), py(v))); g.strokeStyle = col; g.lineWidth = 1.8; g.lineJoin = 'round'; g.stroke();
+    if (avg) { g.setLineDash([5, 4]); g.globalAlpha = .55; g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(X0, py(avg)); g.lineTo(X1, py(avg)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+  });
+}
 function drawSummaryChart() {
+  try { const rec = rideRecord(); if (rec.series.p.length > 1) { drawStack($('mChart'), rec.series); return; } } catch {}
   const cv = $('mChart'), dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   cv.width = w*dpr; cv.height = h*dpr;
   const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
@@ -1749,6 +1797,9 @@ function coach(kind, title, sub, ms) {
   if (!getSet('coach', true)) return;
   const el = $('coach'); el.className = 'coach ' + kind; el.id = 'coach';
   $('coachT').textContent = title; $('coachS').textContent = sub || ''; $('coachS').hidden = !sub;
+  const mt = $('mainTile'), r = mt ? mt.getBoundingClientRect() : null;     // on wide screens, centre it over the session panel so the data fields stay visible
+  if (r && innerWidth > 1100 && r.width > 360) { el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (r.top + r.height * .4) + 'px'; el.style.maxWidth = Math.min(720, r.width - 40) + 'px'; }
+  else { el.style.left = ''; el.style.top = ''; el.style.maxWidth = ''; }
   void el.offsetWidth; el.classList.add('show');
   clearTimeout(coachTimer); coachTimer = setTimeout(() => el.classList.remove('show'), ms || 6000);
 }
@@ -1771,7 +1822,7 @@ function coachTick(left) {   // called every second while a workout runs; left =
   if (left === 10 && dur >= 20) {
     if (!nx) return coach('done', 'Last 10 seconds', 'Nearly there. Finish strong.', 5000);
     const k = stepKind(nx), harder = !nx.free && !st.free && nx.from >= st.to + .08;
-    return coach(k, harder ? 'Get ready: harder in 10 seconds' : 'Up next in 10 seconds', `${nx.label} · ${stepLine(nx)}`, 7000);
+    return coach(k, harder ? 'Harder in 10 seconds' : 'Up next in 10 seconds', `${nx.label} · ${stepLine(nx)}`, 7000);
   }
 }
 function coachWorkoutDone() {
@@ -1842,7 +1893,7 @@ function updateWorkoutUi() {
   $('wkMeta').textContent = fr ? 'Free ride' : `${mmss(d.total)} · ${d.steps.length} steps`;
   $('wkDesc').textContent = on || fr ? '' : d.desc;
   $('wkSel').disabled = on; $('wkStart').style.display = on ? 'none' : '';
-  for (const id of ['wkSkip','wkExt','wkEnd']) $(id).style.display = on ? '' : 'none';
+  $('wkCtl').style.display = on ? '' : 'none';
   $('wkActive').style.display = on ? 'grid' : 'none';
   $('wkZoom').style.display = $('wkCapNow').style.display = $('wkCapAll').style.display = on ? '' : 'none';
   $('wkChart').style.height = on ? '110px' : Math.max(innerHeight < 520 ? 110 : 200, Math.min(420, Math.round(innerHeight * .4))) + 'px';
@@ -1874,6 +1925,7 @@ function applyTheme(id, save) {
   document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
   try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
   if ($('mChart') && $('overlay').classList.contains('open')) { try { drawSummaryChart(); } catch {} }
+  if ($('hStack') && histRec) { try { drawStack($('hStack'), histRec.series || {}); } catch {} }
 }
 const ZONES = [['Z1 Recovery', 0, .55, '#66667a'], ['Z2 Endurance', .55, .75, '#5b8fd6'], ['Z3 Tempo', .75, .9, '#5aae85'], ['Z4 Threshold', .9, 1.05, '#f5c842'], ['Z5 VO2 max', 1.05, 1.2, '#d8793a'], ['Z6 Anaerobic', 1.2, 1.46, '#c1323f'], ['Z7 Neuromuscular', 1.46, 2, '#85309f']];
 const zoneColor = f => ZONES[f < .55 ? 0 : f < .75 ? 1 : f < .9 ? 2 : f < 1.05 ? 3 : f < 1.2 ? 4 : f < 1.46 ? 5 : 6][3];
@@ -2381,11 +2433,13 @@ function renderRide(msg, cls) {
     <div class="mstats">${statTile('Time', fmtTime(r.elapsed), '', true) + statTile('Distance', (r.distance / 1000).toFixed(2), 'km', true) + statTile('Avg speed', (r.avgSpeed || 0).toFixed(1), 'km/h') +
       statTile('Avg power', r.avgPower || '–', r.avgPower ? 'W' : '') + statTile('Max power', r.maxPower || '–', r.maxPower ? 'W' : '') + statTile('Norm. power', r.np || '–', r.np ? 'W' : '') +
       statTile('Energy', r.kj, 'kJ') + statTile('Avg HR', r.avgHr || '–', r.avgHr ? 'bpm' : '') + statTile('Avg cadence', r.avgCad || '–', r.avgCad ? 'rpm' : '')}</div>
+    <canvas id="hStack"></canvas>
     ${insightHtml(r)}${feelHtml(r.feel)}
     <div id="hMsg" class="${cls || ''}" style="min-height:20px;font-size:14px">${msg || ''}</div>
     <div class="mactions"><button class="primary" data-act="img">⬇ Download image</button><a href="/api/rides/${encodeURIComponent(r.id)}/tcx"><button>Download .tcx</button></a>
       ${link ? `<a href="${link}" target="_blank"><button>View on Strava ↗</button></a>` : `<button data-act="up" ${stravaConnected ? '' : 'disabled title="Connect Strava first"'}>Upload to Strava</button>`}
       <button class="ghost-danger" data-act="del">Delete</button></div>`;
+  requestAnimationFrame(() => drawStack($('hStack'), r.series || {}));
 }
 $('histBody').addEventListener('click', async e => {
   const row = e.target.closest('.histrow'); if (row) return openRide(row.dataset.id);
