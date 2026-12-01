@@ -136,6 +136,6 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 
 **Layouts**: Settings > Layout (`freehub.layout`, `data-layout` on `<html>`, set before paint): Classic (default, fields right), Split (power/HR/cadence left, speed/NP/distance/time right, guide in the middle) and Wide (fields in a row above and below, guide full width). CSS-only via `display:contents` on `.tiles`; applies at 1101px and wider, smaller screens keep their own layouts.
 
-**Ride messages**: `coach(kind,title,sub,ms)` pop-up (`#coach`, Settings > Riding > Show ride messages, `freehub.coach`). Fires from the workout engine: start (name, length, FTP), each new step (target and duration), halfway (steps of 10 min or more), 1 minute to go (steps of 3 min or more), 10-second heads-up naming the next step (flags a harder one), and a completion summary. Free rides get a start message.
-
 **Zone colours**: Settings > Zone colours (`freehub.zones` = {id, custom[7]}). `ZONE_SCHEMES` (classic, colour-blind safe, heat, ocean, sunset, neon, soft) plus a custom set of seven pickers. `applyZones()` writes the fills into `ZONES`/`COACH_ZONES` and redraws; `zoneInk()` derives text-safe colours per theme (classic keeps its hand-tuned ones); `onZone()` picks dark or white label text from brightness.
+
+**Ride messages**: `coach(kind,title,sub,ms)` pop-up (`#coach`, Settings > Riding > Show ride messages, `freehub.coach`). Fires from the workout engine: start (name, length, FTP), each new step (target and duration), halfway (steps of 10 min or more), 1 minute to go (steps of 3 min or more), 10-second heads-up naming the next step (flags a harder one), and a completion summary. Free rides get a start message.
