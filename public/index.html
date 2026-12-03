@@ -718,6 +718,10 @@
   .znPickL { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--mute); font-weight:700; }
   .znPickL input { width:44px; height:34px; padding:0; border:1px solid var(--line2); border-radius:8px; background:none; cursor:pointer; }
 
+  /* Chart style */
+  .chCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); border:1px solid var(--line); cursor:pointer; color:var(--text); } .chCard b { font-size:14px; margin-top:6px; } .chCard .sub { margin:0; font-size:12px; }
+  .chCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .cpv { display:block; width:100%; aspect-ratio:2/1; border-radius:10px; background:var(--bg); border:1px solid var(--line); }
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
   .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -1090,6 +1094,13 @@
       <button type="button" class="layCard" role="radio" aria-checked="true" data-layout="right"><span class="lpv l-right"><i class="m"></i><i></i><i></i><i></i><i></i></span><b>Classic</b><span class="sub">Data fields on the right</span></button>
       <button type="button" class="layCard" role="radio" aria-checked="false" data-layout="split"><span class="lpv l-split"><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Split</b><span class="sub">Fields either side, guide in the middle</span></button>
       <button type="button" class="layCard" role="radio" aria-checked="false" data-layout="float"><span class="lpv l-float"><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i></span><b>Wide</b><span class="sub">Fields above and below, guide full width</span></button>
+    </div>
+  </div>
+  <div class="setSec"><div class="label">Chart style</div>
+    <div class="sub" style="margin:2px 0 12px">How the interval charts are drawn. Zone colours are kept in both.</div>
+    <div class="themes" role="radiogroup" aria-label="Chart style">
+      <button type="button" class="chCard" role="radio" aria-checked="true" data-cs="blocks"><svg class="cpv" viewBox="0 0 120 60" aria-hidden="true"><rect x="6" y="38" width="26" height="16" rx="2" fill="#5b8fd6"/><rect x="34" y="26" width="30" height="28" rx="2" fill="#5aae85"/><rect x="66" y="14" width="26" height="40" rx="2" fill="#f5c842"/><rect x="94" y="30" width="20" height="24" rx="2" fill="#5b8fd6"/></svg><b>Blocks</b><span class="sub">Solid zone-coloured blocks</span></button>
+      <button type="button" class="chCard" role="radio" aria-checked="false" data-cs="glow"><svg class="cpv" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fd6" stop-opacity=".5"/><stop offset="1" stop-color="#5b8fd6" stop-opacity="0"/></linearGradient><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aae85" stop-opacity=".5"/><stop offset="1" stop-color="#5aae85" stop-opacity="0"/></linearGradient><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c842" stop-opacity=".5"/><stop offset="1" stop-color="#f5c842" stop-opacity="0"/></linearGradient><filter id="cgl"><feGaussianBlur stdDeviation="1.6"/></filter></defs><path d="M6 38H32V54H6Z" fill="url(#cg1)"/><path d="M33 26H64V54H33Z" fill="url(#cg2)"/><path d="M65 14H92V54H65Z" fill="url(#cg3)"/><path d="M94 30H114V54H94Z" fill="url(#cg1)"/><g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38H32" stroke="#5b8fd6" filter="url(#cgl)"/><path d="M33 26H64" stroke="#5aae85" filter="url(#cgl)"/><path d="M65 14H92" stroke="#f5c842" filter="url(#cgl)"/><path d="M94 30H114" stroke="#5b8fd6" filter="url(#cgl)"/><path d="M6 38H32" stroke="#5b8fd6"/><path d="M32 38V26H64" stroke="#5aae85"/><path d="M64 26V14H92" stroke="#f5c842"/><path d="M92 14V30H114" stroke="#5b8fd6"/></g></svg><b>Glow line</b><span class="sub">Bright outline with a soft fade</span></button>
     </div>
   </div>
   <div class="setSec"><div class="label">Zone colours</div>
@@ -1972,6 +1983,8 @@ document.addEventListener('mousemove', e => {
     + (st.cad ? row('Cadence', `${st.cad[0]}–${st.cad[1]} rpm`) : '');
   ptip.style.display = 'block'; const w = ptip.offsetWidth; ptip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px'; ptip.style.top = (e.clientY + 16) + 'px';
 });
+let CHART_STYLE = (() => { try { return localStorage.getItem('freehub.chartStyle') === 'glow' ? 'glow' : 'blocks'; } catch { return 'blocks'; } })();
+const hexA = (h, a) => { const n = parseInt(String(h).slice(1, 7), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual,sc} for rendering to an image
   const dpr = o ? (o.dpr || 1) : (devicePixelRatio || 1), W = o ? o.W : cv.clientWidth, H = o ? o.H : cv.clientHeight; if (!W || !H) return;
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
@@ -1998,10 +2011,20 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   d.steps.forEach((st, i) => {
     const s0 = d.offsets[i], s1 = s0 + st.dur; if (s1 < t0 || s0 > t1) return;
-    const x0 = X(s0), x1 = X(s1), y0 = Y(st.from * ftp), y1 = Y(st.to * ftp), col = zoneColor((st.from + st.to) / 2), tcol = onZone(col);
+    const x0 = X(s0), x1 = X(s1), y0 = Y(st.from * ftp), y1 = Y(st.to * ftp), col = zoneColor((st.from + st.to) / 2), gl = CHART_STYLE === 'glow', tcol = gl ? C.text : onZone(col);
     g.fillStyle = col; g.globalAlpha = bare ? .85 : 1;
     const gap = mini ? .5 : 1.5 * sc, bx0 = x0 + gap, bx1 = x1 - gap, base = Y(0), rr = Math.max(0, Math.min((mini ? 1.5 : 4 * sc), (bx1 - bx0) / 2, (base - Math.min(y0, y1)) / 2));
+    if (gl) {   // glow line: bright outline in the zone colour over a fade, in the style of a modern fitness chart
+      const lt = C.id === 'light', top = Math.min(y0, y1), gr = g.createLinearGradient(0, top, 0, base);
+      gr.addColorStop(0, hexA(col, lt ? .3 : .5)); gr.addColorStop(1, hexA(col, lt ? .03 : 0));
+      g.globalAlpha = bare ? .9 : 1; g.fillStyle = gr; g.beginPath(); g.moveTo(x0, base); g.lineTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x1, base); g.closePath(); g.fill();
+      g.save(); if (!lt) { g.shadowColor = col; g.shadowBlur = (mini ? 4 : 12) * sc; }
+      g.strokeStyle = col; g.lineWidth = (mini ? 1.6 : 2.6) * sc; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
+      if (i > 0) { g.moveTo(x0, Y(d.steps[i - 1].to * ftp)); g.lineTo(x0, y0); } else g.moveTo(x0, y0);
+      g.lineTo(x1, y1); g.stroke(); g.restore();
+    } else {
     g.beginPath(); g.moveTo(bx0, base); g.arcTo(bx0, y0, bx1, y1, rr); g.arcTo(bx1, y1, bx1, base, rr); g.lineTo(bx1, base); g.closePath(); g.fill();
+    }
     const cx = (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, wA = Math.round(st.from * ftp), wB = Math.round(st.to * ftp), ramp = wA !== wB, wTxt = ramp ? `${wA}→${wB} W` : `${wA} W`;
     const showW = !mini && !st.free && Math.min(x1, W - padR) - Math.max(x0, padL) > (ramp ? 100 : 40) * sc && Y(0) - (ramp ? Math.max(y0, y1) : Math.min(y0, y1)) > 26 * sc, yTop = ramp ? Math.max(y0, y1) : Math.min(y0, y1), yOff = showW ? 17 * sc : 0;
     if (showW) { const f = g.font; g.font = `700 ${12 * sc}px Nunito, -apple-system, Helvetica, Arial, sans-serif`; g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(wTxt, cx, yTop + 6 * sc); g.font = f; }
@@ -2018,7 +2041,8 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   g.beginPath(); let started = false;
   actual.forEach(a => { if (a.x < t0 - 5) return; const x = X(a.x), y = Y(a.p); started ? g.lineTo(x, y) : g.moveTo(x, y); started = true; });
-  g.strokeStyle = C.pline; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
+  if (CHART_STYLE === 'glow' && C.id !== 'light') { g.shadowColor = C.pline; g.shadowBlur = 6 * (o ? (o.sc || 1) : 1); }
+  g.strokeStyle = C.pline; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke(); g.shadowBlur = 0;
   // now marker
   if (!o) { const px = X(pos); if (bare) { g.shadowColor = 'rgba(139,100,255,.9)'; g.shadowBlur = 10; } g.strokeStyle = bare ? '#a98bff' : C.pos; g.lineWidth = bare ? 3 : 2; g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ph); g.stroke();
   g.fillStyle = bare ? '#a98bff' : C.pos; g.beginPath(); g.moveTo(px - 6, padT); g.lineTo(px + 6, padT); g.lineTo(px, padT + 9); g.closePath(); g.fill(); g.shadowBlur = 0; }
@@ -2538,6 +2562,17 @@ try { const z = JSON.parse(localStorage.getItem('freehub.zones') || 'null'); if 
   const upd = applyZones; applyZones = function (save) { $('znCustomStrip').innerHTML = zoneState.custom.map(x => `<i style="background:${x}"></i>`).join(''); upd(save); };
 }
 applyZones(false);
+// ---------- Chart style ----------
+function applyChartStyle(id, save) {
+  CHART_STYLE = id === 'glow' ? 'glow' : 'blocks';
+  if (save !== false) try { localStorage.setItem('freehub.chartStyle', CHART_STYLE); } catch {}
+  document.querySelectorAll('.chCard').forEach(b => b.setAttribute('aria-checked', b.dataset.cs === CHART_STYLE ? 'true' : 'false'));
+  try { drawWorkout(); drawChart(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; } } catch {}
+  if ($('mChart') && $('overlay').classList.contains('open')) { try { drawSummaryChart(); } catch {} }
+}
+document.querySelectorAll('.chCard').forEach(b => b.onclick = () => applyChartStyle(b.dataset.cs));
+applyChartStyle(CHART_STYLE, false);
+
 let profile = { ftpHistory: [], zone2: null }, pendingFtpSrc = null;
 const saveProfile = () => putJson('/api/store/profile', profile).catch(() => {});
 function logFtp(w, src) {
