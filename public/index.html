@@ -224,6 +224,17 @@
   .cat-modal { width:min(1040px,100%); }
   .cathead { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
   .cathead h2 { margin:0; flex:1; font-size:24px; }
+  .catfilt { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; align-items:center; }
+  .catfilt .fg { display:flex; flex-wrap:wrap; gap:6px; }
+  .catfilt .fg + .fg { margin-left:auto; }
+  .catchip { font:inherit; font-size:13px; padding:6px 12px; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--mute); width:auto; }
+  .catchip b { font-weight:600; color:var(--text); margin-left:5px; }
+  .catchip[aria-pressed="true"] { border-color:var(--accent); color:var(--text); box-shadow:0 0 0 1px var(--accent) inset; }
+  .catsec { margin:20px 0 4px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .catsec:first-child { margin-top:4px; }
+  .catsec h3 { margin:0; font-size:18px; }
+  .catsec span { color:var(--mute); font-size:13px; }
+  .catempty { color:var(--mute); padding:24px 4px; }
   .catgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
   .catcard { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
   .catcard.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
@@ -1027,7 +1038,8 @@
     <div id="catList">
       <div class="cathead"><h2>Session catalogue</h2><button id="catNew" class="primary">＋ New session</button><button id="catZwo" title="Import a Zwift .zwo workout file">Import .zwo</button><input type="file" id="zwoFile" accept=".zwo,text/xml,application/xml" hidden><button id="catClose">Close</button></div>
       <div class="sub" id="catNote" style="margin:-6px 0 14px"></div>
-      <div class="catgrid" id="catGrid"></div>
+      <div class="catfilt" id="catFilt"></div>
+      <div id="catGrid"></div>
     </div>
     <div id="catBuild" style="display:none">
       <div class="cathead"><h2 id="bTitle">New session</h2></div>
@@ -1595,7 +1607,7 @@ const WORKOUTS = [
   })(),
   // ---- Rebuilt from Strava: Zwift "Double Sweet Anchor", ridden 21 Nov 2026. Watts are what was actually ridden, expressed for an FTP of 180 W (they scale if you change FTP). ----
   (() => { const R = 180, st = (watts, sec) => S('Warm-up', sec / 60, watts / R), cd = watts => S('Cool-down', 100 / 60, watts / R), blk = (n, watts) => S(`Sweet spot ${n}/2 · ${watts} W`, 20, watts / R);
-    return { id:'zw-dsa', name:'Double Sweet Anchor 2×20 (from Zwift)',
+    return { id:'zw-dsa', cat:'sweet', name:'Double Sweet Anchor 2×20 (from Zwift)',
       desc:'Rebuilt from your Zwift ride on 21 Nov 2026 (average heart rate about 121 bpm in the blocks). 10 min stepped warm-up (65 to 100 W in 5 W steps), 2 min at 120 W, 3 min easy, 2 × 20 min at 130 W with 5 min easy between, then a 10 min stepped cool-down. The watts are the ones you rode, set for an FTP of 180 W, and they scale if you change your FTP.',
       steps:[ st(65,40), st(70,80), st(75,80), st(80,80), st(85,80), st(90,80), st(95,80), st(100,80),
               S('Spin-up · 2 min',2,120/R), S('Easy',3,90/R), blk(1,130), S('Easy',5,90/R), blk(2,130),
@@ -1633,19 +1645,54 @@ $('catClose').onclick = closeCatalogue;
 $('catOverlay').addEventListener('mousedown', e => { if (e.target === $('catOverlay') && $('catList').style.display !== 'none') closeCatalogue(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && catOpen()) { $('catList').style.display === 'none' ? (showCat('list'), renderCatalogue()) : closeCatalogue(); } });
 
+// Category of a session, worked out from its steps so custom and imported sessions sort themselves.
+// FTP = tests and threshold-level work; Easy = nothing past about 80% FTP; Sweet spot = long blocks from about 83% up to just under threshold; Hard = efforts above FTP.
+const CATS = [
+  { id: 'ftp',   name: 'FTP',                          sub: 'Tests and work right at threshold (95–105% FTP).' },
+  { id: 'easy',  name: 'Easy (Zone 2)',                sub: 'Aerobic endurance. Steady, conversational riding.' },
+  { id: 'sweet', name: 'Sweet spot & sub-threshold',   sub: 'Long blocks just under threshold (about 83–94% FTP).' },
+  { id: 'hard',  name: 'Hard: Intervals',              sub: 'VO2 max, anaerobic and over-threshold efforts.' }
+];
+function sessionCat(w) {
+  if (w.cat) return w.cat;
+  if (w.test === 'ramp' || w.test === 'ftp20') return 'ftp';
+  if (w.test === 'drift') return 'easy';
+  let hard = 0, thr = 0, sw = 0;
+  for (const s of w.steps) { const f = Math.max(s.from, s.to), d = s.dur;
+    if (s.free) thr += d; else if (f >= 1.055) hard += d; else if (f >= .95) thr += d; else if (f >= .83) sw += d; }
+  if (hard >= 90 && hard * 3 >= sw + thr) return 'hard';
+  if (thr >= 300 && thr >= sw) return 'ftp';
+  if (sw > 360 || thr >= 300) return 'sweet';
+  return 'easy';
+}
+let catFilter = (() => { try { return JSON.parse(localStorage.getItem('freehub.catFilter')) || {}; } catch { return {}; } })();
+const LENGTHS = [ { id: 'any', name: 'Any length', ok: () => true }, { id: 's', name: 'Under 45 min', ok: t => t < 45 * 60 },
+  { id: 'm', name: '45–75 min', ok: t => t >= 45 * 60 && t <= 75 * 60 }, { id: 'l', name: 'Over 75 min', ok: t => t > 75 * 60 } ];
 function renderCatalogue() {
   const ftp = +$('ftp').value || 200, sel = $('wkSel').value, grid = $('catGrid');
   $('catNote').textContent = wk.active ? 'A workout is running. End it to pick a different session.' : `Targets use your FTP of ${ftp} W. Pick a session, or build your own.`;
-  grid.innerHTML = WORKOUTS.map(w => { const IFv = planIF(w), tss = Math.round(w.total / 3600 * IFv * IFv * 100);
+  const cat = CATS.some(c => c.id === catFilter.cat) ? catFilter.cat : 'all', len = LENGTHS.find(l => l.id === catFilter.len) || LENGTHS[0];
+  const byLen = WORKOUTS.filter(w => len.ok(w.total)), count = id => byLen.filter(w => sessionCat(w) === id).length;
+  $('catFilt').innerHTML = `<div class="fg" role="group" aria-label="Session type"><button class="catchip" data-cat="all" aria-pressed="${cat === 'all'}">All<b>${byLen.length}</b></button>`
+    + CATS.map(c => `<button class="catchip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${esc(c.name)}<b>${count(c.id)}</b></button>`).join('') + `</div>`
+    + `<div class="fg" role="group" aria-label="Length">${LENGTHS.map(l => `<button class="catchip" data-len="${l.id}" aria-pressed="${l.id === len.id}">${l.name}</button>`).join('')}</div>`;
+  const card = w => { const IFv = planIF(w), tss = Math.round(w.total / 3600 * IFv * IFv * 100);
     return `<div class="catcard${w.id === sel ? ' sel' : ''}" data-id="${esc(w.id)}"><canvas></canvas>
       <h3>${esc(w.name)}${w.preset ? '' : '<span class="tag">Custom</span>'}</h3>
       <div class="catmeta">${hm(w.total)} · ${w.steps.length} steps · IF ${IFv.toFixed(2)} · TSS ${tss}</div>
       <div class="catdesc">${esc(w.desc || 'No description.')}</div>
       <div class="catactions"><button class="primary" data-act="use" ${wk.active ? 'disabled' : ''}>${w.id === sel ? '✓ Selected' : 'Use this session'}</button>
-        ${w.preset ? '<button data-act="dup">Duplicate</button>' : '<button data-act="edit">Edit</button><button data-act="del" class="ghost-danger">Delete</button>'}</div></div>`; }).join('');
+        ${w.preset ? '<button data-act="dup">Duplicate</button>' : '<button data-act="edit">Edit</button><button data-act="del" class="ghost-danger">Delete</button>'}</div></div>`; };
+  const secs = CATS.filter(c => cat === 'all' || c.id === cat).map(c => ({ c, list: byLen.filter(w => sessionCat(w) === c.id).sort((a, b) => planIF(a) - planIF(b) || a.total - b.total) })).filter(x => x.list.length);
+  grid.innerHTML = secs.length ? secs.map(x => `<div class="catsec"><h3>${esc(x.c.name)}</h3><span>${esc(x.c.sub)}</span></div><div class="catgrid">${x.list.map(card).join('')}</div>`).join('')
+    : '<div class="catempty">No sessions match. Try another length, or build your own.</div>';
   grid.querySelectorAll('.catcard').forEach(card => { const w = WORKOUTS.find(x => x.id === card.dataset.id), cv = card.querySelector('canvas');
     drawProfile(cv, 0, w.total, 0, { W: cv.clientWidth || 260, H: 78, def: w, ftp, actual: null, mini: true, dpr: devicePixelRatio || 1 }); });
 }
+$('catFilt').addEventListener('click', e => { const b = e.target.closest('.catchip'); if (!b) return;
+  if (b.dataset.cat) catFilter.cat = b.dataset.cat; if (b.dataset.len) catFilter.len = b.dataset.len;
+  try { localStorage.setItem('freehub.catFilter', JSON.stringify(catFilter)); } catch {}
+  renderCatalogue(); });
 $('catGrid').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const id = b.closest('.catcard').dataset.id, w = WORKOUTS.find(x => x.id === id), act = b.dataset.act;
