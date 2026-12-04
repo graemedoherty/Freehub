@@ -1646,11 +1646,11 @@ $('catOverlay').addEventListener('mousedown', e => { if (e.target === $('catOver
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && catOpen()) { $('catList').style.display === 'none' ? (showCat('list'), renderCatalogue()) : closeCatalogue(); } });
 
 // Category of a session, worked out from its steps so custom and imported sessions sort themselves.
-// FTP = tests and threshold-level work; Easy = nothing past about 80% FTP; Sweet spot = long blocks from about 83% up to just under threshold; Hard = efforts above FTP.
+// FTP tests = the ramp and 20-minute tests (threshold work sits with sweet spot); Easy = nothing past about 80% FTP; Sweet spot = long blocks from about 83% up to just under threshold; Hard = efforts above FTP.
 const CATS = [
-  { id: 'ftp',   name: 'FTP',                          sub: 'Tests and work right at threshold (95–105% FTP).' },
+  { id: 'ftp',   name: 'FTP tests',                    sub: 'Find your FTP: ramp test, 20-minute test and retests.' },
   { id: 'easy',  name: 'Easy (Zone 2)',                sub: 'Aerobic endurance. Steady, conversational riding.' },
-  { id: 'sweet', name: 'Sweet spot & sub-threshold',   sub: 'Long blocks just under threshold (about 83–94% FTP).' },
+  { id: 'sweet', name: 'Sweet spot & sub-threshold',   sub: 'Long blocks from about 83% FTP up to threshold.' },
   { id: 'hard',  name: 'Hard: Intervals',              sub: 'VO2 max, anaerobic and over-threshold efforts.' }
 ];
 function sessionCat(w) {
@@ -1661,7 +1661,6 @@ function sessionCat(w) {
   for (const s of w.steps) { const f = Math.max(s.from, s.to), d = s.dur;
     if (s.free) thr += d; else if (f >= 1.055) hard += d; else if (f >= .95) thr += d; else if (f >= .83) sw += d; }
   if (hard >= 90 && hard * 3 >= sw + thr) return 'hard';
-  if (thr >= 300 && thr >= sw) return 'ftp';
   if (sw > 360 || thr >= 300) return 'sweet';
   return 'easy';
 }
