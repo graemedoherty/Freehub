@@ -1503,11 +1503,11 @@ const WORKOUTS = [
     steps:[ S('Warm-up',8,.5,.75),
       S('Sweet spot 1/3',8,.9), S('Recover',3,.55), S('Sweet spot 2/3',8,.9), S('Recover',3,.55), S('Sweet spot 3/3',8,.9),
       S('Cool-down',5,.65,.45) ] },
-  { id:'kos', name:'Kosciuszko (90 min)', desc:'Re-created from your screenshot, so the numbers are approximate: 24 min of warm-up and openers, then 8 × 5 min at about 108% FTP with 3-minute recoveries, and a 5-minute cool-down.',
+  { id:'kos', name:'Kosciuszko (90 min)', desc:'Warm-up and openers, then eight 5-minute efforts at about 108% FTP with 3-minute recoveries, and a 5-minute cool-down. Builds over-threshold power.',
     steps:(() => { const a=[S('Warm-up',6,.5), S('Build',6,.72), S('Primer',3,.97), S('Easy',9,.5)];
       for (let i=1; i<=8; i++) { a.push(S(`Interval ${i}/8`,5,1.08)); if (i<8) a.push(S('Recover',3,.41)); }
       a.push(S('Cool-down',5,.41,.3)); return a; })() },
-  { id:'ss30', name:'FTP 30m Sweet Spot Intervals', desc:'70 minutes. 10 min easy warm-up at 90 rpm, then 3 × 10 min at about 93% of FTP (91–95%) with 5 min easy spins between, a 5 min recovery, then 10 min of endurance and a 5 min easy warm-down. Planned IF 0.70, TSS about 57. Steps are approximated from the workout chart.',
+  { id:'ss30', name:'FTP 30m Sweet Spot Intervals', desc:'An easy warm-up at 90 rpm, then three 10-minute blocks at about 93% FTP (91–95%) with 5-minute easy spins between, followed by a recovery, 10 minutes of endurance and an easy cool-down. Builds sustainable power.',
     steps:[ S('Warm-up · 90 rpm easy (3 × 10 s spin-ups to 120)',10,.55),
       S('Interval 1/3 · 91–95% FTP',10,.93), S('Recover · easy spin',5,.50),
       S('Interval 2/3 · 91–95% FTP',10,.93), S('Recover · easy spin',5,.50),
@@ -1578,37 +1578,37 @@ const WORKOUTS = [
   // Every session has a progressive warm-up and an easy cool-down. The minutes quoted in the plan are the main set; Zone 2 = 70% FTP (65–75%).
   ...(() => {
     const Z2 = .70, WU = (m = 12) => S('Warm-up',m,.5,.75), CD = (m = 8) => S('Cool-down',m,.6,.4), tag = 'Hybrid';
-    const blocks = (id, name, desc, n, m, f, rec) => ({ id, name: `${tag} ${name}`, desc, steps: (() => { const a = [WU()];
+    const blocks = (id, name, desc, n, m, f, rec) => ({ id, name, desc, steps: (() => { const a = [WU()];
       for (let i = 1; i <= n; i++) { a.push(S(`Interval ${i}/${n}`, m, f)); if (i < n) a.push(S('Recover · easy spin', rec, .5)); } a.push(CD()); return a; })() });
-    const endure = (id, name, desc, mins, cad) => ({ id, name: `${tag} ${name}`, desc, steps: [ WU(10), cad ? CAD(S('Zone 2 · steady',mins,Z2),cad[0],cad[1]) : S('Zone 2 · steady',mins,Z2), CD(5) ] });
-    const vo2 = (id, name, desc, mins, n) => ({ id, name: `${tag} ${name}`, desc, steps: (() => { const a = [WU(10), S('Zone 2 · steady',mins,Z2)];
+    const endure = (id, name, desc, mins, cad) => ({ id, name, desc, steps: [ WU(10), cad ? CAD(S('Zone 2 · steady',mins,Z2),cad[0],cad[1]) : S('Zone 2 · steady',mins,Z2), CD(5) ] });
+    const vo2 = (id, name, desc, mins, n) => ({ id, name, desc, steps: (() => { const a = [WU(10), S('Zone 2 · steady',mins,Z2)];
       for (let i = 1; i <= n; i++) { a.push(S(`VO2 ${i}/${n} · 110% FTP`,2,1.1)); if (i < n) a.push(S('Easy',2,.5)); } a.push(CD(8)); return a; })() });
     return [
-      blocks('hy1m','W1 Mon · Sweet Spot 2×12','Week 1 Monday. Progressive warm-up, then 2 × 12 min at 89% FTP (88–90%) with 5 min easy spins, and a cool-down.',2,12,.89,5),
-      endure('hy1w','W1 Wed · Endurance 60','Week 1 Wednesday. 60 min steady Zone 2 (about 70% FTP) at a smooth 90+ rpm, with a warm-up and cool-down.',60,[90,105]),
-      blocks('hy2m','W2 Mon · Sweet Spot 2×15','Week 2 Monday. Progressive warm-up, then 2 × 15 min at 90% FTP with 5 min easy spins, and a cool-down.',2,15,.90,5),
-      endure('hy2w','W2 Wed · Endurance 75','Week 2 Wednesday. 75 min steady Zone 2, with a warm-up and cool-down.',75),
-      blocks('hy3m','W3 Mon · Sweet Spot 3×12','Week 3 Monday. Progressive warm-up, then 3 × 12 min at 91% FTP (90–92%) with 4 min easy spins, and a cool-down.',3,12,.91,4),
-      { id:'hy3w', name:`${tag} W3 Wed · Endurance 80 + spin-ups`, desc:'Week 3 Wednesday. 80 min steady Zone 2 with four 30-second high-cadence spin-ups (105+ rpm) to wake up the fast-twitch fibres. Keep the power easy during the spin-ups.',
+      blocks('hy1m','Sweet Spot 2×12 (Hybrid week 1)','Progressive warm-up, then 2 × 12 min at 89% FTP (88–90%) with 5 min easy spins, and a cool-down.',2,12,.89,5),
+      endure('hy1w','Endurance 60 (Hybrid week 1)','60 min steady Zone 2 (about 70% FTP) at a smooth 90+ rpm, with a warm-up and cool-down.',60,[90,105]),
+      blocks('hy2m','Sweet Spot 2×15 (Hybrid week 2)','Progressive warm-up, then 2 × 15 min at 90% FTP with 5 min easy spins, and a cool-down.',2,15,.90,5),
+      endure('hy2w','Endurance 75 (Hybrid week 2)','75 min steady Zone 2, with a warm-up and cool-down.',75),
+      blocks('hy3m','Sweet Spot 3×12 (Hybrid week 3)','Progressive warm-up, then 3 × 12 min at 91% FTP (90–92%) with 4 min easy spins, and a cool-down.',3,12,.91,4),
+      { id:'hy3w', name:'Endurance 80 + spin-ups (Hybrid week 3)', desc:'80 min steady Zone 2 with four 30-second high-cadence spin-ups (105+ rpm) to wake up the fast-twitch fibres. Keep the power easy during the spin-ups.',
         steps:(() => { const a = [WU(10)]; for (let i = 1; i <= 4; i++) { a.push(S('Zone 2 · steady',19.5,Z2)); a.push(CAD(S(`Spin-up ${i}/4 · 105+ rpm`,.5,.75),105,125)); } a.push(CD(5)); return a; })() },
-      { id:'hy4m', name:`${tag} W4 Mon · Easy 45`, desc:'Week 4 (recovery) Monday. 45 min easy Zone 1–2, no intervals. Match this to your running cutback week.', steps:[ S('Warm-up',10,.45,.6), S('Easy · Zone 1–2',45,.6), CD(5) ] },
-      endure('hy4w','W4 Wed · Easy Endurance 50','Week 4 (recovery) Wednesday. 50 min easy Zone 2 (about 65% FTP). Keep it relaxed.',50),
-      blocks('hy5m','W5 Mon · FTP 2×15','Week 5 Monday. Progressive warm-up, then 2 × 15 min at 97.5% FTP (95–100%) with 6 min easy spins, and a cool-down.',2,15,.975,6),
-      vo2('hy5w','W5 Wed · Z2 + VO2 4×2','Week 5 Wednesday. 60 min Zone 2, finishing with 4 × 2 min at 110% FTP and 2 min easy between.',60,4),
-      blocks('hy6m','W6 Mon · FTP 2×20','Week 6 Monday. Progressive warm-up, then 2 × 20 min at 97.5% FTP (95–100%) with 6 min easy spins, and a cool-down.',2,20,.975,6),
-      vo2('hy6w','W6 Wed · Z2 + VO2 5×2','Week 6 Wednesday. 75 min Zone 2, finishing with 5 × 2 min at 110% FTP and 2 min easy between.',75,5),
-      blocks('hy7m','W7 Mon · FTP 3×15','Week 7 (peak load) Monday. Progressive warm-up, then 3 × 15 min at 100% FTP (98–102%) with 5 min easy spins, and a cool-down.',3,15,1.0,5),
-      endure('hy7w','W7 Wed · Endurance 90','Week 7 (peak load) Wednesday. 90 min steady Zone 2. Keep it purely aerobic to protect your late-week runs.',90),
-      { id:'hy8m', name:`${tag} W8 Mon · Taper 3×2 at FTP`, desc:'Week 8 (taper) Monday. 40 min easy Zone 2 with 3 × 2 min at 100% FTP, just enough tension to stay sharp, plus a warm-up and cool-down.',
+      { id:'hy4m', name:'Easy 45 (Hybrid week 4)', desc:'45 min easy Zone 1–2, no intervals. A recovery session.', steps:[ S('Warm-up',10,.45,.6), S('Easy · Zone 1–2',45,.6), CD(5) ] },
+      endure('hy4w','Easy Endurance 50 (Hybrid week 4)','50 min easy Zone 2 (about 65% FTP). Keep it relaxed.',50),
+      blocks('hy5m','FTP 2×15 (Hybrid week 5)','Progressive warm-up, then 2 × 15 min at 97.5% FTP (95–100%) with 6 min easy spins, and a cool-down.',2,15,.975,6),
+      vo2('hy5w','Z2 + VO2 4×2 (Hybrid week 5)','60 min Zone 2, finishing with 4 × 2 min at 110% FTP and 2 min easy between.',60,4),
+      blocks('hy6m','FTP 2×20 (Hybrid week 6)','Progressive warm-up, then 2 × 20 min at 97.5% FTP (95–100%) with 6 min easy spins, and a cool-down.',2,20,.975,6),
+      vo2('hy6w','Z2 + VO2 5×2 (Hybrid week 6)','75 min Zone 2, finishing with 5 × 2 min at 110% FTP and 2 min easy between.',75,5),
+      blocks('hy7m','FTP 3×15 (Hybrid week 7)','Progressive warm-up, then 3 × 15 min at 100% FTP (98–102%) with 5 min easy spins, and a cool-down.',3,15,1.0,5),
+      endure('hy7w','Endurance 90 (Hybrid week 7)','90 min steady Zone 2. Keep it purely aerobic.',90),
+      { id:'hy8m', name:'Taper 3×2 at FTP (Hybrid week 8)', desc:'40 min easy Zone 2 with 3 × 2 min at 100% FTP, just enough tension to stay sharp, plus a warm-up and cool-down.',
         steps:[ WU(10), S('Zone 2 · steady',8,Z2), S('FTP 1/3',2,1), S('Zone 2 · steady',6,Z2), S('FTP 2/3',2,1), S('Zone 2 · steady',6,Z2), S('FTP 3/3',2,1), S('Zone 2 · steady',14,Z2), CD(5) ] },
-      { id:'hy8w', test:'ftp20', name:`${tag} W8 Wed · 20-min FTP Retest`, desc:'Week 8 Wednesday. 15 min warm-up with three short openers, then 20 minutes as hard as you can steadily sustain (the trainer is in free mode, so you pick the power), and a 10 min cool-down. Freehub estimates FTP as 95% of your 20-minute average. Start at a pace you can hold.',
+      { id:'hy8w', test:'ftp20', name:'20-min FTP Retest (Hybrid week 8)', desc:'15 min warm-up with three short openers, then 20 minutes as hard as you can steadily sustain (the trainer is in free mode, so you pick the power), and a 10 min cool-down. Freehub estimates FTP as 95% of your 20-minute average. Start at a pace you can hold.',
         steps:[ S('Warm-up',9,.5,.75), S('Opener 1',1,.9), S('Easy',1,.5), S('Opener 2',1,.9), S('Easy',1,.5), S('Opener 3',1,.9), S('Easy',1,.5), { ...S('FTP test · 20 min',20,1), free:true }, S('Cool-down',10,.5,.35) ] },
     ];
   })(),
-  // ---- Rebuilt from Strava: Zwift "Double Sweet Anchor", ridden 21 Nov 2026. Watts are what was actually ridden, expressed for an FTP of 180 W (they scale if you change FTP). ----
+  // ---- Double Sweet Anchor: stepped warm-up and 2 × 20 min blocks. Watts are written for an FTP of 180 W and scale with your FTP. ----
   (() => { const R = 180, st = (watts, sec) => S('Warm-up', sec / 60, watts / R), cd = watts => S('Cool-down', 100 / 60, watts / R), blk = (n, watts) => S(`Sweet spot ${n}/2 · ${watts} W`, 20, watts / R);
-    return { id:'zw-dsa', cat:'sweet', name:'Double Sweet Anchor 2×20 (from Zwift)',
-      desc:'Rebuilt from your Zwift ride on 21 Nov 2026 (average heart rate about 121 bpm in the blocks). 10 min stepped warm-up (65 to 100 W in 5 W steps), 2 min at 120 W, 3 min easy, 2 × 20 min at 130 W with 5 min easy between, then a 10 min stepped cool-down. The watts are the ones you rode, set for an FTP of 180 W, and they scale if you change your FTP.',
+    return { id:'zw-dsa', cat:'sweet', name:'Double Sweet Anchor 2×20',
+      desc:'A 10-minute stepped warm-up, a 2-minute spin-up and 3 minutes easy, then two 20-minute sweet spot blocks with a 5-minute recovery, and a 10-minute stepped cool-down.',
       steps:[ st(65,40), st(70,80), st(75,80), st(80,80), st(85,80), st(90,80), st(95,80), st(100,80),
               S('Spin-up · 2 min',2,120/R), S('Easy',3,90/R), blk(1,130), S('Easy',5,90/R), blk(2,130),
               cd(95), cd(90), cd(85), cd(80), cd(75), cd(70) ] }; })(),
