@@ -752,6 +752,23 @@
     html:not([data-layout=float]) .tiles .tile.big .ptarget .val { font-size:clamp(30px,min(22cqh,17cqw),110px) !important; }
     html:not([data-layout=float]) .tiles .tile.big #zone { font-size:clamp(14px,8cqh,26px) !important; }
   } }
+  /* Tile glow, zone bars and percentages */
+  .zbar { position:absolute; left:0; right:0; bottom:0; height:6px; display:none; gap:3px; z-index:1; }
+  .zbar i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
+  .zbar i.on { opacity:1; box-shadow:0 0 12px var(--c); }
+  .tpct { position:absolute; top:18px; right:64px; display:none; text-align:right; font-weight:800; font-size:19px; line-height:1; font-variant-numeric:tabular-nums; z-index:2; white-space:nowrap; }
+  .tpct small { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-left:5px; text-transform:uppercase; }
+  body[data-zbar="1"] .zbar { display:flex; }
+  body[data-zbar="1"] .tile.hasbar { padding-bottom:26px; }
+  body[data-zbar="1"] .tile.hasbar .val small, body[data-zbar="1"] .tile.big.hasbar .pcol .val small { bottom:6px !important; }
+  body[data-zbar="1"] .tile.hasbar .avgr { bottom:22px; }
+  body[data-zbar="1"] .tpct.on { display:block; }
+  html[data-layout=float] .zbar, html[data-layout=float] .tpct { display:none !important; }
+  @media (max-width:899px) { .tpct { display:none !important; } }
+  @container (max-width:200px) { .tpct { display:none !important; } }   /* too narrow beside the label */
+  body[data-glow="1"] .tile[data-g] { border-color:color-mix(in srgb, var(--tg) 60%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 28%, transparent), 0 0 30px -4px color-mix(in srgb, var(--tg) 48%, transparent), inset 0 0 26px -12px color-mix(in srgb, var(--tg) 40%, transparent); }
+  :root[data-theme="light"] body[data-glow="1"] .tile[data-g] { box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 22%, transparent), 0 6px 22px -8px color-mix(in srgb, var(--tg) 45%, transparent); }
+  :root[data-theme="ember"] body[data-glow="1"] .tile.big[data-g] { border-color:transparent; box-shadow:0 16px 34px -16px rgba(240,69,93,.65), 0 0 28px -4px rgba(255,255,255,.28); }
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
   .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -975,12 +992,12 @@
 </section>
 
 <section class="tiles">
-  <div class="tile big"><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
+  <div class="tile big" id="tP"><span class="tpct" id="pctP"></span><div class="zbar" id="zbP" aria-hidden="true"></div><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
       <div class="parrow" id="pArrow" aria-hidden="true"></div>
       <div class="pcol ptarget" id="pTarget"><div class="label">Target</div><div class="val" id="tgt">--<small>W</small></div></div></div>
       <div class="sub" id="zone">Zone –</div><span class="avgr" id="pavgR">avg --</span></div>
-  <div class="tile"><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
-  <div class="tile"><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
+  <div class="tile" id="tH"><span class="tpct" id="pctH"></span><div class="zbar" id="zbH" aria-hidden="true"></div><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
+  <div class="tile" id="tC"><div class="zbar" id="zbC" aria-hidden="true"></div><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
   <div class="tile"><div class="label">Speed</div><div class="val" id="speed">--<small>km/h</small></div><div class="sub subrow"><span></span><span id="speedAvg">avg --</span></div></div>
   <div class="tile" id="t7"><div class="label" id="t7Label">Norm. power</div><div class="val" id="t7v">--<small id="t7u">Watts</small></div><div class="sub subrow"><span></span><span id="t7Sub"></span></div></div>
   <div class="tile"><div class="label">Distance</div><div class="val" id="dist">0.00<small>km</small></div><div class="sub subrow"><span></span><span id="kjSub">0 kJ burned</span></div></div>
@@ -1144,6 +1161,11 @@
     <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
     <label class="setRow"><input type="checkbox" id="setCoach"><span><b>Show ride messages</b><span class="sub">Pop-up heads-ups during a session: what’s coming up, when an interval is about to end, and a summary when you finish.</span></span></label>
     <label class="setRow"><span><b>Power display</b><span class="sub">Smooths the big power number so it doesn’t flicker with every pedal stroke. Your recorded ride always keeps the raw reading each second.</span></span><select id="setPsm"><option value="0">Live (every reading)</option><option value="3">3-second average</option><option value="10">10-second average</option></select></label>
+  </div>
+  <div class="setSec"><div class="label">Data tiles</div>
+    <label class="setRow"><input type="checkbox" id="setGlow"><span><b>Glow</b><span class="sub">The power, heart rate and cadence tiles glow in the colour of your current zone.</span></span></label>
+    <label class="setRow"><input type="checkbox" id="setZbar"><span><b>Zone bars and percentages</b><span class="sub">A zone bar along the bottom of those tiles, plus % of FTP and % of max heart rate.</span></span></label>
+    <label class="setRow"><span><b>Max heart rate</b><span class="sub">Used for heart rate zones and % of max. Set it to your own value.</span></span><input type="number" id="setMaxHr" min="120" max="230" step="1" style="width:84px"></label>
   </div>
   <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
@@ -2401,8 +2423,30 @@ function zoneInfo(p) {
   const i = r < .55 ? 0 : r < .75 ? 1 : r < .9 ? 2 : r < 1.05 ? 3 : r < 1.2 ? 4 : r < 1.46 ? 5 : 6;
   return [i + 1, ['Recovery','Endurance','Tempo','Threshold','VO2max','Anaerobic','Neuromuscular'][i], ink[i]];
 }
+const TILE_BARS = { zbP: 7, zbH: 5, zbC: 5 }, _barKey = {};
+const getFlag = (k, d) => { try { const v = localStorage.getItem('freehub.' + k); return v == null ? d : v === '1'; } catch { return d; } };
+const maxHrGet = () => { try { const v = +localStorage.getItem('freehub.maxhr'); return v >= 120 && v <= 230 ? v : 190; } catch { return 190; } };
+// Zone bar, glow colour and % readout for one tile. idx = active zone (or -1), cols = colour per segment.
+function tileFx(tile, bar, pct, idx, cols, pctHtml) {
+  const b = $(bar), t = $(tile), key = idx + cols.join('');
+  t.classList.add('hasbar');
+  if (_barKey[bar] !== key) { _barKey[bar] = key;
+    if (!b.children.length) b.innerHTML = '<i></i>'.repeat(cols.length);
+    [...b.children].forEach((e, i) => { e.style.setProperty('--c', cols[i]); e.classList.toggle('on', i === idx); }); }
+  if (idx >= 0) { t.dataset.g = '1'; t.style.setProperty('--tg', cols[idx]); } else { delete t.dataset.g; }
+  if (pct) { const e = $(pct); e.classList.toggle('on', idx >= 0 && !!pctHtml); if (pctHtml) { e.innerHTML = pctHtml; e.style.color = idx >= 0 ? cols[idx] : ''; } }
+}
+function tileEffects(p) {
+  const zc = ZONES.map(z => z[3]), ftp = +$('ftp').value || 200;
+  tileFx('tP', 'zbP', 'pctP', p != null ? zoneInfo(p)[0] - 1 : -1, zc, p != null ? `${Math.round(p / ftp * 100)}%<small>of FTP</small>` : '');
+  const h = live.hr, hp = h ? h / maxHrGet() : 0, hc = [zc[0], zc[1], zc[2], zc[3], zc[5]];
+  tileFx('tH', 'zbH', 'pctH', h ? (hp < .6 ? 0 : hp < .7 ? 1 : hp < .8 ? 2 : hp < .9 ? 3 : 4) : -1, hc, h ? `${Math.round(hp * 100)}%<small>max HR</small>` : '');
+  const c = live.cadence != null ? Math.round(live.cadence) : 0, cc = [zc[0], zc[1], zc[2], zc[3], zc[5]];
+  tileFx('tC', 'zbC', null, c ? (c < 60 ? 0 : c < 80 ? 1 : c <= 100 ? 2 : c <= 110 ? 3 : 4) : -1, cc, '');
+}
 function render() {
   const s = session, p = dispPower(), z = p != null ? zoneInfo(p) : null;
+  tileEffects(p);
   $('power').firstChild.nodeValue = p ?? '--'; $('power').style.color = z ? z[2] : '';
   $('zone').textContent = z ? `Zone ${z[0]} · ${z[1]}` : 'Zone –';
   const row = $('pTarget').parentNode; row.classList.toggle('hasTarget', !!wk.active);
@@ -3236,6 +3280,10 @@ const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : 
 const wakeOn = () => getSet('wake', true);
 $('setWake').checked = wakeOn(); $('setCoach').checked = getSet('coach', true); $('setCoach').onchange = e => { putSet('coach', e.target.checked); if (!e.target.checked) $('coach').classList.remove('show'); else coach('steady', 'Ride messages are on', 'You’ll see heads-ups like this during a session.', 3000); };
 $('setPsm').value = String(psmGet()); $('setPsm').onchange = e => { try { localStorage.setItem('freehub.psm', e.target.value); } catch {} };
+document.body.dataset.glow = getFlag('glow', true) ? '1' : '0'; document.body.dataset.zbar = getFlag('zbar', true) ? '1' : '0';
+$('setGlow').checked = getFlag('glow', true); $('setGlow').onchange = e => { try { localStorage.setItem('freehub.glow', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.glow = e.target.checked ? '1' : '0'; };
+$('setZbar').checked = getFlag('zbar', true); $('setZbar').onchange = e => { try { localStorage.setItem('freehub.zbar', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.zbar = e.target.checked ? '1' : '0'; };
+$('setMaxHr').value = maxHrGet(); $('setMaxHr').onchange = e => { const v = Math.round(+e.target.value); try { if (v >= 120 && v <= 230) localStorage.setItem('freehub.maxhr', v); } catch {} e.target.value = maxHrGet(); };
 $('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
 // Keep the screen awake for the whole ride (and while the results are on screen). Needs the tab to stay visible.
 let wakeLock = null, wakeBusy = false;
