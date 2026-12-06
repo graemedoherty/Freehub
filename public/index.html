@@ -1143,6 +1143,7 @@
   <div class="setSec"><div class="label">Riding</div>
     <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
     <label class="setRow"><input type="checkbox" id="setCoach"><span><b>Show ride messages</b><span class="sub">Pop-up heads-ups during a session: what’s coming up, when an interval is about to end, and a summary when you finish.</span></span></label>
+    <label class="setRow"><span><b>Power display</b><span class="sub">Smooths the big power number so it doesn’t flicker with every pedal stroke. Your recorded ride always keeps the raw reading each second.</span></span><select id="setPsm"><option value="0">Live (every reading)</option><option value="3">3-second average</option><option value="10">10-second average</option></select></label>
   </div>
   <div class="mactions"><button id="setClose" type="button" class="primary">Done</button></div>
 </div></div>
@@ -1231,7 +1232,7 @@ $('btnTrainer').onclick = async () => {
     const bike = await svc.getCharacteristic(BIKE_DATA);
     bike.addEventListener('characteristicvaluechanged', e => {
       const d = parseBikeData(e.target.value);
-      if (d.power !== undefined) live.power = d.power;
+      if (d.power !== undefined) { live.power = d.power; notePower(d.power); }
       if (d.cadence !== undefined) live.cadence = d.cadence;
       if (d.speed !== undefined) live.hubSpeed = d.speed;
       if (d.hr) live.hr = d.hr;
@@ -1260,7 +1261,7 @@ function setTrainer(on, name) {
   $('btnTrainer').textContent = on ? '✓ Zwift Hub linked' : 'Connect Zwift Hub';
   $('btnTrainer').title = on ? 'Linked — click to disconnect' : 'Connect your trainer over Bluetooth';
   $('btnErg').disabled = $('btnFree').disabled = !on || !ftmsControl;
-  if (!on) { live.power = live.cadence = live.speed = live.hubSpeed = null; if (session.state==='running') { pause(); toast('Trainer disconnected. Ride paused — reconnect to resume.'); } }
+  if (!on) { powBuf.length = 0; live.power = live.cadence = live.speed = live.hubSpeed = null; if (session.state==='running') { pause(); toast('Trainer disconnected. Ride paused — reconnect to resume.'); } }
   updateButtons();
 }
 
@@ -2385,6 +2386,15 @@ function drawStripCard(view) {
 }
 
 // ---------- Rendering ----------
+// Power shown on screen can be averaged over the last few seconds (setting). Recording and control always use the raw reading.
+const powBuf = [];
+const psmGet = () => { try { const v = localStorage.getItem('freehub.psm'); return v == null ? 3 : (+v || 0); } catch { return 3; } };
+function notePower(w) { const t = performance.now(); powBuf.push([t, w]); while (powBuf.length && t - powBuf[0][0] > 11000) powBuf.shift(); }
+function dispPower() {
+  const n = psmGet(), raw = live.power; if (raw == null) return null; if (!n) return raw;
+  const t = performance.now(), a = powBuf.filter(x => t - x[0] <= n * 1000);
+  return a.length ? Math.round(a.reduce((x, y) => x + y[1], 0) / a.length) : raw;
+}
 function zoneInfo(p) {
   const f = +$('ftp').value || 200, r = p / f;
   const ink = zoneInk();
@@ -2392,7 +2402,7 @@ function zoneInfo(p) {
   return [i + 1, ['Recovery','Endurance','Tempo','Threshold','VO2max','Anaerobic','Neuromuscular'][i], ink[i]];
 }
 function render() {
-  const s = session, p = live.power, z = p != null ? zoneInfo(p) : null;
+  const s = session, p = dispPower(), z = p != null ? zoneInfo(p) : null;
   $('power').firstChild.nodeValue = p ?? '--'; $('power').style.color = z ? z[2] : '';
   $('zone').textContent = z ? `Zone ${z[0]} · ${z[1]}` : 'Zone –';
   const row = $('pTarget').parentNode; row.classList.toggle('hasTarget', !!wk.active);
@@ -2975,7 +2985,7 @@ let ytSizeIdx = 1; try { ytSizeIdx = +localStorage.getItem('freehub.ytsize') || 
 const ytApplySize = () => { const z = [[260, .85], [300, 1], [380, 1.3]][ytSizeIdx % 3]; $('ytMode').style.setProperty('--yw', z[0] + 'px'); $('ytMode').style.setProperty('--yf', z[1]); };
 const _yc = {}; function yset(id, v) { v = String(v); if (_yc[id] !== v) { _yc[id] = v; $(id).textContent = v; } }
 function ytUpdate() {
-  const s = session, p = live.power, z = p != null ? zoneInfo(p) : null, h = $('ytHud');
+  const s = session, p = dispPower(), z = p != null ? zoneInfo(p) : null, h = $('ytHud');
   yset('ySpeed', live.speed != null ? live.speed.toFixed(1) : '--');
   yset('yPower', p ?? '--'); if (_yc.zc !== (z ? z[2] : 'transparent')) { _yc.zc = z ? z[2] : 'transparent'; $('yPc').style.setProperty('--zc', _yc.zc); }
   const hasT = $('pTarget').parentNode.classList.contains('hasTarget'); h.classList.toggle('hasT', hasT);
@@ -3225,6 +3235,7 @@ const getSet = (k, d) => { try { const v = localStorage.getItem('freehub.' + k);
 const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : '0'); } catch {} };
 const wakeOn = () => getSet('wake', true);
 $('setWake').checked = wakeOn(); $('setCoach').checked = getSet('coach', true); $('setCoach').onchange = e => { putSet('coach', e.target.checked); if (!e.target.checked) $('coach').classList.remove('show'); else coach('steady', 'Ride messages are on', 'You’ll see heads-ups like this during a session.', 3000); };
+$('setPsm').value = String(psmGet()); $('setPsm').onchange = e => { try { localStorage.setItem('freehub.psm', e.target.value); } catch {} };
 $('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
 // Keep the screen awake for the whole ride (and while the results are on screen). Needs the tab to stay visible.
 let wakeLock = null, wakeBusy = false;
@@ -3265,7 +3276,7 @@ function snapshot() {
   const s = session;
   const phase = modalOpen ? 'summary' : s.state;
   return { ts: Date.now(), theme: C.id, phase, trainer: connected(), strava: stravaConnected,
-    live: { power: live.power, hr: live.hr, cadence: live.cadence != null ? Math.round(live.cadence) : null, speed: live.speed,
+    live: { power: dispPower(), hr: live.hr, cadence: live.cadence != null ? Math.round(live.cadence) : null, speed: live.speed,
             zone: live.power != null ? zoneInfo(live.power).slice(0,3) : null },
     elapsed: s.elapsed, distance: s.distance, kj: Math.round(s.joules/1000),
     avgSpeed: s.spdN ? s.spdSum/s.spdN : 0, avgPower: s.pN ? Math.round(s.pSum/s.pN) : 0, maxPower: s.pMax,
