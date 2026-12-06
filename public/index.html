@@ -303,7 +303,7 @@
   .qrurl { font-size:12px; color:var(--mute); word-break:break-all; text-align:center; }
   main.app { max-width:none; margin:0; padding:4px 24px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(380px,460px); gap:20px; align-items:stretch; height:max(640px,calc(100vh - 176px)); }
   .stage { display:flex; flex-direction:column; gap:16px; min-height:0; min-width:0; }
-  .mainTile { position:relative; flex:1; min-height:0; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:24px; overflow:hidden; }
+  .mainTile { position:relative; flex:1; min-height:0; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
   .mtHead { display:flex; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); flex:none; }
   .seg { display:inline-flex; gap:4px; padding:4px; background:var(--bg); border:1px solid var(--line); border-radius:18px; }
   .seg button { border:0; background:transparent; height:30px; padding:0 16px; border-radius:14px; font-size:13px; font-weight:700; color:var(--mute); }
@@ -313,7 +313,7 @@
   .view { position:absolute; inset:0; display:none; overflow:auto; padding:16px 18px; }
   .mainTile[data-view=workout] #viewWorkout, .mainTile[data-view=route] #viewRoute { display:block; }
   #viewRoute { padding:0; overflow:hidden; background:var(--map); }
-  .stripCard { flex:none; height:176px; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:12px 18px 10px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .stripCard { flex:none; height:176px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px 10px; display:flex; flex-direction:column; gap:4px; min-width:0; }
   .stripHead { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
   .stripHead .meta { font-size:13px; font-weight:700; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
   .stripBody { position:relative; flex:1; min-height:0; }
@@ -429,7 +429,7 @@
   }
   @media (max-width:700px) {
     #qrWrap { display:none; }
-    .stage { min-height:0; } .mainTile { min-height:430px; border-radius:20px; }
+    .stage { min-height:0; } .mainTile { min-height:430px; border-radius:10px; }
     .mtHead { padding:8px 10px; gap:8px; } .seg button { padding:0 12px; height:32px; } .mtNote { font-size:12px; }
     .view { padding:12px; }
     .wkhead { gap:8px; } .wkhead #wkSel { flex:1 1 100%; } .wkhead #wkStart { flex:1 1 100%; height:48px; } .wkhead .sub { flex:1 1 auto; }
@@ -454,7 +454,7 @@
   @media (orientation:landscape) and (max-height:520px) {
     header.top { padding-top:max(4px,env(safe-area-inset-top)); padding-bottom:4px; } .burger { width:38px; height:38px; } .brand .logo { width:26px; height:26px; } .brand h1 { font-size:15px; }
     main.app { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); height:calc(100dvh - var(--hdr,46px) - 58px); min-height:230px; padding:6px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left)); gap:8px; }
-    .stage { min-height:0; gap:6px; } .mainTile { min-height:0; border-radius:16px; }
+    .stage { min-height:0; gap:6px; } .mainTile { min-height:0; border-radius:8px; }
     .stripCard { height:96px; border-radius:16px; padding:6px 12px; }
     .mtHead { padding:4px 8px; } .seg { padding:2px; } .seg button { height:26px; padding:0 12px; font-size:12px; }
     .view { padding:8px 10px; }
@@ -583,7 +583,7 @@
   /* upright phones and tablets */
   @media (max-width:1100px) and (orientation:portrait) {
     main.app { display:flex; flex-direction:column; height:calc(100dvh - var(--hdr,56px) - var(--bar,0px)); min-height:460px; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left)); gap:8px; }
-    .stage { flex:1 1 0; min-height:0 !important; gap:8px; } .mainTile { min-height:0 !important; flex:1; border-radius:20px; }
+    .stage { flex:1 1 0; min-height:0 !important; gap:8px; } .mainTile { min-height:0 !important; flex:1; border-radius:10px; }
     .mtHead { padding:6px 8px; } .seg { padding:3px; } .seg button { height:30px; padding:0 14px; font-size:13px; } .mtNote { display:none; }
     .view { padding:12px 14px; }
     .tiles { flex:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:auto; gap:8px; }
@@ -769,6 +769,9 @@
   body[data-glow="1"] .tile[data-g] { border-color:color-mix(in srgb, var(--tg) 60%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 28%, transparent), 0 0 30px -4px color-mix(in srgb, var(--tg) 48%, transparent), inset 0 0 26px -12px color-mix(in srgb, var(--tg) 40%, transparent); }
   :root[data-theme="light"] body[data-glow="1"] .tile[data-g] { box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 22%, transparent), 0 6px 22px -8px color-mix(in srgb, var(--tg) 45%, transparent); }
   :root[data-theme="ember"] body[data-glow="1"] .tile.big[data-g] { border-color:transparent; box-shadow:0 16px 34px -16px rgba(240,69,93,.65), 0 0 28px -4px rgba(255,255,255,.28); }
+  /* Panels and tiles without a live zone colour glow in the theme accent */
+  body[data-glow="1"] .mainTile, body[data-glow="1"] .stripCard, body[data-glow="1"] .tiles .tile:not([data-g]) { border-color:color-mix(in srgb, var(--accent) 36%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 30px -8px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 0 26px -14px color-mix(in srgb, var(--accent) 30%, transparent); }
+  :root[data-theme="light"] body[data-glow="1"] .mainTile, :root[data-theme="light"] body[data-glow="1"] .stripCard, :root[data-theme="light"] body[data-glow="1"] .tiles .tile:not([data-g]) { box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent), 0 6px 22px -8px color-mix(in srgb, var(--accent) 38%, transparent); }
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
   .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -1163,7 +1166,7 @@
     <label class="setRow"><span><b>Power display</b><span class="sub">Smooths the big power number so it doesn’t flicker with every pedal stroke. Your recorded ride always keeps the raw reading each second.</span></span><select id="setPsm"><option value="0">Live (every reading)</option><option value="3">3-second average</option><option value="10">10-second average</option></select></label>
   </div>
   <div class="setSec"><div class="label">Data tiles</div>
-    <label class="setRow"><input type="checkbox" id="setGlow"><span><b>Glow</b><span class="sub">The power, heart rate and cadence tiles glow in the colour of your current zone.</span></span></label>
+    <label class="setRow"><input type="checkbox" id="setGlow"><span><b>Glow</b><span class="sub">Tiles and panels glow in the theme colour. The power, heart rate and cadence tiles take the colour of your current zone.</span></span></label>
     <label class="setRow"><input type="checkbox" id="setZbar"><span><b>Zone bars and percentages</b><span class="sub">A zone bar along the bottom of those tiles, plus % of FTP and % of max heart rate.</span></span></label>
     <label class="setRow"><span><b>Max heart rate</b><span class="sub">Used for heart rate zones and % of max. Set it to your own value.</span></span><input type="number" id="setMaxHr" min="120" max="230" step="1" style="width:84px"></label>
   </div>
