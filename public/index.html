@@ -733,6 +733,25 @@
   .chCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); border:1px solid var(--line); cursor:pointer; color:var(--text); } .chCard b { font-size:14px; margin-top:6px; } .chCard .sub { margin:0; font-size:12px; }
   .chCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .cpv { display:block; width:100%; aspect-ratio:2/1; border-radius:10px; background:var(--bg); border:1px solid var(--line); }
+  /* Live graphs for a ride with no workout, and a Start button that goes away once a ride is on */
+  #wkCard > .liveWrap { display:none; flex:1 1 0; min-height:200px; position:relative; }
+  #liveCv { position:absolute; inset:0; width:100%; height:100%; }
+  body[data-live="1"] #wkCard > .liveWrap { display:block; }
+  body[data-live="1"] #wkChart, body[data-live="1"] .freeNote, body[data-live="1"] #wkDesc, body[data-live="1"] #zoneBar, body[data-live="1"] #wkMeta, body[data-live="1"] #wkCard > .wkhead { display:none !important; }
+  body[data-live="1"] #wkStart, body[data-live="1"] #wkConnect { display:none !important; }   /* no Start button once a free ride is under way */
+  /* Data tiles scale with their own size (container units), so the number fills the tile on any screen. Large screens only. */
+  @supports (container-type:size) { @media (min-width:900px) and (min-height:560px) {
+    html:not([data-layout=float]) .tiles .tile { container-type:size; }
+    html:not([data-layout=float]) .tiles .tile .label { font-size:clamp(13px,10cqh,26px) !important; letter-spacing:.12em; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val { flex:1; display:flex; align-items:center; margin-top:0 !important; font-size:clamp(32px,min(50cqh,var(--cw,27cqw)),190px) !important; letter-spacing:-.02em; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) #time { --cw:17cqw; } html:not([data-layout=float]) .tiles .tile:not(.big) #dist { --cw:20cqw; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { font-size:clamp(12px,8cqh,20px) !important; height:clamp(26px,15cqh,40px) !important; min-width:clamp(60px,26cqw,100px) !important; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { margin-left:clamp(70px,28cqw,108px) !important; }
+    html:not([data-layout=float]) .tiles .tile .subrow > span, html:not([data-layout=float]) .tiles .tile .sub, html:not([data-layout=float]) .tiles .tile.big .avgr { font-size:clamp(14px,10.5cqh,26px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,42cqw),280px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big .ptarget .val { font-size:clamp(30px,min(22cqh,17cqw),110px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big #zone { font-size:clamp(14px,8cqh,26px) !important; }
+  } }
   /* Layout choice (Settings). Only changes the wide-screen arrangement; phones and tablets keep their own layouts. */
   .layCard { display:flex; flex-direction:column; align-items:stretch; gap:4px; text-align:left; padding:10px; border-radius:16px; background:var(--card2); } .layCard b { font-size:14px; margin-top:6px; } .layCard .sub { margin:0; font-size:12px; }
   .layCard[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -884,6 +903,7 @@
     <canvas id="wkChart"></canvas>
     <div class="zoneBar" id="zoneBar" aria-label="Power zones for your FTP"></div>
     <div class="freeNote" id="freeNote"><b>Free ride</b><span>No plan. Pedal at any effort. The Hub stays neutral, like a flat road.</span></div>
+    <div class="liveWrap" id="liveWrap"><canvas id="liveCv"></canvas></div>
     <div class="wkfoot">
       <div class="sub" id="wkDesc"></div>
       <button id="wkConnect" class="primary">Connect Zwift Hub</button>
@@ -1370,33 +1390,52 @@ function renderStats(st) {
 }
 
 // One chart per measure (speed, power, heart rate, cadence), each with max and average, over a shared time axis.
-function drawStack(cv, series, dt) {
-  if (!cv) return; dt = dt || 5;
+function drawStack(cv, series, dt, o) {
+  if (!cv) return; dt = dt || 5; o = o || {};
   const rows = [['Speed', 'km/h', series.spd, C.blue || C.acc, 1], ['Power', 'W', series.p, C.acc, 1], ['Heart rate', 'bpm', series.hr, C.hr, 0], ['Cadence', 'rpm', series.cad, C.pink || C.acc, 0]]
     .filter(r => r[2] && r[2].length > 1 && (r[4] || r[2].some(v => v > 0)));
-  const dpr = devicePixelRatio || 1, W = cv.clientWidth || cv.parentElement.clientWidth || 600, RH = 92, TOP = 26, H = TOP + rows.length * RH + 6;
-  cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth || cv.parentElement.clientWidth || 600, TOP = o.live ? 24 : 26, H = o.live ? (cv.clientHeight || 360) : TOP + rows.length * 92 + 6, RH = o.live ? Math.max(48, (H - TOP - 6) / Math.max(1, rows.length)) : 92;
+  if (!o.live) cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   if (!rows.length) return;
-  const FONT = 'Nunito, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif', LW = W < 460 ? 78 : 104, X0 = LW + 8, X1 = W - 10, CW = X1 - X0, n = rows[0][2].length, secs = (n - 1) * dt;
+  const FONT = 'Nunito, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif', LW = o.live ? 112 : W < 460 ? 78 : 104, X0 = LW + 8, X1 = W - 10, CW = X1 - X0, n = rows[0][2].length, secs = (n - 1) * dt;
   const mmss2 = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`; };
   g.font = `600 11px ${FONT}`; g.fillStyle = C.mute; g.textBaseline = 'middle';
   const ticks = Math.max(2, Math.min(6, Math.floor(CW / 90)));
-  for (let i = 0; i <= ticks; i++) { const x = X0 + CW * i / ticks; g.textAlign = i === 0 ? 'left' : i === ticks ? 'right' : 'center'; g.fillStyle = C.mute; g.fillText(i === 0 ? '0s' : mmss2(secs * i / ticks), x, TOP / 2 + 1);
+  for (let i = 0; i <= ticks; i++) { const x = X0 + CW * i / ticks; g.textAlign = i === 0 ? 'left' : i === ticks ? 'right' : 'center'; g.fillStyle = C.mute; g.fillText(o.live ? (i === ticks ? 'now' : '-' + mmss2(secs * (ticks - i) / ticks)) : i === 0 ? '0s' : mmss2(secs * i / ticks), x, TOP / 2 + 1);
     g.strokeStyle = C.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(x, TOP - 3); g.lineTo(x, TOP + rows.length * RH); g.stroke(); }
   rows.forEach(([name, unit, arr, col], r) => {
     const y0 = TOP + r * RH, ch = RH - 14, cy = y0 + 6, pos = arr.filter(v => v > 0), max = pos.length ? Math.max(...pos) : 0;
-    const avg = pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : 0, top = Math.max(max, 1) * 1.08;
+    const avg = pos.length ? pos.reduce((a, b) => a + b, 0) / pos.length : 0, ftpL = o.live && name === 'Power' ? (+$('ftp').value || 200) : 0, top = Math.max(max, ftpL * 1.15, 1) * 1.08;
     if (r) { g.strokeStyle = C.line; g.beginPath(); g.moveTo(8, y0 - 1.5); g.lineTo(X1, y0 - 1.5); g.stroke(); }
-    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = C.text; g.font = `700 14px ${FONT}`; g.fillText(name, 10, y0 + 24);
-    g.fillStyle = C.mute; g.font = `500 12px ${FONT}`; const f = v => unit === 'km/h' ? v.toFixed(1) : Math.round(v);
-    g.fillText(`Max ${f(max)}`, 10, y0 + 43); g.fillText(`Avg ${f(avg)}`, 10, y0 + 59); g.fillText(unit, 10, y0 + 75);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = C.text; g.font = `700 14px ${FONT}`; const f = v => unit === 'km/h' ? v.toFixed(1) : Math.round(v);
+    if (o.live) { const cur = arr[arr.length - 1] || 0, vs = Math.max(15, Math.min(46, RH - 32)), by = y0 + Math.min(16 + vs, RH - 8), txt = cur ? String(f(cur)) : '--';
+      g.fillStyle = C.mute; g.font = `700 12px ${FONT}`; g.fillText(name.toUpperCase(), 10, y0 + 14);
+      g.fillStyle = col; g.font = `700 ${vs}px ${FONT}`; g.fillText(txt, 10, by); const tw = g.measureText(txt).width;
+      g.fillStyle = C.mute; g.font = `600 13px ${FONT}`; g.fillText(unit, 14 + tw, by); if (RH > 92) g.fillText('max ' + f(max), 10, y0 + 36 + vs); }
+    else { g.fillText(name, 10, y0 + 24);
+    g.fillStyle = C.mute; g.font = `500 12px ${FONT}`;
+    g.fillText(`Max ${f(max)}`, 10, y0 + 43); g.fillText(`Avg ${f(avg)}`, 10, y0 + 59); g.fillText(unit, 10, y0 + 75); }
     const px = i => X0 + i / (n - 1) * CW, py = v => cy + ch - Math.min(1, v / top) * ch;
     g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(px(i), py(v)) : g.moveTo(px(i), py(v)));
     g.lineTo(X1, cy + ch); g.lineTo(X0, cy + ch); g.closePath(); g.globalAlpha = .14; g.fillStyle = col; g.fill(); g.globalAlpha = 1;
     g.beginPath(); arr.forEach((v, i) => i ? g.lineTo(px(i), py(v)) : g.moveTo(px(i), py(v))); g.strokeStyle = col; g.lineWidth = 1.8; g.lineJoin = 'round'; g.stroke();
-    if (avg) { g.setLineDash([5, 4]); g.globalAlpha = .55; g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(X0, py(avg)); g.lineTo(X1, py(avg)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+    if (ftpL) { g.setLineDash([2, 4]); g.strokeStyle = C.mute; g.lineWidth = 1; g.beginPath(); g.moveTo(X0, py(ftpL)); g.lineTo(X1, py(ftpL)); g.stroke(); g.setLineDash([]); g.textAlign = 'right'; g.font = `600 11px ${FONT}`; g.fillStyle = C.mute; g.fillText('FTP', X1 - 2, py(ftpL) - 4); }
+    if (o.live && arr.length) { g.beginPath(); g.arc(px(arr.length - 1), py(arr[arr.length - 1]), 4, 0, 7); g.fillStyle = col; g.fill(); }
+    if (avg && !o.live) { g.setLineDash([5, 4]); g.globalAlpha = .55; g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(X0, py(avg)); g.lineTo(X1, py(avg)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
   });
+}
+let _liveT = 0;
+// Live graphs for a ride with no workout: the last 10 minutes, one row each for speed, power, heart rate and cadence.
+function drawLive() {
+  if (document.body.dataset.live !== '1') return;
+  const now = performance.now(); if (now - _liveT < 500) return; _liveT = now;
+  const cv = $('liveCv'), sm = session.samples.slice(-600), B = 5, ser = { spd: [], p: [], hr: [], cad: [] };
+  for (let i = 0; i < sm.length; i += B) { const a = sm.slice(i, i + B), m = k => a.reduce((x, y) => x + y[k], 0) / a.length;
+    ser.p.push(Math.round(m('p'))); ser.hr.push(Math.round(m('h'))); ser.cad.push(Math.round(m('c'))); ser.spd.push(+m('v').toFixed(1)); }
+  if (ser.p.length < 2) { const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = C.mute; g.font = '600 22px Nunito, -apple-system, Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText(session.state === 'waiting' ? 'Start pedalling to begin' : 'Live graphs appear as you ride', W / 2, H / 2); return; }
+  drawStack(cv, ser, B, { live: true });
 }
 function drawSummaryChart() {
   try { const rec = rideRecord(); if (rec.series.p.length > 1) { drawStack($('mChart'), rec.series); return; } } catch {}
@@ -1965,7 +2004,7 @@ $('wkConnect').onclick = () => $('btnTrainer').click();
 function updateWorkoutUi() {
   const d = curDef(), on = wk.active, ftp = +$('ftp').value || 200;
   zbRender(ftp);
-  const fr = isFreeSel() && !on; document.body.dataset.free = fr ? '1' : '0'; document.body.dataset.wk = on ? '1' : '0';
+  const fr = isFreeSel() && !on; document.body.dataset.free = fr ? '1' : '0'; document.body.dataset.wk = on ? '1' : '0'; document.body.dataset.live = (fr && rideActive() && !rt.ride) ? '1' : '0';
   $('wkStart').textContent = fr ? '▶ Start ride' : '▶ Start workout';
   $('wkMeta').textContent = fr ? 'Free ride' : `${mmss(d.total)} · ${d.steps.length} steps`;
   $('wkDesc').textContent = on || fr ? '' : d.desc;
@@ -2385,6 +2424,7 @@ function render() {
   rtTick(); renderRouteBits();
   if (!covered && !vid) drawChart();
   updateWorkoutUi(); drawWorkout(covered);
+  if (!covered && view === 'workout') drawLive();
   if (!covered) { if (view === 'route') rtDraw(); drawStripCard(view); }
   setTimeout(() => requestAnimationFrame(render), covered ? 400 : vid ? 250 : 50);   // ~20 fps normally, ~4 fps beside a video and ~2.5 fps over it, so the video gets the CPU/GPU
 }
