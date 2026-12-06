@@ -753,17 +753,17 @@
     html:not([data-layout=float]) .tiles .tile.big #zone { font-size:clamp(14px,8cqh,26px) !important; }
   } }
   /* Tile glow, zone bars and percentages */
-  .zbar { position:absolute; left:0; right:0; bottom:0; height:6px; display:none; gap:3px; z-index:1; }
-  .zbar i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
-  .zbar i.on { opacity:1; box-shadow:0 0 12px var(--c); }
+  .tzb { position:absolute; left:0; right:0; bottom:0; height:6px; display:none; gap:3px; z-index:1; }
+  .tzb i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
+  .tzb i.on { opacity:1; box-shadow:0 0 12px var(--c); }
   .tpct { position:absolute; top:18px; right:64px; display:none; text-align:right; font-weight:800; font-size:19px; line-height:1; font-variant-numeric:tabular-nums; z-index:2; white-space:nowrap; }
   .tpct small { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-left:5px; text-transform:uppercase; }
-  body[data-zbar="1"] .zbar { display:flex; }
-  body[data-zbar="1"] .tile.hasbar { padding-bottom:26px; }
+  body[data-zbar="1"] .tzb { display:flex; }
+  body[data-zbar="1"] .tile.hasbar { padding-bottom:27px; border-bottom-width:0; }   /* no bottom border, so the bar sits flush with the card edge */
   body[data-zbar="1"] .tile.hasbar .val small, body[data-zbar="1"] .tile.big.hasbar .pcol .val small { bottom:6px !important; }
   body[data-zbar="1"] .tile.hasbar .avgr { bottom:22px; }
   body[data-zbar="1"] .tpct.on { display:block; }
-  html[data-layout=float] .zbar, html[data-layout=float] .tpct { display:none !important; }
+  html[data-layout=float] .tzb, html[data-layout=float] .tpct { display:none !important; }
   @media (max-width:899px) { .tpct { display:none !important; } }
   @container (max-width:200px) { .tpct { display:none !important; } }   /* too narrow beside the label */
   body[data-glow="1"] .tile[data-g] { border-color:color-mix(in srgb, var(--tg) 60%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 28%, transparent), 0 0 30px -4px color-mix(in srgb, var(--tg) 48%, transparent), inset 0 0 26px -12px color-mix(in srgb, var(--tg) 40%, transparent); }
@@ -992,12 +992,12 @@
 </section>
 
 <section class="tiles">
-  <div class="tile big" id="tP"><span class="tpct" id="pctP"></span><div class="zbar" id="zbP" aria-hidden="true"></div><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
+  <div class="tile big" id="tP"><span class="tpct" id="pctP"></span><div class="tzb" id="zbP" aria-hidden="true"></div><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
       <div class="parrow" id="pArrow" aria-hidden="true"></div>
       <div class="pcol ptarget" id="pTarget"><div class="label">Target</div><div class="val" id="tgt">--<small>W</small></div></div></div>
       <div class="sub" id="zone">Zone –</div><span class="avgr" id="pavgR">avg --</span></div>
-  <div class="tile" id="tH"><span class="tpct" id="pctH"></span><div class="zbar" id="zbH" aria-hidden="true"></div><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
-  <div class="tile" id="tC"><div class="zbar" id="zbC" aria-hidden="true"></div><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
+  <div class="tile" id="tH"><span class="tpct" id="pctH"></span><div class="tzb" id="zbH" aria-hidden="true"></div><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
+  <div class="tile" id="tC"><div class="tzb" id="zbC" aria-hidden="true"></div><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
   <div class="tile"><div class="label">Speed</div><div class="val" id="speed">--<small>km/h</small></div><div class="sub subrow"><span></span><span id="speedAvg">avg --</span></div></div>
   <div class="tile" id="t7"><div class="label" id="t7Label">Norm. power</div><div class="val" id="t7v">--<small id="t7u">Watts</small></div><div class="sub subrow"><span></span><span id="t7Sub"></span></div></div>
   <div class="tile"><div class="label">Distance</div><div class="val" id="dist">0.00<small>km</small></div><div class="sub subrow"><span></span><span id="kjSub">0 kJ burned</span></div></div>
