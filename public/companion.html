@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#5b3fd6">
-<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : '#0a0a0a'; } } catch (e) {}</script>
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   @font-face { font-family:'Nunito'; src:url(/fonts/nunito.woff2) format('woff2'); font-weight:200 1000; font-style:normal; font-display:swap; }
   :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
@@ -54,6 +54,15 @@
     --tilefilter:grayscale(.85) invert(1) brightness(.68) contrast(1.05); --tiletint:rgba(35,39,46,.4);
     --ftp:#ffffff; --pos:#ffffff; --pline:#f5f6f8; --dim:rgba(35,39,46,.68); --dimbar:rgba(30,33,39,.96);
     --dangerBg:#2f1c22; --dangerLine:#63303a; --warnBg:#332b1c; --warnLine:#6e5a2a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
+  :root[data-theme="ultra"] {
+    --bg:#000000; --card:#101012; --card2:#161619; --line:#1a1a1d; --line2:#26262a; --grid:#17171a; --text:#f2f2f4; --text2:#bcbcc2; --mute:#7c7c85;
+    --accent:#5aa2ff; --accent2:#3d86ea; --accent-lt:#7db6ff; --tint:rgba(90,162,255,.08); --fill:rgba(90,162,255,.16); --glow:rgba(90,162,255,.25);
+    --blue:#6aaeff; --pink:#ff7a8c; --good:#4cd69a; --amber:#f0be5a; --bad:#ff8c8c; --hr:#ff7a8c; --grad:linear-gradient(135deg,#5aa2ff,#3d86ea); --on-accent:#000;
+    --hair:rgba(255,255,255,.035); --dot:#2e2e33; --scrim:rgba(0,0,0,.82); --shadow:rgba(0,0,0,.8); --glass:rgba(16,16,18,.92); --glass2:rgba(16,16,18,.96);
+    --toast:#1c1c20; --toast-text:#f2f2f4; --map:#060607; --mapedge:#000000; --mapgrid:rgba(255,255,255,.045); --mix:16,16,18;
+    --tilefilter:grayscale(1) invert(1) brightness(.5) contrast(1.05); --tiletint:rgba(0,0,0,.45);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f5f5f7; --dim:rgba(0,0,0,.68); --dimbar:rgba(0,0,0,.96);
+    --dangerBg:#170d0f; --dangerLine:#3d1d22; --warnBg:#18140b; --warnLine:#40361a; --warnText:#e8d3a0; --strava-text:#ff8a4d; --ic-force:initial; --is-light:0; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:Nunito,ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif; padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 90px); }
   header { display:flex; justify-content:space-between; align-items:center; padding:14px 2px; }
@@ -166,9 +175,9 @@ const set = (id, v) => { $(id).firstChild.nodeValue = v; };
 
 const src = new EventSource('/api/state-stream');
 function applyTheme(id) {
-  if (!['violet', 'light', 'mono', 'dusk', 'ember'].includes(id) || document.documentElement.dataset.theme === id) return;
+  if (!['violet', 'light', 'mono', 'dusk', 'ember', 'ultra'].includes(id) || document.documentElement.dataset.theme === id) return;
   document.documentElement.dataset.theme = id; try { localStorage.setItem('freehub.theme', id); } catch {}
-  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e' }[id];
+  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e', ultra: '#000000' }[id];
 }
 src.onmessage = e => { st = JSON.parse(e.data); if (st.theme) applyTheme(st.theme); lastSeen = Date.now(); render(); };
 src.onerror = () => { $('link').textContent = 'Reconnecting…'; $('dot').classList.remove('on'); };
