@@ -19,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b3fd6">
 <script>try { var _l = localStorage.getItem('freehub.layout'); if (_l === 'split' || _l === 'float') document.documentElement.setAttribute('data-layout', _l); } catch (e) {}</script>
-<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : '#0a0a0a'; } } catch (e) {}</script>
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   /* Colour tokens. Violet is the default; Light and Minimal dark override them at the end of this block. */
   :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
@@ -76,6 +76,20 @@
   :root[data-theme="ember"] .tiles .tile.big .label, :root[data-theme="ember"] .tiles .tile.big .zt, :root[data-theme="ember"] .tiles .tile.big #t7z { color:rgba(255,255,255,.92) !important; }
   :root[data-theme="ember"] .tiles .tile.big .tbadge { background:rgba(255,255,255,.16); border-color:transparent; }
   :root[data-theme="ember"] .tiles .tile.big .tbadge svg { stroke:#fff !important; }
+  :root[data-theme="ultra"] {
+    --bg:#000000; --card:#101012; --card2:#161619; --line:#1a1a1d; --line2:#26262a; --grid:#17171a; --text:#f2f2f4; --text2:#bcbcc2; --mute:#7c7c85;
+    --accent:#5aa2ff; --accent2:#3d86ea; --accent-lt:#7db6ff; --tint:rgba(90,162,255,.08); --fill:rgba(90,162,255,.16); --glow:rgba(90,162,255,.25);
+    --blue:#6aaeff; --pink:#ff7a8c; --good:#4cd69a; --amber:#f0be5a; --bad:#ff8c8c; --hr:#ff7a8c; --grad:linear-gradient(135deg,#5aa2ff,#3d86ea); --on-accent:#000;
+    --hair:rgba(255,255,255,.035); --dot:#2e2e33; --scrim:rgba(0,0,0,.82); --shadow:rgba(0,0,0,.8); --glass:rgba(16,16,18,.92); --glass2:rgba(16,16,18,.96);
+    --toast:#1c1c20; --toast-text:#f2f2f4; --map:#060607; --mapedge:#000000; --mapgrid:rgba(255,255,255,.045); --mix:16,16,18;
+    --tilefilter:grayscale(1) invert(1) brightness(.5) contrast(1.05); --tiletint:rgba(0,0,0,.45);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f5f5f7; --dim:rgba(0,0,0,.68); --dimbar:rgba(0,0,0,.96);
+    --dangerBg:#170d0f; --dangerLine:#3d1d22; --warnBg:#18140b; --warnLine:#40361a; --warnText:#e8d3a0; --strava-text:#ff8a4d; --ic-force:initial; --is-light:0; }
+  /* ultra black: flat boxes on pure black, no borders, no glow, no shadows */
+  :root[data-theme="ultra"] .tile, :root[data-theme="ultra"] .modal, :root[data-theme="ultra"] .mainTile, :root[data-theme="ultra"] .stripCard,
+  :root[data-theme="ultra"] body[data-glow="1"] .tile, :root[data-theme="ultra"] body[data-glow="1"] .mainTile, :root[data-theme="ultra"] body[data-glow="1"] .stripCard,
+  :root[data-theme="ultra"] body[data-glow="1"] .tiles .tile:not([data-g]) { border-color:transparent; box-shadow:none; }
+  :root[data-theme="ultra"] .tbadge, :root[data-theme="ultra"] .pm { border-color:transparent; }
   * { box-sizing:border-box; }
   @font-face { font-family:'Nunito'; src:url(fonts/nunito.woff2) format('woff2'); font-weight:200 1000; font-style:normal; font-display:swap; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:Nunito,ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif; }
@@ -693,6 +707,7 @@
   .themeCard[data-theme="violet"] { --pbg:#0b0b19; --pcard:#14142a; --pline:#2a2a4a; --pacc:linear-gradient(135deg,#7b5cff,#a27bff); }
   .themeCard[data-theme="light"] { --pbg:#f3f2fa; --pcard:#ffffff; --pline:#dedcee; --pacc:linear-gradient(135deg,#6a4cf0,#8b6cff); }
   .themeCard[data-theme="dusk"] { --pbg:#262a5e; --pcard:#30367a; --pline:#454c9c; --pacc:linear-gradient(135deg,#5f68cf,#8a92ee); }
+  .themeCard[data-theme="ultra"] { --pbg:#000000; --pcard:#121214; --pline:#1c1c1f; --pacc:linear-gradient(145deg,#5aa2ff,#3d86ea); }
   .themeCard[data-theme="ember"] { --pbg:#23272e; --pcard:#2b3039; --pline:#3a414d; --pacc:linear-gradient(145deg,#f65068,#e02a47); }
   .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
   @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
@@ -749,6 +764,10 @@
     html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { margin-left:clamp(70px,28cqw,108px) !important; }
     html:not([data-layout=float]) .tiles .tile .subrow > span, html:not([data-layout=float]) .tiles .tile .sub, html:not([data-layout=float]) .tiles .tile.big .avgr { font-size:clamp(14px,10.5cqh,26px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,42cqw),280px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(20px,11cqh,40px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big .pml { font-size:clamp(10px,5cqh,15px) !important; }
+    html:not([data-layout=float]) .tiles .tile.big .pm { min-width:clamp(76px,16cqw,130px); }
+    @container (max-width:470px) { html:not([data-layout=float]) .tiles .tile.big .pmini { top:auto; bottom:38px; } html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(18px,8cqh,28px) !important; } }
     html:not([data-layout=float]) .tiles .tile.big .ptarget .val { font-size:clamp(30px,min(22cqh,17cqw),110px) !important; }
     html:not([data-layout=float]) .tiles .tile.big #zone { font-size:clamp(14px,8cqh,26px) !important; }
   } }
@@ -756,6 +775,17 @@
   .tzb { position:absolute; left:0; right:0; bottom:0; height:6px; display:none; gap:3px; z-index:1; }
   .tzb i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
   .tzb i.on { opacity:1; box-shadow:0 0 12px var(--c); }
+  /* Power tile: target and average sit in two equal small tiles under the corner icon */
+  .pmini { position:absolute; top:60px; right:12px; display:flex; gap:8px; z-index:2; }
+  .pm { min-width:76px; padding:6px 12px 7px; border-radius:8px; background:var(--hair); border:1px solid var(--line); text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:1px; position:relative; }
+  .pm.pmt { display:none; } .pmini.hasTarget .pm.pmt { display:flex; }
+  .pml { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); line-height:1.2; }
+  .pmv { font-size:24px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--text); }
+  .pmv.hit { color:var(--accent-lt); }
+  .pm.pmt { padding-left:28px; }
+  html[data-layout=float] .pmini { top:10px; right:58px; }
+  .pm .parrow { display:flex; position:absolute; left:8px; top:50%; transform:translateY(-50%); flex:none; } .pm .parrow svg { width:16px; height:16px; opacity:.9; }
+  :root[data-theme="ember"] .tiles .tile.big .pm { background:rgba(255,255,255,.16); border-color:transparent; } :root[data-theme="ember"] .tiles .tile.big .pml { color:rgba(255,255,255,.85); } :root[data-theme="ember"] .tiles .tile.big .pmv { color:#fff; }
   .tpct { position:absolute; top:18px; right:64px; display:none; text-align:right; font-weight:800; font-size:19px; line-height:1; font-variant-numeric:tabular-nums; z-index:2; white-space:nowrap; }
   .tpct small { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-left:5px; text-transform:uppercase; }
   body[data-zbar="1"] .tzb { display:flex; }
@@ -995,10 +1025,9 @@
 </section>
 
 <section class="tiles">
-  <div class="tile big" id="tP"><span class="tpct" id="pctP"></span><div class="tzb" id="zbP" aria-hidden="true"></div><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div>
-      <div class="parrow" id="pArrow" aria-hidden="true"></div>
-      <div class="pcol ptarget" id="pTarget"><div class="label">Target</div><div class="val" id="tgt">--<small>W</small></div></div></div>
-      <div class="sub" id="zone">Zone –</div><span class="avgr" id="pavgR">avg --</span></div>
+  <div class="tile big" id="tP"><span class="tpct" id="pctP"></span><div class="tzb" id="zbP" aria-hidden="true"></div><div class="pwrow"><div class="pcol"><div class="label">Power</div><div class="val" id="power">--<small>Watts</small></div></div></div>
+      <div class="pmini"><div class="pm pmt" id="pTarget"><span class="pml">Target</span><span class="pmv" id="tgt">--</span><span class="parrow" id="pArrow" aria-hidden="true"></span></div><div class="pm" id="pAvgBox"><span class="pml">Avg</span><span class="pmv" id="pavgR">--</span></div></div>
+      <div class="sub" id="zone">Zone –</div></div>
   <div class="tile" id="tH"><span class="tpct" id="pctH"></span><div class="tzb" id="zbH" aria-hidden="true"></div><div class="label">Heart rate</div><div class="val" id="hr">--<small>bpm</small></div><div class="sub subrow"><span></span><span id="hrAvg">avg --</span></div></div>
   <div class="tile" id="tC"><div class="tzb" id="zbC" aria-hidden="true"></div><div class="label">Cadence</div><div class="val" id="cad">--<small>rpm</small></div><div class="sub subrow"><span id="cadAvg"></span><span id="cadAvgR">avg --</span></div></div>
   <div class="tile"><div class="label">Speed</div><div class="val" id="speed">--<small>km/h</small></div><div class="sub subrow"><span></span><span id="speedAvg">avg --</span></div></div>
@@ -1138,6 +1167,7 @@
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="dusk"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Dusk</b><span class="sub">Soft indigo, glowing cards</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="ember"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Ember</b><span class="sub">Dark grey with red accents</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="ultra"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#6aaeff"></u><u style="--h:62%;--c:#4cd69a"></u><u style="--h:46%;--c:#f0be5a"></u><u style="--h:70%;--c:#ff7a8c"></u></i><i class="tp-btn"></i></span><b>Ultra black</b><span class="sub">Pure black with flat, borderless boxes</span></button>
     </div>
   </div>
   <div class="setSec laySec"><div class="label">Layout</div>
@@ -2049,7 +2079,7 @@ function updateWorkoutUi() {
   $('wkNext').textContent = (hardNext && i.left <= 15 ? '⚡ Get ready — ' : '') + i.next;
 }
 // ---- Themes: CSS variables drive the page; C mirrors them for canvas and SVG drawing ----
-const THEME_IDS = ['violet', 'light', 'mono', 'dusk', 'ember'];
+const THEME_IDS = ['violet', 'light', 'mono', 'dusk', 'ember', 'ultra'];
 let C = {};
 function readTheme() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
@@ -2062,7 +2092,7 @@ function applyTheme(id, save) {
   if (!THEME_IDS.includes(id)) id = 'violet';
   document.documentElement.dataset.theme = id;
   if (save !== false) try { localStorage.setItem('freehub.theme', id); } catch {}
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e' }[id];
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e', ultra: '#000000' }[id];
   readTheme(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; }
   document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
   try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
@@ -2472,7 +2502,7 @@ function render() {
   $('speed').firstChild.nodeValue = live.speed != null ? live.speed.toFixed(1) : '--';
   $('speedAvg').textContent = `avg ${s.spdN ? (s.spdSum/s.spdN).toFixed(1) : '--'} km/h`;
   $('dist').firstChild.nodeValue = (s.distance/1000).toFixed(2);
-  $('pavg').firstChild.nodeValue = avg(s.pSum, s.pN); $('pavgR').textContent = `avg ${avg(s.pSum, s.pN)} W`; $('pmax').textContent = `max ${s.pN ? s.pMax : '--'}`;
+  $('pavg').firstChild.nodeValue = avg(s.pSum, s.pN); $('pavgR').textContent = avg(s.pSum, s.pN); $('pmax').textContent = `max ${s.pN ? s.pMax : '--'}`;
   $('kj').firstChild.nodeValue = Math.round(s.joules/1000);
   $('np').firstChild.nodeValue = s.npN ? Math.round((s.npSum4/s.npN) ** .25) : '--';
   $('p3').firstChild.nodeValue = s.p3.length ? Math.round(s.p3.reduce((a,b)=>a+b,0)/s.p3.length) : '--';
@@ -3283,8 +3313,8 @@ const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : 
 const wakeOn = () => getSet('wake', true);
 $('setWake').checked = wakeOn(); $('setCoach').checked = getSet('coach', true); $('setCoach').onchange = e => { putSet('coach', e.target.checked); if (!e.target.checked) $('coach').classList.remove('show'); else coach('steady', 'Ride messages are on', 'You’ll see heads-ups like this during a session.', 3000); };
 $('setPsm').value = String(psmGet()); $('setPsm').onchange = e => { try { localStorage.setItem('freehub.psm', e.target.value); } catch {} };
-document.body.dataset.glow = getFlag('glow', true) ? '1' : '0'; document.body.dataset.zbar = getFlag('zbar', true) ? '1' : '0';
-$('setGlow').checked = getFlag('glow', true); $('setGlow').onchange = e => { try { localStorage.setItem('freehub.glow', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.glow = e.target.checked ? '1' : '0'; };
+document.body.dataset.glow = getFlag('glow', false) ? '1' : '0'; document.body.dataset.zbar = getFlag('zbar', true) ? '1' : '0';
+$('setGlow').checked = getFlag('glow', false); $('setGlow').onchange = e => { try { localStorage.setItem('freehub.glow', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.glow = e.target.checked ? '1' : '0'; };
 $('setZbar').checked = getFlag('zbar', true); $('setZbar').onchange = e => { try { localStorage.setItem('freehub.zbar', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.zbar = e.target.checked ? '1' : '0'; };
 $('setMaxHr').value = maxHrGet(); $('setMaxHr').onchange = e => { const v = Math.round(+e.target.value); try { if (v >= 120 && v <= 230) localStorage.setItem('freehub.maxhr', v); } catch {} e.target.value = maxHrGet(); };
 $('setWake').onchange = e => { putSet('wake', e.target.checked); wakeSync(); };
