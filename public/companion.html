@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#5b3fd6">
-<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'ember') _t = 'aqua'; if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'aqua' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   @font-face { font-family:'Nunito'; src:url(/fonts/nunito.woff2) format('woff2'); font-weight:200 1000; font-style:normal; font-display:swap; }
   :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
@@ -45,15 +45,16 @@
     --tilefilter:invert(1) hue-rotate(215deg) saturate(.5) brightness(.75) contrast(1.05); --tiletint:rgba(38,42,94,.42);
     --ftp:#ffffff; --pos:#ffffff; --pline:#f2f6fc; --dim:rgba(38,42,94,.68); --dimbar:rgba(32,36,84,.96);
     --dangerBg:#3a2048; --dangerLine:#6d3a74; --warnBg:#3d3560; --warnLine:#7d6d3a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
-  :root[data-theme="ember"] {
-    --bg:#23272e; --card:#2b3039; --card2:#323843; --line:#3a414d; --line2:#485060; --grid:#303641; --text:#f3f4f6; --text2:#cdd1d8; --mute:#8a919d;
-    --accent:#f0455d; --accent2:#e02a47; --accent-lt:#ff6b7f; --tint:rgba(240,69,93,.12); --fill:rgba(240,69,93,.26); --glow:rgba(240,69,93,.5);
-    --blue:#5b8fd6; --pink:#ff7a8c; --good:#3fd0a0; --amber:#ffb84d; --bad:#ff8a96; --hr:#ff6b7f; --grad:linear-gradient(145deg,#f65068,#e02a47); --on-accent:#fff;
-    --hair:rgba(255,255,255,.05); --dot:#4a5262; --scrim:rgba(10,12,16,.78); --shadow:rgba(0,0,0,.6); --glass:rgba(35,39,46,.9); --glass2:rgba(35,39,46,.95);
-    --toast:#363c47; --toast-text:#f3f4f6; --map:#262b33; --mapedge:#181b20; --mapgrid:rgba(255,255,255,.06); --mix:36,40,48;
-    --tilefilter:grayscale(.85) invert(1) brightness(.68) contrast(1.05); --tiletint:rgba(35,39,46,.4);
-    --ftp:#ffffff; --pos:#ffffff; --pline:#f5f6f8; --dim:rgba(35,39,46,.68); --dimbar:rgba(30,33,39,.96);
-    --dangerBg:#2f1c22; --dangerLine:#63303a; --warnBg:#332b1c; --warnLine:#6e5a2a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
+  :root[data-theme="aqua"] {
+    --bg:#06141f; --card:#0d2a3a; --card2:#12384c; --line:rgba(150,230,255,.18); --line2:rgba(150,230,255,.3); --grid:rgba(150,230,255,.09); --text:#eaf8fb; --text2:#b5dce6; --mute:#7aa8b6;
+    --accent:#2de2d0; --accent2:#14b8c8; --accent-lt:#6ff2e4; --tint:rgba(45,226,208,.10); --fill:rgba(45,226,208,.22); --glow:rgba(45,226,208,.45);
+    --blue:#4db8ff; --pink:#ff8aa8; --good:#35e0a1; --amber:#ffc65c; --bad:#ff8d9a; --hr:#ff7f9c; --grad:linear-gradient(135deg,#2de2d0,#1aa7d6); --on-accent:#04202a;
+    --hair:rgba(190,240,255,.07); --dot:#3b6578; --scrim:rgba(3,12,20,.78); --shadow:rgba(0,0,0,.6); --glass:rgba(10,34,48,.8); --glass2:rgba(10,34,48,.9);
+    --toast:#15405a; --toast-text:#eaf8fb; --map:#0a2433; --mapedge:#06141f; --mapgrid:rgba(190,240,255,.07); --mix:13,42,58;
+    --tilefilter:grayscale(.6) invert(1) hue-rotate(160deg) brightness(.62) contrast(1.05); --tiletint:rgba(6,20,31,.4);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f2fcff; --dim:rgba(6,20,31,.68); --dimbar:rgba(6,20,31,.96);
+    --dangerBg:#2a1a26; --dangerLine:#5e3342; --warnBg:#2d2a1c; --warnLine:#665a2a; --warnText:#ffe6ae; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
+  :root[data-theme="aqua"] body { background:radial-gradient(900px 620px at 12% -8%, rgba(45,226,208,.22), transparent 62%), radial-gradient(900px 700px at 105% 105%, rgba(40,120,230,.26), transparent 60%), #06141f; background-attachment:fixed; }
   :root[data-theme="ultra"] {
     --bg:#000000; --card:#030101; --card2:#050303; --line:#080505; --line2:#120e0e; --grid:#0a0707; --text:#f2f2f4; --text2:#bcbcc2; --mute:#7c7c85;
     --accent:#5aa2ff; --accent2:#3d86ea; --accent-lt:#7db6ff; --tint:rgba(90,162,255,.08); --fill:rgba(90,162,255,.16); --glow:rgba(90,162,255,.25);
@@ -175,9 +176,9 @@ const set = (id, v) => { $(id).firstChild.nodeValue = v; };
 
 const src = new EventSource('/api/state-stream');
 function applyTheme(id) {
-  if (!['violet', 'light', 'mono', 'dusk', 'ember', 'ultra'].includes(id) || document.documentElement.dataset.theme === id) return;
+  if (!['violet', 'light', 'mono', 'dusk', 'aqua', 'ultra'].includes(id) || document.documentElement.dataset.theme === id) return;
   document.documentElement.dataset.theme = id; try { localStorage.setItem('freehub.theme', id); } catch {}
-  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e', ultra: '#000000' }[id];
+  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
 }
 src.onmessage = e => { st = JSON.parse(e.data); if (st.theme) applyTheme(st.theme); lastSeen = Date.now(); render(); };
 src.onerror = () => { $('link').textContent = 'Reconnecting…'; $('dot').classList.remove('on'); };

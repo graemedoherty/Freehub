@@ -19,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b3fd6">
 <script>try { var _l = localStorage.getItem('freehub.layout'); if (_l === 'split' || _l === 'float') document.documentElement.setAttribute('data-layout', _l); } catch (e) {}</script>
-<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'ember' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
+<script>try { var _t = localStorage.getItem('freehub.theme'); if (_t === 'ember') _t = 'aqua'; if (_t === 'light' || _t === 'mono' || _t === 'dusk' || _t === 'aqua' || _t === 'ultra') { document.documentElement.setAttribute('data-theme', _t); document.querySelector('meta[name="theme-color"]').content = _t === 'light' ? '#f3f2fa' : _t === 'dusk' ? '#262a5e' : _t === 'ember' ? '#23272e' : _t === 'ultra' ? '#000000' : '#0a0a0a'; } } catch (e) {}</script>
 <style>
   /* Colour tokens. Violet is the default; Light and Minimal dark override them at the end of this block. */
   :root { --bg:#0b0b19; --card:#14142a; --card2:#1b1b36; --line:#2a2a4a; --line2:#34345c; --grid:#222244; --text:#f4f3fb; --text2:#cfcdea; --mute:#9a98b8;
@@ -59,23 +59,23 @@
     --dangerBg:#3a2048; --dangerLine:#6d3a74; --warnBg:#3d3560; --warnLine:#7d6d3a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
   :root[data-theme="dusk"] body { background:radial-gradient(1200px 700px at 85% -10%,#4a52a6 0%,transparent 60%),linear-gradient(160deg,#2c316c,#222658); background-attachment:fixed; }
   :root[data-theme="dusk"] .tile, :root[data-theme="dusk"] .modal { box-shadow:0 14px 30px -14px rgba(8,10,44,.75), inset 0 1px 0 rgba(255,255,255,.06); border-color:transparent; }
-  :root[data-theme="ember"] {
-    --bg:#23272e; --card:#2b3039; --card2:#323843; --line:#3a414d; --line2:#485060; --grid:#303641; --text:#f3f4f6; --text2:#cdd1d8; --mute:#8a919d;
-    --accent:#f0455d; --accent2:#e02a47; --accent-lt:#ff6b7f; --tint:rgba(240,69,93,.12); --fill:rgba(240,69,93,.26); --glow:rgba(240,69,93,.5);
-    --blue:#5b8fd6; --pink:#ff7a8c; --good:#3fd0a0; --amber:#ffb84d; --bad:#ff8a96; --hr:#ff6b7f; --grad:linear-gradient(145deg,#f65068,#e02a47); --on-accent:#fff;
-    --hair:rgba(255,255,255,.05); --dot:#4a5262; --scrim:rgba(10,12,16,.78); --shadow:rgba(0,0,0,.6); --glass:rgba(35,39,46,.9); --glass2:rgba(35,39,46,.95);
-    --toast:#363c47; --toast-text:#f3f4f6; --map:#262b33; --mapedge:#181b20; --mapgrid:rgba(255,255,255,.06); --mix:36,40,48;
-    --tilefilter:grayscale(.85) invert(1) brightness(.68) contrast(1.05); --tiletint:rgba(35,39,46,.4);
-    --ftp:#ffffff; --pos:#ffffff; --pline:#f5f6f8; --dim:rgba(35,39,46,.68); --dimbar:rgba(30,33,39,.96);
-    --dangerBg:#2f1c22; --dangerLine:#63303a; --warnBg:#332b1c; --warnLine:#6e5a2a; --warnText:#ffe0a8; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
-  :root[data-theme="ember"] body { box-shadow:inset 4px 0 0 var(--accent); }
-  :root[data-theme="ember"] .tile, :root[data-theme="ember"] .modal { box-shadow:0 12px 26px -14px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.04); }
-  :root[data-theme="ember"] .tiles .tile.big { background:var(--grad); border-color:transparent; box-shadow:0 16px 34px -16px rgba(240,69,93,.65); }
-  :root[data-theme="ember"] .tiles .tile.big .lbl, :root[data-theme="ember"] .tiles .tile.big .avgr, :root[data-theme="ember"] .tiles .tile.big .sub, :root[data-theme="ember"] .tiles .tile.big small { color:rgba(255,255,255,.88); }
-  :root[data-theme="ember"] .tiles .tile.big .val, :root[data-theme="ember"] .tiles .tile.big .ptarget .val { color:#fff !important; }
-  :root[data-theme="ember"] .tiles .tile.big .label, :root[data-theme="ember"] .tiles .tile.big .zt, :root[data-theme="ember"] .tiles .tile.big #t7z { color:rgba(255,255,255,.92) !important; }
-  :root[data-theme="ember"] .tiles .tile.big .tbadge { background:rgba(255,255,255,.16); border-color:transparent; }
-  :root[data-theme="ember"] .tiles .tile.big .tbadge svg { stroke:#fff !important; }
+  :root[data-theme="aqua"] {
+    --bg:#06141f; --card:#0d2a3a; --card2:#12384c; --line:rgba(150,230,255,.18); --line2:rgba(150,230,255,.3); --grid:rgba(150,230,255,.09); --text:#eaf8fb; --text2:#b5dce6; --mute:#7aa8b6;
+    --accent:#2de2d0; --accent2:#14b8c8; --accent-lt:#6ff2e4; --tint:rgba(45,226,208,.10); --fill:rgba(45,226,208,.22); --glow:rgba(45,226,208,.45);
+    --blue:#4db8ff; --pink:#ff8aa8; --good:#35e0a1; --amber:#ffc65c; --bad:#ff8d9a; --hr:#ff7f9c; --grad:linear-gradient(135deg,#2de2d0,#1aa7d6); --on-accent:#04202a;
+    --hair:rgba(190,240,255,.07); --dot:#3b6578; --scrim:rgba(3,12,20,.78); --shadow:rgba(0,0,0,.6); --glass:rgba(10,34,48,.8); --glass2:rgba(10,34,48,.9);
+    --toast:#15405a; --toast-text:#eaf8fb; --map:#0a2433; --mapedge:#06141f; --mapgrid:rgba(190,240,255,.07); --mix:13,42,58;
+    --tilefilter:grayscale(.6) invert(1) hue-rotate(160deg) brightness(.62) contrast(1.05); --tiletint:rgba(6,20,31,.4);
+    --ftp:#ffffff; --pos:#ffffff; --pline:#f2fcff; --dim:rgba(6,20,31,.68); --dimbar:rgba(6,20,31,.96);
+    --dangerBg:#2a1a26; --dangerLine:#5e3342; --warnBg:#2d2a1c; --warnLine:#665a2a; --warnText:#ffe6ae; --strava-text:#ff9a5c; --ic-force:initial; --is-light:0; }
+  /* aqua: frosted-glass cards over a deep teal-to-blue backdrop */
+  :root[data-theme="aqua"] body { background:radial-gradient(900px 620px at 12% -8%, rgba(45,226,208,.22), transparent 62%), radial-gradient(900px 700px at 105% 105%, rgba(40,120,230,.26), transparent 60%), radial-gradient(600px 500px at 60% 40%, rgba(20,120,160,.14), transparent 70%), #06141f; background-attachment:fixed; }
+  :root[data-theme="aqua"] .tile, :root[data-theme="aqua"] .row1 .tile, :root[data-theme="aqua"] .mainTile, :root[data-theme="aqua"] .stripCard, :root[data-theme="aqua"] .modal {
+    background:linear-gradient(150deg, rgba(170,240,255,.13), rgba(60,160,200,.05)); border:1px solid rgba(150,230,255,.2); -webkit-backdrop-filter:blur(16px) saturate(150%); backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:0 14px 34px -14px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.16); }
+  :root[data-theme="aqua"] .tile.big { background:linear-gradient(150deg, rgba(45,226,208,.2), rgba(40,140,220,.07)); }
+  :root[data-theme="aqua"] #wkChart, :root[data-theme="aqua"] #wkZoom, :root[data-theme="aqua"] #liveCv { background:rgba(4,18,28,.55); border-color:rgba(150,230,255,.16); }
+  :root[data-theme="aqua"] .tbadge, :root[data-theme="aqua"] .pm { background:rgba(190,240,255,.08); border-color:rgba(150,230,255,.16); }
   :root[data-theme="ultra"] {
     --bg:#000000; --card:#030101; --card2:#050303; --line:#080505; --line2:#120e0e; --grid:#0a0707; --text:#f2f2f4; --text2:#bcbcc2; --mute:#7c7c85;
     --accent:#5aa2ff; --accent2:#3d86ea; --accent-lt:#7db6ff; --tint:rgba(90,162,255,.08); --fill:rgba(90,162,255,.16); --glow:rgba(90,162,255,.25);
@@ -716,7 +716,7 @@
   .themeCard[data-theme="light"] { --pbg:#f3f2fa; --pcard:#ffffff; --pline:#dedcee; --pacc:linear-gradient(135deg,#6a4cf0,#8b6cff); }
   .themeCard[data-theme="dusk"] { --pbg:#262a5e; --pcard:#30367a; --pline:#454c9c; --pacc:linear-gradient(135deg,#5f68cf,#8a92ee); }
   .themeCard[data-theme="ultra"] { --pbg:#000000; --pcard:#030101; --pline:#0c0808; --pacc:linear-gradient(145deg,#5aa2ff,#3d86ea); }
-  .themeCard[data-theme="ember"] { --pbg:#23272e; --pcard:#2b3039; --pline:#3a414d; --pacc:linear-gradient(145deg,#f65068,#e02a47); }
+  .themeCard[data-theme="aqua"] { --pbg:#06202e; --pcard:#14485c; --pline:#2a7388; --pacc:linear-gradient(145deg,#2de2d0,#1aa7d6); }
   .themeCard[data-theme="mono"] { --pbg:#0a0a0a; --pcard:#121212; --pline:#262626; --pacc:linear-gradient(135deg,#f4f4f4,#d4d4d4); }
   @media (max-width:520px) { .themes { grid-template-columns:1fr; } .themeCard { flex-direction:row; align-items:center; gap:12px; } .themeCard .tpv { width:96px; flex:none; } .themeCard b { margin:0; } .themeCard > span.sub { display:none; } }
   @media (max-width:1100px) and (orientation:portrait) { .hdrMenu .gearBtn { width:auto; height:auto; padding:9px 16px !important; border-radius:10px; } .hdrMenu .gearBtn span { display:inline; } }
@@ -793,7 +793,6 @@
   .pm.pmt { padding-left:28px; }
   html[data-layout=float] .pmini { top:10px; right:58px; }
   .pm .parrow { display:flex; position:absolute; left:8px; top:50%; transform:translateY(-50%); flex:none; } .pm .parrow svg { width:16px; height:16px; opacity:.9; }
-  :root[data-theme="ember"] .tiles .tile.big .pm { background:rgba(255,255,255,.16); border-color:transparent; } :root[data-theme="ember"] .tiles .tile.big .pml { color:rgba(255,255,255,.85); } :root[data-theme="ember"] .tiles .tile.big .pmv { color:#fff; }
   .tpct { position:absolute; top:18px; right:64px; display:none; text-align:right; font-weight:800; font-size:19px; line-height:1; font-variant-numeric:tabular-nums; z-index:2; white-space:nowrap; }
   .tpct small { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-left:5px; text-transform:uppercase; }
   body[data-zbar="1"] .tzb { display:flex; }
@@ -806,7 +805,6 @@
   @container (max-width:200px) { .tpct { display:none !important; } }   /* too narrow beside the label */
   body[data-glow="1"] .tile[data-g] { border-color:color-mix(in srgb, var(--tg) 60%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 28%, transparent), 0 0 30px -4px color-mix(in srgb, var(--tg) 48%, transparent), inset 0 0 26px -12px color-mix(in srgb, var(--tg) 40%, transparent); }
   :root[data-theme="light"] body[data-glow="1"] .tile[data-g] { box-shadow:0 0 0 1px color-mix(in srgb, var(--tg) 22%, transparent), 0 6px 22px -8px color-mix(in srgb, var(--tg) 45%, transparent); }
-  :root[data-theme="ember"] body[data-glow="1"] .tile.big[data-g] { border-color:transparent; box-shadow:0 16px 34px -16px rgba(240,69,93,.65), 0 0 28px -4px rgba(255,255,255,.28); }
   /* Panels and tiles without a live zone colour glow in the theme accent */
   body[data-glow="1"] .mainTile, body[data-glow="1"] .stripCard, body[data-glow="1"] .tiles .tile:not([data-g]) { border-color:color-mix(in srgb, var(--accent) 36%, var(--line)); box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 30px -8px color-mix(in srgb, var(--accent) 34%, transparent), inset 0 0 26px -14px color-mix(in srgb, var(--accent) 30%, transparent); }
   :root[data-theme="light"] body[data-glow="1"] .mainTile, :root[data-theme="light"] body[data-glow="1"] .stripCard, :root[data-theme="light"] body[data-glow="1"] .tiles .tile:not([data-g]) { box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent), 0 6px 22px -8px color-mix(in srgb, var(--accent) 38%, transparent); }
@@ -1175,7 +1173,7 @@
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="dusk"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Dusk</b><span class="sub">Soft indigo, glowing cards</span></button>
-      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="ember"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Ember</b><span class="sub">Dark grey with red accents</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="aqua"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Aqua</b><span class="sub">Frosted glass on deep teal</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="ultra"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#6aaeff"></u><u style="--h:62%;--c:#4cd69a"></u><u style="--h:46%;--c:#f0be5a"></u><u style="--h:70%;--c:#ff7a8c"></u></i><i class="tp-btn"></i></span><b>Ultra black</b><span class="sub">Pure black with flat, borderless boxes</span></button>
     </div>
   </div>
@@ -2090,7 +2088,7 @@ function updateWorkoutUi() {
   $('wkNext').textContent = (hardNext && i.left <= 15 ? '⚡ Get ready — ' : '') + i.next;
 }
 // ---- Themes: CSS variables drive the page; C mirrors them for canvas and SVG drawing ----
-const THEME_IDS = ['violet', 'light', 'mono', 'dusk', 'ember', 'ultra'];
+const THEME_IDS = ['violet', 'light', 'mono', 'dusk', 'aqua', 'ultra'];
 let C = {};
 function readTheme() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
@@ -2103,7 +2101,7 @@ function applyTheme(id, save) {
   if (!THEME_IDS.includes(id)) id = 'violet';
   document.documentElement.dataset.theme = id;
   if (save !== false) try { localStorage.setItem('freehub.theme', id); } catch {}
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', ember: '#23272e', ultra: '#000000' }[id];
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
   readTheme(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; }
   document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
   try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
