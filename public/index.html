@@ -768,10 +768,12 @@
   @supports (container-type:size) { @media (min-width:900px) and (min-height:560px) {
     html:not([data-layout=float]) .tiles .tile { container-type:size; }
     html:not([data-layout=float]) .tiles .tile .label { font-size:clamp(13px,10cqh,26px) !important; letter-spacing:.12em; }
-    html:not([data-layout=float]) .tiles .tile:not(.big) .val { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; pointer-events:none; margin-top:0 !important; font-size:clamp(36px,min(62cqh,var(--cw,34cqw)),240px) !important; letter-spacing:-.02em; }
-    html:not([data-layout=float]) .tiles .tile:not(.big) #time { --cw:21cqw; } html:not([data-layout=float]) .tiles .tile:not(.big) #dist { --cw:26cqw; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; pointer-events:none; margin-top:0 !important; font-size:clamp(36px,min(70cqh,var(--cw,38cqw)),260px) !important; letter-spacing:-.02em; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) #time { --cw:24cqw; } html:not([data-layout=float]) .tiles .tile:not(.big) #dist { --cw:29cqw; }
     html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { font-size:clamp(12px,8cqh,20px) !important; height:clamp(26px,15cqh,40px) !important; min-width:clamp(60px,26cqw,100px) !important; }
-    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { margin-left:clamp(70px,28cqw,108px) !important; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow { position:absolute; right:22px; bottom:0; height:clamp(26px,15cqh,40px); align-items:center; min-height:0; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { display:none; }
+    body[data-zbar="1"] .tile.hasbar:not(.big) .subrow { bottom:6px; }
     html:not([data-layout=float]) .tiles .tile .subrow > span, html:not([data-layout=float]) .tiles .tile .sub, html:not([data-layout=float]) .tiles .tile.big .avgr { font-size:clamp(14px,10.5cqh,26px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,42cqw),280px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(20px,11cqh,40px) !important; }
