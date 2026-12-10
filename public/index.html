@@ -768,8 +768,8 @@
   @supports (container-type:size) { @media (min-width:900px) and (min-height:560px) {
     html:not([data-layout=float]) .tiles .tile { container-type:size; }
     html:not([data-layout=float]) .tiles .tile .label { font-size:clamp(13px,10cqh,26px) !important; letter-spacing:.12em; }
-    html:not([data-layout=float]) .tiles .tile:not(.big) .val { flex:1; display:flex; align-items:center; margin-top:0 !important; font-size:clamp(32px,min(50cqh,var(--cw,27cqw)),190px) !important; letter-spacing:-.02em; }
-    html:not([data-layout=float]) .tiles .tile:not(.big) #time { --cw:17cqw; } html:not([data-layout=float]) .tiles .tile:not(.big) #dist { --cw:20cqw; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; pointer-events:none; margin-top:0 !important; font-size:clamp(36px,min(62cqh,var(--cw,34cqw)),240px) !important; letter-spacing:-.02em; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) #time { --cw:21cqw; } html:not([data-layout=float]) .tiles .tile:not(.big) #dist { --cw:26cqw; }
     html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { font-size:clamp(12px,8cqh,20px) !important; height:clamp(26px,15cqh,40px) !important; min-width:clamp(60px,26cqw,100px) !important; }
     html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { margin-left:clamp(70px,28cqw,108px) !important; }
     html:not([data-layout=float]) .tiles .tile .subrow > span, html:not([data-layout=float]) .tiles .tile .sub, html:not([data-layout=float]) .tiles .tile.big .avgr { font-size:clamp(14px,10.5cqh,26px) !important; }
@@ -777,7 +777,7 @@
     html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(20px,11cqh,40px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pml { font-size:clamp(10px,5cqh,15px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pm { min-width:clamp(76px,16cqw,130px); }
-    @container (max-width:470px) { html:not([data-layout=float]) .tiles .tile.big .pmini { top:auto; bottom:38px; } html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(18px,8cqh,28px) !important; } }
+    @container (max-width:400px) { html:not([data-layout=float]) .tiles .tile.big .pm { min-width:64px; padding:4px 10px 5px; } html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(18px,8cqh,26px) !important; } html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,31cqw),280px) !important; } }
     html:not([data-layout=float]) .tiles .tile.big .ptarget .val { font-size:clamp(30px,min(22cqh,17cqw),110px) !important; }
     html:not([data-layout=float]) .tiles .tile.big #zone { font-size:clamp(14px,8cqh,26px) !important; }
   } }
@@ -786,7 +786,7 @@
   .tzb i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
   .tzb i.on { opacity:1; box-shadow:0 0 12px var(--c); }
   /* Power tile: target and average sit in two equal small tiles under the corner icon */
-  .pmini { position:absolute; top:60px; right:12px; display:flex; gap:8px; z-index:2; }
+  .pmini { position:absolute; top:60px; right:12px; display:flex; flex-direction:column; align-items:stretch; gap:6px; z-index:2; }
   .pm { min-width:76px; padding:6px 12px 7px; border-radius:8px; background:var(--hair); border:1px solid var(--line); text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:1px; position:relative; }
   .pm.pmt { display:none; } .pmini.hasTarget .pm.pmt { display:flex; }
   .pml { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); line-height:1.2; }
