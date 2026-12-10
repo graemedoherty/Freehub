@@ -9,6 +9,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
+    "sim": "FREEHUB_SIM=1 node server.js",
     "app": "electron .",
     "dist:mac": "electron-builder --mac",
     "dist:win": "electron-builder --win",

@@ -98,6 +98,7 @@ async function stravaUpload({ tcx, name, description }) {
   return { status: 200, body: { activityId: up.activity_id || null, status: up.status } };
 }
 
+const SIM = process.env.FREEHUB_SIM === '1';   // ride simulator for development (dev/sim.js); off unless started with `npm run sim`
 const isLocal = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
 
 // ---- Live state relay (main dashboard -> companions) and command relay (companions -> dashboard)
@@ -128,7 +129,13 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
-      return res.end(fs.readFileSync(path.join(__dirname, 'public', 'index.html')));
+      let html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+      if (SIM && isLocal(req)) html = html.replace('</body>', '<script src="/__sim.js"></script></body>');   // dev only: `npm run sim`
+      return res.end(html);
+    }
+    if (SIM && url.pathname === '/__sim.js' && isLocal(req)) {
+      res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(path.join(__dirname, 'dev', 'sim.js')));
     }
     if (url.pathname === '/webmode.js') {
       res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
