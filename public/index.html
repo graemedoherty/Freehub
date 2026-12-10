@@ -727,6 +727,7 @@
     .tiles .tile:not(.big) #time { font-size:clamp(32px,min(5.6vh,3.2vw),58px); margin-top:12px; }
     .tiles .tile:not(.big) .label { font-size:12px; }
     .tiles .tile:not(.big) .val small, .tiles .tile.big .pcol:not(.ptarget) .val small { position:absolute; left:0; bottom:0; margin:0; min-width:72px; height:34px; padding:0 16px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--text2); background:var(--hair); border-top:1px solid var(--line); border-right:1px solid var(--line); border-radius:0 8px 0 0; text-transform:uppercase; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { background:none !important; border:0 !important; border-radius:0 !important; justify-content:flex-start !important; padding:0 0 0 22px !important; }
     .tiles .tile.big #zone { margin-left:104px; }
     .tiles .tile:not(.big) .subrow > span:first-child { margin-left:84px; font-size:13px; }
     .tiles .tile:not(.big) .subrow > span:last-child { font-size:14px; }
@@ -738,6 +739,7 @@
     .tiles .tile:not(.big) .val { font-size:clamp(30px,min(5vh,3.8vw),52px); margin-top:2px; }
     .tiles .tile:not(.big) #time { font-size:clamp(28px,min(4.6vh,3vw),44px); margin-top:6px; }
     .tiles .tile:not(.big) .val small, .tiles .tile.big .pcol:not(.ptarget) .val small { height:26px; min-width:60px; padding:0 12px; font-size:11px; border-radius:0 6px 0 0; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { background:none !important; border:0 !important; border-radius:0 !important; justify-content:flex-start !important; padding:0 0 0 22px !important; }
     .tiles .tile:not(.big) .subrow > span:first-child { margin-left:70px; }
     .tiles .tile.big #zone { margin-left:84px; }
     .tiles .tile.big .val { font-size:clamp(56px,9vh,104px); }
@@ -793,6 +795,14 @@
   .pm.pmt { padding-left:28px; }
   html[data-layout=float] .pmini { top:10px; right:58px; }
   .pm .parrow { display:flex; position:absolute; left:8px; top:50%; transform:translateY(-50%); flex:none; } .pm .parrow svg { width:16px; height:16px; opacity:.9; }
+  /* Power tile: value centred in the tile, no zone caption */
+  #zone { display:none !important; }
+  @media (min-width:900px) and (min-height:560px) {
+    html:not([data-layout=float]) .tiles .tile.big .pwrow { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; margin:0; }
+    html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) { display:flex; flex-direction:column; align-items:center; text-align:center; }
+    html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .label { position:absolute; top:18px; left:22px; }
+    html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { margin-top:0; text-align:center; }
+  }
   .tpct { position:absolute; top:18px; right:64px; display:none; text-align:right; font-weight:800; font-size:19px; line-height:1; font-variant-numeric:tabular-nums; z-index:2; white-space:nowrap; }
   .tpct small { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mute); margin-left:5px; text-transform:uppercase; }
   body[data-zbar="1"] .tzb { display:flex; }
@@ -2509,14 +2519,14 @@ function render() {
       $('pArrow').innerHTML = `<svg viewBox="0 0 24 24" class="${off ? 'on' : ''}" fill="${up ? C.acc : '#ff4d6d'}"><title>${up ? 'Push harder' : 'Ease off'}</title><path d="${up ? 'M12 3 2.5 14H8v7h8v-7h5.5z' : 'M12 21 2.5 10H8V3h8v7h5.5z'}"/></svg>`; }
   } else if (wk.active) { $('tgt').firstChild.nodeValue = freeStep ? '--' : currentTarget(); $('tgt').classList.remove('hit'); if ($('pArrow').dataset.k) { $('pArrow').dataset.k = ''; $('pArrow').innerHTML = ''; }
   } else if ($('pArrow').dataset.k) { $('pArrow').dataset.k = ''; $('pArrow').innerHTML = ''; }
-  $('hr').firstChild.nodeValue = live.hr ?? '--'; $('hrAvg').textContent = `avg ${avg(s.hrSum, s.hrN)} bpm`;
-  $('cad').firstChild.nodeValue = live.cadence != null ? Math.round(live.cadence) : '--'; $('cadAvgR').textContent = `avg ${avg(s.cadSum, s.cadN)} rpm`;
+  $('hr').firstChild.nodeValue = live.hr ?? '--'; $('hrAvg').textContent = `avg ${avg(s.hrSum, s.hrN)}`;
+  $('cad').firstChild.nodeValue = live.cadence != null ? Math.round(live.cadence) : '--'; $('cadAvgR').textContent = `avg ${avg(s.cadSum, s.cadN)}`;
   { const cs = wk.active && wk.def.steps[wk.idx].cad, c = live.cadence, el = $('cadAvg'); el.style.color = ''; el.textContent = '';
     if (cs) { const lo = cs[0], hi = cs[1]; el.textContent = `Target ${lo}–${hi} rpm`;
       if (c != null && session.state === 'running') { if (c < lo - 3) { el.textContent = `▲ Speed up · ${lo}–${hi} rpm`; el.style.color = C.acc; } else if (c > hi + 3) { el.textContent = `▼ Slow down · ${lo}–${hi} rpm`; el.style.color = '#ff4d6d'; } else { el.style.color = C.acc; } } } }
   $('time').textContent = fmtTime(s.elapsed);
   $('speed').firstChild.nodeValue = live.speed != null ? live.speed.toFixed(1) : '--';
-  $('speedAvg').textContent = `avg ${s.spdN ? (s.spdSum/s.spdN).toFixed(1) : '--'} km/h`;
+  $('speedAvg').textContent = `avg ${s.spdN ? (s.spdSum/s.spdN).toFixed(1) : '--'}`;
   $('dist').firstChild.nodeValue = (s.distance/1000).toFixed(2);
   $('pavg').firstChild.nodeValue = avg(s.pSum, s.pN); $('pavgR').textContent = avg(s.pSum, s.pN); $('pmax').textContent = `max ${s.pN ? s.pMax : '--'}`;
   $('kj').firstChild.nodeValue = Math.round(s.joules/1000);
