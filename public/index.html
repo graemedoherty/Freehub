@@ -940,7 +940,7 @@
       <div><div class="label" id="wkNextLabel">Next up</div><div class="wkNext" id="wkNext">–</div></div>
       <div><div class="label">Workout left</div><div class="val" id="wkTotalLeft">0:00</div></div>
     </div>
-    <div class="label wkcap" id="wkCapNow" style="display:none">Coming up — next 12 minutes</div>
+    <div class="label wkcap" id="wkCapNow" style="display:none">Coming up — next 10 minutes</div>
     <canvas id="wkZoom" style="display:none"></canvas>
     <div class="capRow">
       <div class="label wkcap" id="wkCapAll" style="display:none">Full workout</div>
@@ -1194,6 +1194,7 @@
     <label class="setRow"><input type="checkbox" id="setWake"><span><b>Keep the screen awake while riding</b><span class="sub">Stops the display dimming and your computer sleeping during a ride. Works while this tab stays open and visible.</span></span></label>
     <label class="setRow"><input type="checkbox" id="setCoach"><span><b>Show ride messages</b><span class="sub">Pop-up heads-ups during a session: what’s coming up, when an interval is about to end, and a summary when you finish.</span></span></label>
     <label class="setRow"><span><b>Power display</b><span class="sub">Smooths the big power number so it doesn’t flicker with every pedal stroke. Your recorded ride always keeps the raw reading each second.</span></span><select id="setPsm"><option value="0">Live (every reading)</option><option value="3">3-second average</option><option value="10">10-second average</option></select></label>
+    <label class="setRow"><span><b>Progress colour</b><span class="sub">Colours the part of the session you have finished, your power line and the position marker on the workout chart.</span></span><select id="setProg"><option value="green">Green</option><option value="blue">Blue</option><option value="orange">Orange</option><option value="pink">Pink</option><option value="violet">Violet</option><option value="white">White</option></select></label>
   </div>
   <div class="setSec"><div class="label">Data tiles</div>
     <label class="setRow"><input type="checkbox" id="setGlow"><span><b>Glow</b><span class="sub">Tiles and panels glow in the theme colour. The power, heart rate and cadence tiles take the colour of your current zone.</span></span></label>
@@ -2124,6 +2125,8 @@ document.addEventListener('mousemove', e => {
     + (st.cad ? row('Cadence', `${st.cad[0]}–${st.cad[1]} rpm`) : '');
   ptip.style.display = 'block'; const w = ptip.offsetWidth; ptip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px'; ptip.style.top = (e.clientY + 16) + 'px';
 });
+const PROG_COLS = { green: '#3ddc84', blue: '#4da3ff', orange: '#ff9a3d', pink: '#ff6b9d', violet: '#a98bff', white: '#ffffff' };
+const progGet = () => { try { const v = localStorage.getItem('freehub.prog'); return PROG_COLS[v] ? v : 'green'; } catch { return 'green'; } };
 let CHART_STYLE = (() => { try { return localStorage.getItem('freehub.chartStyle') === 'glow' ? 'glow' : 'blocks'; } catch { return 'blocks'; } })();
 const hexA = (h, a) => { const n = parseInt(String(h).slice(1, 7), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual,sc} for rendering to an image
@@ -2131,7 +2134,7 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)) { cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
   const d = o ? o.def : curDef(), ftp = o ? o.ftp : (+$('ftp').value || 200), sc = o ? (o.sc || 1) : 1;
-  const mini = !!(o && o.mini), bare = !!cv._bare;   // bare: no axes or grid (used over video)
+  const mini = !!(o && o.mini), bare = !!cv._bare, zoom = cv.id === 'wkZoom', pc = PROG_COLS[progGet()];   // bare: no axes or grid (used over video)
   const padL = mini || bare ? 0 : 40*sc, padR = mini || bare ? 0 : (o ? 22 : 10)*sc, padT = mini ? 4 : bare ? 6 : 8*sc, padB = mini || bare ? 0 : 20*sc, pw = W - padL - padR, ph = H - padT - padB;
   const peak = Math.max(ftp * 1.2, ...d.steps.map(s => Math.max(s.from, s.to) * ftp));
   let stepW = peak > 450 ? 100 : peak > 220 ? 50 : 25, maxW = Math.ceil(peak * 1.08 / stepW) * stepW;
@@ -2160,7 +2163,7 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
       gr.addColorStop(0, hexA(col, lt ? .3 : .5)); gr.addColorStop(1, hexA(col, lt ? .03 : 0));
       g.globalAlpha = bare ? .9 : 1; g.fillStyle = gr; g.beginPath(); g.moveTo(x0, base); g.lineTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x1, base); g.closePath(); g.fill();
       g.save(); if (!lt) { g.shadowColor = col; g.shadowBlur = (mini ? 4 : 12) * sc; }
-      g.strokeStyle = col; g.lineWidth = (mini ? 1.6 : 2.6) * sc; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
+      g.strokeStyle = col; g.lineWidth = (mini ? 1.6 : zoom ? 3.6 : 2.6) * sc; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
       if (i > 0) { g.moveTo(x0, Y(d.steps[i - 1].to * ftp)); g.lineTo(x0, y0); } else g.moveTo(x0, y0);
       g.lineTo(x1, y1); g.stroke(); g.restore();
     } else {
@@ -2172,21 +2175,22 @@ function drawProfile(cv, t0, t1, pos, o) {   // o = optional {W,H,def,ftp,actual
     if (st.free && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('free effort', (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
     if (st.cad && !mini && x1 - x0 > 60 * sc) { g.globalAlpha = 1; g.fillStyle = tcol; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(`${st.cad[0]}–${st.cad[1]} rpm`, (Math.max(x0, padL) + Math.min(x1, W - padR)) / 2, Math.min(y0, y1) + 6 * sc + yOff); }
   });
-  if (!o && wk.active) { g.fillStyle = bare ? 'rgba(11,11,25,.66)' : C.dim; g.fillRect(padL, padT, Math.max(0, X(pos) - padL), ph); }   // dim what's done
+  if (!o && wk.active) { const dw = Math.max(0, X(pos) - padL); g.fillStyle = hexA(pc, bare ? .3 : C.id === 'light' ? .26 : .3); g.fillRect(padL, padT, dw, ph); g.fillStyle = hexA(pc, .9); g.fillRect(padL, padT + ph - 2, dw, 2); }   // finished part of the session takes the progress colour
   g.restore();
   // FTP line
-  g.strokeStyle = bare ? 'rgba(255,255,255,.55)' : C.ftp; g.lineWidth = bare ? 1 : 1.5; g.beginPath(); g.moveTo(padL, Y(ftp)); g.lineTo(W - padR, Y(ftp)); g.stroke();
+  g.strokeStyle = bare ? 'rgba(255,255,255,.55)' : C.ftp; g.lineWidth = bare ? 1 : zoom ? 2.4 : 1.5; g.beginPath(); g.moveTo(padL, Y(ftp)); g.lineTo(W - padR, Y(ftp)); g.stroke();
   g.fillStyle = C.ftp; g.textAlign = 'right'; g.textBaseline = 'bottom'; if (!mini && !bare) g.fillText(`FTP ${ftp}`, W - padR - 4, Y(ftp) - 3);
   const actual = o ? o.actual : (wk.active ? wk.actual : null); if (!actual || !actual.length) return;
   // actual power
   g.save(); g.beginPath(); g.rect(padL, 0, pw, H); g.clip();
   g.beginPath(); let started = false;
   actual.forEach(a => { if (a.x < t0 - 5) return; const x = X(a.x), y = Y(a.p); started ? g.lineTo(x, y) : g.moveTo(x, y); started = true; });
-  if (CHART_STYLE === 'glow' && C.id !== 'light') { g.shadowColor = C.pline; g.shadowBlur = 6 * (o ? (o.sc || 1) : 1); }
-  g.strokeStyle = C.pline; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke(); g.shadowBlur = 0;
+  const lc = o ? C.pline : pc;
+  if ((CHART_STYLE === 'glow' || (!o && zoom)) && C.id !== 'light') { g.shadowColor = lc; g.shadowBlur = (zoom ? 8 : 6) * (o ? (o.sc || 1) : 1); }
+  g.strokeStyle = lc; g.lineWidth = o ? 1.6 : zoom ? 3.4 : 2; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); g.shadowBlur = 0;
   // now marker
-  if (!o) { const px = X(pos); if (bare) { g.shadowColor = 'rgba(139,100,255,.9)'; g.shadowBlur = 10; } g.strokeStyle = bare ? '#a98bff' : C.pos; g.lineWidth = bare ? 3 : 2; g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ph); g.stroke();
-  g.fillStyle = bare ? '#a98bff' : C.pos; g.beginPath(); g.moveTo(px - 6, padT); g.lineTo(px + 6, padT); g.lineTo(px, padT + 9); g.closePath(); g.fill(); g.shadowBlur = 0; }
+  if (!o) { const px = X(pos), mw = zoom ? 3.5 : bare ? 3 : 2, tw = zoom ? 8 : 6; g.shadowColor = pc; g.shadowBlur = bare ? 10 : 6; g.strokeStyle = pc; g.lineWidth = mw; g.beginPath(); g.moveTo(px, padT); g.lineTo(px, padT + ph); g.stroke();
+  g.fillStyle = pc; g.beginPath(); g.moveTo(px - tw, padT); g.lineTo(px + tw, padT); g.lineTo(px, padT + tw + 3); g.closePath(); g.fill(); g.shadowBlur = 0; }
   g.restore();
 }
 function drawWorkout(covered) {
@@ -2198,7 +2202,7 @@ function drawWorkout(covered) {
   const d = curDef(), T = d.total;
   drawProfile($('wkChart'), 0, T, playPos());
   if (wk.active) {
-    const pos = playPos(), win = Math.min(720, T);
+    const pos = playPos(), win = Math.min(600, T);
     let t0 = Math.max(0, pos - 90), t1 = t0 + win; if (t1 > T) { t1 = T; t0 = Math.max(0, T - win); }
     drawProfile($('wkZoom'), t0, t1, pos);
   }
@@ -3312,6 +3316,7 @@ const getSet = (k, d) => { try { const v = localStorage.getItem('freehub.' + k);
 const putSet = (k, v) => { try { localStorage.setItem('freehub.' + k, v ? '1' : '0'); } catch {} };
 const wakeOn = () => getSet('wake', true);
 $('setWake').checked = wakeOn(); $('setCoach').checked = getSet('coach', true); $('setCoach').onchange = e => { putSet('coach', e.target.checked); if (!e.target.checked) $('coach').classList.remove('show'); else coach('steady', 'Ride messages are on', 'You’ll see heads-ups like this during a session.', 3000); };
+$('setProg').value = progGet(); $('setProg').onchange = e => { try { localStorage.setItem('freehub.prog', e.target.value); } catch {} try { drawWorkout(); } catch {} };
 $('setPsm').value = String(psmGet()); $('setPsm').onchange = e => { try { localStorage.setItem('freehub.psm', e.target.value); } catch {} };
 document.body.dataset.glow = getFlag('glow', false) ? '1' : '0'; document.body.dataset.zbar = getFlag('zbar', true) ? '1' : '0';
 $('setGlow').checked = getFlag('glow', false); $('setGlow').onchange = e => { try { localStorage.setItem('freehub.glow', e.target.checked ? '1' : '0'); } catch {} document.body.dataset.glow = e.target.checked ? '1' : '0'; };
