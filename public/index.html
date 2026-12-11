@@ -31,14 +31,21 @@
     --ftp:#ffffff; --pos:#ffffff; --pline:#f2f6fc; --dim:rgba(11,11,25,.66); --dimbar:rgba(11,11,25,.96);
     --dangerBg:#2a1119; --dangerLine:#5b2230; --warnBg:#3a2a10; --warnLine:#7a5a1a; --warnText:#ffd9a0; --strava-text:#ff8a4d; --ic-force:initial; --is-light:0; }
   :root[data-theme="light"] { color-scheme:light;
-    --bg:#f3f2fa; --card:#ffffff; --card2:#f8f7fe; --line:#dedcee; --line2:#cdcae4; --grid:#e8e6f4; --text:#1c1a33; --text2:#4a4868; --mute:#6f6d8c;
-    --accent:#6a4cf0; --accent2:#5439d6; --accent-lt:#6a4cf0; --tint:rgba(106,76,240,.09); --fill:rgba(106,76,240,.16); --glow:rgba(106,76,240,.3);
-    --blue:#2f7fe0; --pink:#e0405a; --good:#12865a; --amber:#b87a00; --bad:#d3304a; --hr:#e0405a; --grad:linear-gradient(135deg,#6a4cf0,#8b6cff); --on-accent:#fff;
-    --hair:rgba(40,30,90,.05); --dot:#b9b6d2; --scrim:rgba(28,26,51,.42); --shadow:rgba(40,30,90,.22); --glass:rgba(255,255,255,.92); --glass2:rgba(255,255,255,.95);
-    --toast:#2a2848; --toast-text:#ffffff; --map:#e9e8f5; --mapedge:#ffffff; --mapgrid:rgba(106,76,240,.1); --mix:255,255,255;
-    --tilefilter:saturate(.55) brightness(1.03); --tiletint:rgba(255,255,255,.14);
-    --ftp:#1c1a33; --pos:#1c1a33; --pline:#1c1a33; --dim:rgba(243,242,250,.72); --dimbar:rgba(243,242,250,.96);
-    --dangerBg:#fdecef; --dangerLine:#f1b5c0; --warnBg:#fff4d6; --warnLine:#e3bf62; --warnText:#6b4a00; --strava-text:#c23d00; --ic-force:initial; --is-light:1; }
+    --bg:#88a29b; --card:#e4eeea; --card2:#eff6f3; --line:rgba(255,255,255,.6); --line2:rgba(255,255,255,.8); --grid:rgba(20,64,56,.13); --text:#14332d; --text2:#2c4f48; --mute:#4a6963;
+    --accent:#16534b; --accent2:#0f3f39; --accent-lt:#1d6b61; --tint:rgba(22,83,75,.10); --fill:rgba(22,83,75,.18); --glow:rgba(22,83,75,.3);
+    --blue:#2b6f9f; --pink:#c9504a; --good:#1c8560; --amber:#bf6f14; --bad:#c23d3d; --hr:#c9504a; --grad:linear-gradient(135deg,#1d6b61,#0f3f39); --on-accent:#fff;
+    --hair:rgba(255,255,255,.3); --dot:#7b9890; --scrim:rgba(14,40,36,.45); --shadow:rgba(10,50,44,.3); --glass:rgba(232,242,238,.88); --glass2:rgba(236,244,241,.94);
+    --toast:#14332d; --toast-text:#ffffff; --map:#a9c1ba; --mapedge:#e4eeea; --mapgrid:rgba(20,64,56,.13); --mix:228,238,234;
+    --tilefilter:saturate(.5) brightness(1.02); --tiletint:rgba(190,215,207,.18);
+    --ftp:#14332d; --pos:#14332d; --pline:#14332d; --dim:rgba(136,162,155,.7); --dimbar:rgba(136,162,155,.96);
+    --dangerBg:#f6e2e0; --dangerLine:#dba9a4; --warnBg:#f6edd2; --warnLine:#d5b96a; --warnText:#5f4300; --strava-text:#b83a00; --ic-force:initial; --is-light:1; }
+  /* frost: frosted-glass cards over a soft sage backdrop, deep green accents */
+  :root[data-theme="light"] body { background:radial-gradient(800px 560px at 8% -6%, rgba(255,255,255,.38), transparent 62%), radial-gradient(900px 700px at 100% 100%, rgba(40,90,80,.32), transparent 62%), linear-gradient(160deg,#9bb4ad 0%,#7d9891 48%,#68857e 100%); background-attachment:fixed; }
+  :root[data-theme="light"] .tile, :root[data-theme="light"] .row1 .tile, :root[data-theme="light"] .mainTile, :root[data-theme="light"] .stripCard, :root[data-theme="light"] .modal {
+    background:linear-gradient(150deg, rgba(255,255,255,.58), rgba(255,255,255,.3)); border:1px solid rgba(255,255,255,.68); -webkit-backdrop-filter:blur(18px) saturate(130%); backdrop-filter:blur(18px) saturate(130%);
+    box-shadow:0 14px 32px -16px rgba(10,50,44,.55), inset 0 1px 0 rgba(255,255,255,.75); }
+  :root[data-theme="light"] #wkChart, :root[data-theme="light"] #wkZoom, :root[data-theme="light"] #liveCv { background:rgba(255,255,255,.34); border-color:rgba(255,255,255,.6); }
+  :root[data-theme="light"] .tbadge, :root[data-theme="light"] .pm { background:rgba(255,255,255,.4); border-color:rgba(255,255,255,.65); }
   :root[data-theme="mono"] {
     --bg:#0a0a0a; --card:#121212; --card2:#181818; --line:#262626; --line2:#333333; --grid:#1b1b1b; --text:#ededed; --text2:#bdbdbd; --mute:#858585;
     --accent:#e6e6e6; --accent2:#ffffff; --accent-lt:#f2f2f2; --tint:rgba(255,255,255,.07); --fill:rgba(255,255,255,.13); --glow:rgba(255,255,255,.22);
@@ -713,7 +720,7 @@
   .tpv .tp-card { position:absolute; left:8%; right:8%; top:25%; bottom:30%; border-radius:7px; background:var(--pcard); border:1px solid var(--pline); display:flex; align-items:flex-end; gap:4%; padding:5% 6% 0; } .tpv .tp-card u { flex:1; height:var(--h); background:var(--c); border-radius:3px 3px 0 0; }
   .tp-btn { position:absolute; left:8%; right:8%; bottom:8%; height:15%; border-radius:99px; background:var(--pacc); }
   .themeCard[data-theme="violet"] { --pbg:#0b0b19; --pcard:#14142a; --pline:#2a2a4a; --pacc:linear-gradient(135deg,#7b5cff,#a27bff); }
-  .themeCard[data-theme="light"] { --pbg:#f3f2fa; --pcard:#ffffff; --pline:#dedcee; --pacc:linear-gradient(135deg,#6a4cf0,#8b6cff); }
+  .themeCard[data-theme="light"] { --pbg:#88a29b; --pcard:#e4eeea; --pline:#ffffff; --pacc:linear-gradient(135deg,#1d6b61,#0f3f39); }
   .themeCard[data-theme="dusk"] { --pbg:#262a5e; --pcard:#30367a; --pline:#454c9c; --pacc:linear-gradient(135deg,#5f68cf,#8a92ee); }
   .themeCard[data-theme="ultra"] { --pbg:#000000; --pcard:#030101; --pline:#0c0808; --pacc:linear-gradient(145deg,#5aa2ff,#3d86ea); }
   .themeCard[data-theme="aqua"] { --pbg:#06202e; --pcard:#14485c; --pline:#2a7388; --pacc:linear-gradient(145deg,#2de2d0,#1aa7d6); }
@@ -1182,7 +1189,7 @@
     <div class="sub" style="margin:2px 0 12px">Changes the whole app, including the ride image saved after a session.</div>
     <div class="themes" role="radiogroup" aria-label="Theme">
       <button type="button" class="themeCard" role="radio" aria-checked="true" data-theme="violet"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Violet</b><span class="sub">Dark with purple accents</span></button>
-      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Light</b><span class="sub">Bright and clean</span></button>
+      <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="light"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Frost</b><span class="sub">Frosted glass on soft sage</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="mono"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Minimal dark</b><span class="sub">Black and grey, understated</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="dusk"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Dusk</b><span class="sub">Soft indigo, glowing cards</span></button>
       <button type="button" class="themeCard" role="radio" aria-checked="false" data-theme="aqua"><span class="tpv"><i class="tp-bar"></i><i class="tp-card"><u style="--h:38%;--c:#5b8fd6"></u><u style="--h:62%;--c:#5aae85"></u><u style="--h:46%;--c:#f5c842"></u><u style="--h:70%;--c:#d8793a"></u></i><i class="tp-btn"></i></span><b>Aqua</b><span class="sub">Frosted glass on deep teal</span></button>
@@ -2113,7 +2120,7 @@ function applyTheme(id, save) {
   if (!THEME_IDS.includes(id)) id = 'violet';
   document.documentElement.dataset.theme = id;
   if (save !== false) try { localStorage.setItem('freehub.theme', id); } catch {}
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = { violet: '#5b3fd6', light: '#88a29b', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
   readTheme(); if (typeof rt !== 'undefined') { rt.baseKey = ''; rt.dirty = true; }
   document.querySelectorAll('.themeCard').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === id ? 'true' : 'false'));
   try { drawWorkout(); drawChart(); if (typeof zbRender === 'function') zbRender(+$('ftp').value || 200); } catch {}
