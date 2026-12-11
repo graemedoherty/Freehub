@@ -2127,6 +2127,7 @@ function applyTheme(id, save) {
   if ($('mChart') && $('overlay').classList.contains('open')) { try { drawSummaryChart(); } catch {} }
   if ($('hStack') && histRec) { try { drawStack($('hStack'), histRec.series || {}); } catch {} }
 }
+const CLASSIC_ZC = ['#66667a', '#5b8fd6', '#5aae85', '#f5c842', '#d8793a', '#c1323f', '#85309f'];   // the classic zone colours (ZONE_SCHEMES[0]); used by the tile zone bars
 const ZONES = [['Z1 Recovery', 0, .55, '#66667a'], ['Z2 Endurance', .55, .75, '#5b8fd6'], ['Z3 Tempo', .75, .9, '#5aae85'], ['Z4 Threshold', .9, 1.05, '#f5c842'], ['Z5 VO2 max', 1.05, 1.2, '#d8793a'], ['Z6 Anaerobic', 1.2, 1.46, '#c1323f'], ['Z7 Neuromuscular', 1.46, 2, '#85309f']];
 const onZone = hex => { const n = parseInt(String(hex).replace('#', '').padEnd(6, '0').slice(0, 6), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (.2126 * r + .7152 * g + .0722 * b) / 255 > .62 ? '#14142a' : '#fff'; };
 const zoneColor = f => ZONES[f < .55 ? 0 : f < .75 ? 1 : f < .9 ? 2 : f < 1.05 ? 3 : f < 1.2 ? 4 : f < 1.46 ? 5 : 6][3];
@@ -2505,7 +2506,7 @@ function tileFx(tile, bar, pct, idx, cols, pctHtml) {
   if (pct) { const e = $(pct); e.classList.toggle('on', idx >= 0 && !!pctHtml); if (pctHtml) { e.innerHTML = pctHtml; e.style.color = idx >= 0 ? cols[idx] : ''; } }
 }
 function tileEffects(p) {
-  const zc = ZONES.map(z => z[3]), ftp = +$('ftp').value || 200;
+  const zc = CLASSIC_ZC, ftp = +$('ftp').value || 200;   // tile zone bars always use the classic colours so a zone reads the same whatever scheme is chosen
   tileFx('tP', 'zbP', 'pctP', p != null ? zoneInfo(p)[0] - 1 : -1, zc, p != null ? `${Math.round(p / ftp * 100)}%<small>of FTP</small>` : '');
   const h = live.hr, hp = h ? h / maxHrGet() : 0, hc = [zc[0], zc[1], zc[2], zc[3], zc[5]];
   tileFx('tH', 'zbH', 'pctH', h ? (hp < .6 ? 0 : hp < .7 ? 1 : hp < .8 ? 2 : hp < .9 ? 3 : 4) : -1, hc, h ? `${Math.round(hp * 100)}%<small>max HR</small>` : '');
