@@ -19,14 +19,16 @@
     --ftp:#ffffff; --pos:#ffffff; --pline:#f2f6fc; --dim:rgba(11,11,25,.66); --dimbar:rgba(11,11,25,.96);
     --dangerBg:#2a1119; --dangerLine:#5b2230; --warnBg:#3a2a10; --warnLine:#7a5a1a; --warnText:#ffd9a0; --strava-text:#ff8a4d; --ic-force:initial; --is-light:0; }
   :root[data-theme="light"] { color-scheme:light;
-    --bg:#f3f2fa; --card:#ffffff; --card2:#f8f7fe; --line:#dedcee; --line2:#cdcae4; --grid:#e8e6f4; --text:#1c1a33; --text2:#4a4868; --mute:#6f6d8c;
-    --accent:#6a4cf0; --accent2:#5439d6; --accent-lt:#6a4cf0; --tint:rgba(106,76,240,.09); --fill:rgba(106,76,240,.16); --glow:rgba(106,76,240,.3);
-    --blue:#2f7fe0; --pink:#e0405a; --good:#12865a; --amber:#b87a00; --bad:#d3304a; --hr:#e0405a; --grad:linear-gradient(135deg,#6a4cf0,#8b6cff); --on-accent:#fff;
-    --hair:rgba(40,30,90,.05); --dot:#b9b6d2; --scrim:rgba(28,26,51,.42); --shadow:rgba(40,30,90,.22); --glass:rgba(255,255,255,.92); --glass2:rgba(255,255,255,.95);
-    --toast:#2a2848; --toast-text:#ffffff; --map:#e9e8f5; --mapedge:#ffffff; --mapgrid:rgba(106,76,240,.1); --mix:255,255,255;
-    --tilefilter:saturate(.55) brightness(1.03); --tiletint:rgba(255,255,255,.14);
-    --ftp:#1c1a33; --pos:#1c1a33; --pline:#1c1a33; --dim:rgba(243,242,250,.72); --dimbar:rgba(243,242,250,.96);
-    --dangerBg:#fdecef; --dangerLine:#f1b5c0; --warnBg:#fff4d6; --warnLine:#e3bf62; --warnText:#6b4a00; --strava-text:#c23d00; --ic-force:initial; --is-light:1; }
+    --bg:#88a29b; --card:#e4eeea; --card2:#eff6f3; --line:rgba(255,255,255,.6); --line2:rgba(255,255,255,.8); --grid:rgba(20,64,56,.13); --text:#14332d; --text2:#2c4f48; --mute:#4a6963;
+    --accent:#16534b; --accent2:#0f3f39; --accent-lt:#1d6b61; --tint:rgba(22,83,75,.10); --fill:rgba(22,83,75,.18); --glow:rgba(22,83,75,.3);
+    --blue:#2b6f9f; --pink:#c9504a; --good:#1c8560; --amber:#bf6f14; --bad:#c23d3d; --hr:#c9504a; --grad:linear-gradient(135deg,#1d6b61,#0f3f39); --on-accent:#fff;
+    --hair:rgba(255,255,255,.3); --dot:#7b9890; --scrim:rgba(14,40,36,.45); --shadow:rgba(10,50,44,.3); --glass:rgba(232,242,238,.88); --glass2:rgba(236,244,241,.94);
+    --toast:#14332d; --toast-text:#ffffff; --map:#a9c1ba; --mapedge:#e4eeea; --mapgrid:rgba(20,64,56,.13); --mix:228,238,234;
+    --tilefilter:saturate(.5) brightness(1.02); --tiletint:rgba(190,215,207,.18);
+    --ftp:#14332d; --pos:#14332d; --pline:#14332d; --dim:rgba(136,162,155,.7); --dimbar:rgba(136,162,155,.96);
+    --dangerBg:#f6e2e0; --dangerLine:#dba9a4; --warnBg:#f6edd2; --warnLine:#d5b96a; --warnText:#5f4300; --strava-text:#b83a00; --ic-force:initial; --is-light:1; }
+  /* frost: frosted-glass cards over a soft sage backdrop, deep green accents */
+  :root[data-theme="light"] body { background:radial-gradient(800px 560px at 8% -6%, rgba(255,255,255,.38), transparent 62%), radial-gradient(900px 700px at 100% 100%, rgba(40,90,80,.32), transparent 62%), linear-gradient(160deg,#9bb4ad 0%,#7d9891 48%,#68857e 100%); background-attachment:fixed; }
   :root[data-theme="mono"] {
     --bg:#0a0a0a; --card:#121212; --card2:#181818; --line:#262626; --line2:#333333; --grid:#1b1b1b; --text:#ededed; --text2:#bdbdbd; --mute:#858585;
     --accent:#e6e6e6; --accent2:#ffffff; --accent-lt:#f2f2f2; --tint:rgba(255,255,255,.07); --fill:rgba(255,255,255,.13); --glow:rgba(255,255,255,.22);
@@ -178,7 +180,7 @@ const src = new EventSource('/api/state-stream');
 function applyTheme(id) {
   if (!['violet', 'light', 'mono', 'dusk', 'aqua', 'ultra'].includes(id) || document.documentElement.dataset.theme === id) return;
   document.documentElement.dataset.theme = id; try { localStorage.setItem('freehub.theme', id); } catch {}
-  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#f3f2fa', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
+  document.querySelector('meta[name="theme-color"]').content = { violet: '#5b3fd6', light: '#88a29b', mono: '#0a0a0a', dusk: '#262a5e', aqua: '#06141f', ultra: '#000000' }[id];
 }
 src.onmessage = e => { st = JSON.parse(e.data); if (st.theme) applyTheme(st.theme); lastSeen = Date.now(); render(); };
 src.onerror = () => { $('link').textContent = 'Reconnecting…'; $('dot').classList.remove('on'); };

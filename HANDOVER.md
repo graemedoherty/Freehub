@@ -132,6 +132,8 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 
 **Dusk theme**: fourth theme (`data-theme="dusk"`), soft indigo with periwinkle accents and glowing cards, inspired by a dashboard reference. Tokens live beside the others in `index.html` and `companion.html`; `THEME_IDS`, the head script, the theme-color map and the Settings card all list it.
 
+**Frost theme** (replaced the old Light look; the id stays `light`, so saved choices and the `C.id === 'light'` chart checks keep working): frosted-glass cards (white translucent, backdrop blur) on a sage gradient with dark green text and accents. Tokens and glass rules in `index.html` / `companion.html`.
+
 **Aqua theme** (replaced Ember; a saved "ember" choice maps to aqua): `data-theme="aqua"`, frosted-glass cards (translucent gradient, backdrop blur, light top edge) over a teal-to-blue backdrop, aqua accent. Same token pattern as Dusk, in `index.html` and `companion.html`.
 
 **Layouts**: Settings > Layout (`freehub.layout`, `data-layout` on `<html>`, set before paint): Classic (default, fields right), Split (power/HR/cadence left, speed/NP/distance/time right, guide in the middle) and Wide (fields in a row above and below, guide full width). CSS-only via `display:contents` on `.tiles`; applies at 1101px and wider, smaller screens keep their own layouts.
