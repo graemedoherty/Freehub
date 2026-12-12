@@ -1063,7 +1063,7 @@
   <div class="tile"><div class="label">Speed</div><div class="val" id="speed">--<small>km/h</small></div><div class="sub subrow"><span></span><span id="speedAvg">avg --</span></div></div>
   <div class="tile" id="t7"><div class="label" id="t7Label">Norm. power</div><div class="val" id="t7v">--<small id="t7u">Watts</small></div><div class="sub subrow"><span></span><span id="t7Sub"></span></div></div>
   <div class="tile"><div class="label">Distance</div><div class="val" id="dist">0.00<small>km</small></div><div class="sub subrow"><span></span><span id="kjSub">0 kJ burned</span></div></div>
-  <div class="tile"><div class="label">Time</div><div class="val" id="time">0:00:00</div><div class="sub subrow"><span></span><span></span></div></div>
+  <div class="tile"><div class="label">Time</div><div class="val" id="time">0:00:00<small>HH:MM:SS</small></div><div class="sub subrow"><span></span><span></span></div></div>
 </section>
 </main>
 
@@ -2537,7 +2537,7 @@ function render() {
   { const cs = wk.active && wk.def.steps[wk.idx].cad, c = live.cadence, el = $('cadAvg'); el.style.color = ''; el.textContent = '';
     if (cs) { const lo = cs[0], hi = cs[1]; el.textContent = `Target ${lo}–${hi} rpm`;
       if (c != null && session.state === 'running') { if (c < lo - 3) { el.textContent = `▲ Speed up · ${lo}–${hi} rpm`; el.style.color = C.acc; } else if (c > hi + 3) { el.textContent = `▼ Slow down · ${lo}–${hi} rpm`; el.style.color = '#ff4d6d'; } else { el.style.color = C.acc; } } } }
-  $('time').textContent = fmtTime(s.elapsed);
+  $('time').firstChild.nodeValue = fmtTime(s.elapsed);
   $('speed').firstChild.nodeValue = live.speed != null ? live.speed.toFixed(1) : '--';
   $('speedAvg').textContent = `avg ${s.spdN ? (s.spdSum/s.spdN).toFixed(1) : '--'}`;
   $('dist').firstChild.nodeValue = (s.distance/1000).toFixed(2);
