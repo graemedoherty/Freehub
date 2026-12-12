@@ -159,3 +159,6 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 **Chart style**: Settings > Chart style (`freehub.chartStyle`, `CHART_STYLE`). "Glow line" draws each step as a bright zone-coloured outline over a fading fill (`drawProfile`, glow branch); blocks remain the default. Glow is switched off on the Light theme, where it only draws the line and fade.
 
 **Ride simulator (dev only)**: `npm run sim` starts the server with `FREEHUB_SIM=1`; server.js then injects `dev/sim.js` into the page for requests from this computer only. It swaps the Bluetooth trainer and HR strap for a fake rider (follows ERG targets with lag and noise, manual watts, coasting, cadence, HR that lags power) and shows a draggable SIM RIDE panel. `dev/` is outside `public/`, so it is never published to GitHub Pages or packaged by Electron; without `FREEHUB_SIM=1` nothing is injected or served.
+
+## Full-screen YouTube layout
+In full-screen Video mode all data (speed, power+target, HR, cadence, time, distance, workout) sits in one bottom bar; the interval chart (`#ytStrip`) spans the full width directly above it with an opaque background. CSS-only override at the end of the `<style>` block, scoped to `#ytMode.full`. Phone portrait wraps the bar into two rows.
