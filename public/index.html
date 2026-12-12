@@ -911,6 +911,39 @@
   /* Finished ride: one chart per measure, like Strava */
   #mChart, #hStack { display:block; width:100%; }
   #hStack { margin-top:12px; background:var(--bg); border:1px solid var(--line); border-radius:12px; }
+
+  /* ===== YouTube full screen: all the data runs along the bottom, the intervals span the full width just above it ===== */
+  #ytMode.full { --yb:calc(clamp(66px,9.5vh,112px) * var(--yf,1)); }
+  #ytMode.full #ytHud, #ytMode.full.strip #ytHud { top:auto; left:0; right:0; bottom:0; width:auto; height:var(--yb); max-height:none; transform:none; flex-direction:row; align-items:stretch; gap:0; overflow:hidden;
+    padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background:rgba(6,12,22,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,.16); }
+  #ytMode.full.lite #ytHud { -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(6,12,22,.97); }
+  #ytMode.full #ytHud .ygrid { display:contents; }
+  #ytMode.full #ytHud .yc, #ytMode.full #ytHud .ygrid .yc { flex:1 1 0; min-width:0; background:none !important; border:0; border-left:1px solid rgba(255,255,255,.14); border-radius:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:6px 14px; display:flex; flex-direction:column; justify-content:center; }
+  #ytMode.full #ytHud .yc:first-child { border-left:0; } #ytMode.full #ytHud #yPc { flex:1.5 1 0; } #ytMode.full #ytHud #yPc::before { display:none; }
+  #ytMode.full #ytHud .ytb, #ytMode.full #ytHud .yarrow { display:none !important; }
+  #ytMode.full #ytHud .yl { font-size:calc(clamp(10px,.85vw,14px) * var(--yf,1)); letter-spacing:1.1px; }
+  #ytMode.full #ytHud .yrow { flex-wrap:nowrap; gap:5px; align-items:baseline; }
+  #ytMode.full #ytHud .yv, #ytMode.full #ytHud .ygrid .yv { font-size:calc(clamp(22px,2.6vw,46px) * var(--yf,1)); }
+  #ytMode.full #ytHud .yv.big { font-size:calc(clamp(28px,3.4vw,60px) * var(--yf,1)); letter-spacing:0; }
+  #ytMode.full #ytHud .yu { font-size:calc(clamp(10px,1vw,16px) * var(--yf,1)); }
+  #ytMode.full #ytHud .ys { display:none; }
+  #ytMode.full #ytHud.hasT .ytgt { display:flex; align-items:baseline; gap:4px; margin-left:10px; white-space:nowrap; } #ytMode.full #ytHud .ytgt b { display:inline; font-size:calc(clamp(16px,1.7vw,30px) * var(--yf,1)); } #ytMode.full #ytHud .ytgt .yl { display:inline; }
+  #ytMode.full #ytHud .yl { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #ytMode.full #ytHud .ybar, #ytMode.full #ytHud #yNext { display:none; }
+  #ytMode.full #ytHud #yWk .ys#yStep { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:calc(clamp(11px,1vw,16px) * var(--yf,1)); margin-top:2px; }
+  #ytMode.full #ytHud:not(.hasR) #yRt { display:none !important; }
+  #ytMode.full #ytHud #yWk .yv { font-size:calc(clamp(22px,2.6vw,46px) * var(--yf,1)); }
+  #ytMode.full #ytStrip, #ytMode.full.strip #ytStrip { left:0; right:0; bottom:var(--yb); height:clamp(84px,17vh,190px); background:none; }
+  #ytMode.full:has(#ytHud.off) #ytStrip { bottom:0; }
+  #ytMode.full #ytStripCv, #ytMode.full.lite #ytStripCv { left:0; right:0; width:100%; bottom:0; height:100%; border-radius:0; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; background:#080a14; }
+  #ytMode.full #ytMsg { padding:0 40px calc(var(--yb) + 24px); }
+  @media (max-width:700px) and (orientation:portrait) {
+    #ytMode.full { --yb:calc(124px * var(--yf,1)); }
+    #ytMode.full #ytHud, #ytMode.full.strip #ytHud { flex-wrap:wrap; }
+    #ytMode.full #ytHud .yc, #ytMode.full #ytHud .ygrid .yc { flex:1 1 33%; padding:4px 10px; border-top:1px solid rgba(255,255,255,.1); }
+    #ytMode.full #ytHud #yPc { flex:1 1 66%; }
+  }
+#ytMode.full #yWk .ys#yStep { display:none !important; } #ytMode.full #yWk .yl { white-space:nowrap; }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
