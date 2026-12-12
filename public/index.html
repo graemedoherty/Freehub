@@ -782,6 +782,10 @@
     html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span:first-child { display:none; }
     body[data-zbar="1"] .tile.hasbar:not(.big) .subrow { bottom:6px; }
     html:not([data-layout=float]) .tiles .tile .subrow > span, html:not([data-layout=float]) .tiles .tile .sub, html:not([data-layout=float]) .tiles .tile.big .avgr { font-size:clamp(14px,10.5cqh,26px) !important; }
+    /* bottom row: the unit (what this card measures) sits bold on the right, the average on the left */
+    html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { left:auto !important; right:0 !important; justify-content:flex-end !important; align-items:flex-end !important; padding:0 22px 9px 0 !important; font-size:clamp(18px,13cqh,32px) !important; font-weight:800 !important; letter-spacing:.05em !important; line-height:1 !important; color:var(--text) !important; min-width:0 !important; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow { right:auto !important; left:22px; justify-content:flex-start; align-items:flex-end; padding-bottom:9px; }
+    html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span { line-height:1; }
     html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,42cqw),280px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(20px,11cqh,40px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pml { font-size:clamp(10px,5cqh,15px) !important; }
