@@ -786,6 +786,9 @@
     html:not([data-layout=float]) .tiles .tile:not(.big) .val small, html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val small { left:auto !important; right:0 !important; justify-content:flex-end !important; align-items:flex-end !important; padding:0 22px 9px 0 !important; font-size:clamp(18px,13cqh,32px) !important; font-weight:800 !important; letter-spacing:.05em !important; line-height:1 !important; color:var(--text) !important; min-width:0 !important; }
     html:not([data-layout=float]) .tiles .tile:not(.big) .subrow { right:auto !important; left:22px; justify-content:flex-start; align-items:flex-end; padding-bottom:9px; }
     html:not([data-layout=float]) .tiles .tile:not(.big) .subrow > span { line-height:1; }
+    /* Time tile: the HH:MM:SS label sits centred directly under the value */
+    html:not([data-layout=float]) .tiles .tile #time { flex-direction:column; gap:clamp(2px,1.5cqh,8px); }
+    html:not([data-layout=float]) .tiles .tile #time small { position:static !important; display:block !important; height:auto !important; min-width:0 !important; padding:0 !important; margin:0 !important; text-align:center; font-size:clamp(14px,8cqh,22px) !important; letter-spacing:.14em !important; }
     html:not([data-layout=float]) .tiles .tile.big .pcol:not(.ptarget) .val { font-size:clamp(60px,min(50cqh,42cqw),280px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pmv { font-size:clamp(20px,11cqh,40px) !important; }
     html:not([data-layout=float]) .tiles .tile.big .pml { font-size:clamp(10px,5cqh,15px) !important; }
