@@ -800,7 +800,9 @@
   /* Tile glow, zone bars and percentages */
   .tzb { position:absolute; left:0; right:0; bottom:0; height:6px; display:none; gap:3px; z-index:1; }
   .tzb i { flex:1; background:var(--c, var(--line)); opacity:.2; transition:opacity .25s, box-shadow .25s; }
-  .tzb i.on { opacity:1; box-shadow:0 0 12px var(--c); }
+  .tzb i { opacity:.14; }
+  .tzb i.on { opacity:1; position:relative; filter:saturate(1.25) brightness(1.1); box-shadow:0 0 10px var(--c), 0 -6px 22px var(--c), 0 -14px 38px -4px var(--c); }
+  .tzb i.on::before { content:''; position:absolute; left:-40%; right:-40%; bottom:100%; height:40px; background:radial-gradient(ellipse 50% 100% at 50% 100%, color-mix(in srgb, var(--c) 42%, transparent), transparent); pointer-events:none; }
   /* Power tile: target and average sit in two equal small tiles under the corner icon */
   .pmini { position:absolute; top:60px; right:12px; display:flex; flex-direction:column; align-items:stretch; gap:6px; z-index:2; }
   .pm { min-width:76px; padding:6px 12px 7px; border-radius:8px; background:var(--hair); border:1px solid var(--line); text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:1px; position:relative; }
