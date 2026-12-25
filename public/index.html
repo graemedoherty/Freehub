@@ -1769,6 +1769,41 @@ const WORKOUTS = [
         steps:[ S('Warm-up',9,.5,.75), S('Opener 1',1,.9), S('Easy',1,.5), S('Opener 2',1,.9), S('Easy',1,.5), S('Opener 3',1,.9), S('Easy',1,.5), { ...S('FTP test · 20 min',20,1), free:true }, S('Cool-down',10,.5,.35) ] },
     ];
   })(),
+  // ---- 12-Week FTP Builder: three rides a week (Tue, Thu, Sun). Sweet spot first, then threshold, over-unders and VO2, with an easy week every fourth week. Every session has a warm-up and cool-down. ----
+  ...(() => {
+    const WU = (m = 10) => S('Warm-up', m, .5, .75), CD = (m = 5) => S('Cool-down', m, .6, .4), P = 'FTP Builder wk ', pct = f => Math.round(f * 100);
+    const blocks = (wk, slot, kind, n, m, f, rec) => ({ id:`fb${wk}${slot}`, name:`${kind} ${n}×${m} (${P}${wk})`,
+      desc:`Warm-up, then ${n} × ${m} min at ${pct(f)}% FTP with ${rec} min easy spins between, and a cool-down.`,
+      steps:(() => { const a = [WU()]; for (let i = 1; i <= n; i++) { a.push(S(`${kind} ${i}/${n} · ${pct(f)}% FTP`, m, f)); if (i < n) a.push(S('Recover · easy spin', rec, .5)); } a.push(CD()); return a; })() });
+    const ou = (wk, slot, n, cycles, u, o, uf, of, rec) => ({ id:`fb${wk}${slot}`, name:`Over-Unders ${n}×${cycles * (u + o)} (${P}${wk})`,
+      desc:`Warm-up, then ${n} blocks of ${cycles * (u + o)} minutes. Each block repeats ${u} min just under FTP (${pct(uf)}%) and ${o} min just over (${pct(of)}%), ${cycles} times, with ${rec} min easy between blocks. Teaches your legs to clear and recover from effort around threshold.`,
+      steps:(() => { const a = [WU()]; for (let i = 1; i <= n; i++) { for (let c = 1; c <= cycles; c++) a.push(S(`Block ${i}/${n} · under ${c}/${cycles}`, u, uf), S(`Block ${i}/${n} · over ${c}/${cycles}`, o, of)); if (i < n) a.push(S('Recover · easy spin', rec, .5)); } a.push(CD()); return a; })() });
+    const vo2 = (wk, slot, n, m, f, rec) => ({ id:`fb${wk}${slot}`, name:`VO2 ${n}×${m} (${P}${wk})`,
+      desc:`Warm-up, then ${n} × ${m} min at ${pct(f)}% FTP with ${rec} min easy between. Hard but short: raises your ceiling so threshold feels easier.`,
+      steps:(() => { const a = [WU(12)]; for (let i = 1; i <= n; i++) { a.push(S(`VO2 ${i}/${n} · ${pct(f)}% FTP`, m, f)); if (i < n) a.push(S('Easy', rec, .5)); } a.push(CD(8)); return a; })() });
+    const endure = (wk, mins) => ({ id:`fb${wk}c`, name:`Endurance ${mins} (${P}${wk})`,
+      desc:`${mins} minutes steady Zone 2 (about 68% FTP) at a smooth 85–95 rpm, with a short high-cadence spin-up every 15 minutes. The aerobic base that makes the harder days work.`,
+      steps:(() => { const main = mins - 15, chunks = Math.max(1, Math.floor(main / 15)), per = main / chunks, a = [WU()];
+        for (let i = 1; i <= chunks; i++) { a.push(CAD(S('Zone 2 · steady', per - .5, .68), 85, 95), CAD(S(`Spin-up ${i}/${chunks} · 105+ rpm`, .5, .75), 105, 125)); } a.push(CD()); return a; })() });
+    const easy = (wk, mins) => ({ id:`fb${wk}b`, name:`Easy Spin ${mins} (${P}${wk})`, desc:`${mins} minutes easy, below about 60% FTP. Recovery week: keep it relaxed and let your legs absorb the training.`,
+      steps:[ S('Warm-up', 8, .45, .55), S('Easy · Zone 1–2', mins - 13, .57), S('Cool-down', 5, .55, .4) ] });
+    return [
+      blocks(1,'b','Sweet Spot',3,10,.88,5), endure(1,60),
+      blocks(2,'a','Sweet Spot',3,12,.90,5), blocks(2,'b','Sweet Spot',2,20,.88,5), endure(2,75),
+      blocks(3,'a','Sweet Spot',3,15,.90,5), ou(3,'b',3,3,2,1,.95,1.05,5), endure(3,90),
+      blocks(4,'a','Sweet Spot',2,10,.88,5), easy(4,45), endure(4,60),
+      blocks(5,'a','Sweet Spot',2,20,.91,5), ou(5,'b',3,4,2,1,.95,1.05,5), endure(5,90),
+      blocks(6,'a','Sweet Spot',3,15,.92,5), vo2(6,'b',5,3,1.15,3), endure(6,90),
+      blocks(7,'a','Threshold',2,15,.97,6), ou(7,'b',3,5,2,1,.95,1.05,5), endure(7,105),
+      blocks(8,'a','Sweet Spot',2,15,.90,5), easy(8,45), endure(8,75),
+      blocks(9,'a','Threshold',2,20,.97,6), vo2(9,'b',6,3,1.15,3), endure(9,105),
+      blocks(10,'a','Threshold',3,15,.98,5), ou(10,'b',4,4,2,1,.95,1.05,5), endure(10,105),
+      blocks(11,'a','Threshold',3,15,1.0,5), vo2(11,'b',5,4,1.12,4), endure(11,90),
+      blocks(12,'a','Sweet Spot',2,10,.90,5),
+      { id:'fb12b', name:`Openers (${P}12)`, desc:'A short, easy session with three 1-minute efforts to keep your legs sharp before the FTP retest. Do not go hard.',
+        steps:[ WU(10), S('Opener 1 · 105% FTP',1,1.05), S('Easy',3,.5), S('Opener 2 · 105% FTP',1,1.05), S('Easy',3,.5), S('Opener 3 · 105% FTP',1,1.05), CD(8) ] },
+    ];
+  })(),
   // ---- Double Sweet Anchor: stepped warm-up and 2 × 20 min blocks. Watts are written for an FTP of 180 W and scale with your FTP. ----
   (() => { const R = 180, st = (watts, sec) => S('Warm-up', sec / 60, watts / R), cd = watts => S('Cool-down', 100 / 60, watts / R), blk = (n, watts) => S(`Sweet spot ${n}/2 · ${watts} W`, 20, watts / R);
     return { id:'zw-dsa', cat:'sweet', name:'Double Sweet Anchor 2×20',
@@ -2958,6 +2993,19 @@ const TEMPLATES = [
   { id:'t-hybrid8', name:'8-Week Hybrid Cycling Plan (Mon & Wed)', desc:'Two bike sessions a week, Mondays and Wednesdays, to sit alongside your running. Weeks 1–3 build sweet spot and aerobic base, week 4 absorbs, weeks 5–7 extend FTP with some VO2, and week 8 tapers and retests FTP.', weeks:8,
     days:[ ['hy1m',null,'hy1w',null,null,null,null], ['hy2m',null,'hy2w',null,null,null,null], ['hy3m',null,'hy3w',null,null,null,null], ['hy4m',null,'hy4w',null,null,null,null],
            ['hy5m',null,'hy5w',null,null,null,null], ['hy6m',null,'hy6w',null,null,null,null], ['hy7m',null,'hy7w',null,null,null,null], ['hy8m',null,'hy8w',null,null,null,null] ] },
+  { id:'t-ftp12', name:'12-Week FTP Builder (3 rides a week)', desc:'Tuesday, Thursday and Sunday. Starts with a ramp test, builds sweet spot into threshold, adds over-unders and VO2, then retests your FTP in week 12. Weeks 4 and 8 are easier. About 2½ to 4 hours a week.', weeks:12,
+    days:[ [null,'ramp',null,'fb1b',null,null,'fb1c'],
+           [null,'fb2a',null,'fb2b',null,null,'fb2c'],
+           [null,'fb3a',null,'fb3b',null,null,'fb3c'],
+           [null,'fb4a',null,'fb4b',null,null,'fb4c'],
+           [null,'fb5a',null,'fb5b',null,null,'fb5c'],
+           [null,'fb6a',null,'fb6b',null,null,'fb6c'],
+           [null,'fb7a',null,'fb7b',null,null,'fb7c'],
+           [null,'fb8a',null,'fb8b',null,null,'fb8c'],
+           [null,'fb9a',null,'fb9b',null,null,'fb9c'],
+           [null,'fb10a',null,'fb10b',null,null,'fb10c'],
+           [null,'fb11a',null,'fb11b',null,null,'fb11c'],
+           [null,'fb12a',null,'fb12b',null,null,'ftp20'] ] },
   { id:'t-ss3', name:'3-Week Sweet Spot Block', desc:'Two sweet-spot sessions a week plus a longer weekend ride.', weeks:3,
     days:[ [null,'ss',null,'ss30',null,null,'kos'], [null,'ss30',null,'ss',null,null,'kos'], [null,'ss',null,'ss30',null,null,null] ] },
 ];
