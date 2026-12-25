@@ -162,3 +162,6 @@ Zwift Hub over Bluetooth in the new build, Electron Bluetooth picker, Mac signin
 
 ## Full-screen YouTube layout
 In full-screen Video mode all data (speed, power+target, HR, cadence, time, distance, workout) sits in one bottom bar; the interval chart (`#ytStrip`) spans the full width directly above it with an opaque background. CSS-only override at the end of the `<style>` block, scoped to `#ytMode.full`. Phone portrait wraps the bar into two rows.
+
+## 12-Week FTP Builder plan
+Template `t-ftp12` (Tue/Thu/Sun, 3 rides a week) plus 34 new sessions with ids `fb<week><a|b|c>`, defined in the WORKOUTS array before Double Sweet Anchor. Week 1 starts with the existing `ramp` test and week 12 ends with `ftp20`; weeks 4 and 8 are easy. Structure follows common sweet-spot-base progressions (sweet spot, then threshold, over-unders, VO2); it is not copied from any one paid plan.
