@@ -165,3 +165,6 @@ In full-screen Video mode all data (speed, power+target, HR, cadence, time, dist
 
 ## 12-Week FTP Builder plan
 Template `t-ftp12` (Tue/Thu/Sun, 3 rides a week) plus 34 new sessions with ids `fb<week><a|b|c>`, defined in the WORKOUTS array before Double Sweet Anchor. Week 1 starts with the existing `ramp` test and week 12 ends with `ftp20`; weeks 4 and 8 are easy. Structure follows common sweet-spot-base progressions (sweet spot, then threshold, over-unders, VO2); it is not copied from any one paid plan.
+
+## Spotify (Video mode)
+`#spBtn` ("♪ Music", in `#ytBar`) toggles `#spPanel`, a fixed panel with Spotify's official embed iframe (`open.spotify.com/embed/...`). No client ID or login in Freehub; full songs need the rider logged in to Spotify in the same browser, otherwise 30 s previews. The link is remembered in localStorage `freehub.spotify`; hiding the panel keeps the music playing. Not testable in the sandbox (open.spotify.com is blocked).
