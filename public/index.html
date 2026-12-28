@@ -946,6 +946,13 @@
     #ytMode.full #ytHud #yPc { flex:1 1 66%; }
   }
 #ytMode.full #yWk .ys#yStep { display:none !important; } #ytMode.full #yWk .yl { white-space:nowrap; }
+#spPanel { position:fixed; top:84px; right:16px; width:min(380px,calc(100vw - 32px)); z-index:2147483000; background:rgba(12,14,24,.96); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:10px; box-shadow:0 10px 40px rgba(0,0,0,.5); display:flex; flex-direction:column; gap:8px; }
+#spPanel.off { visibility:hidden; pointer-events:none; }
+#spPanel .sprow { display:flex; gap:6px; } #spPanel input { flex:1; min-width:0; }
+#spPanel iframe { width:100%; border:0; border-radius:12px; background:#121212; color-scheme:normal; }
+#spPanel .spnote { font-size:12px; opacity:.7; line-height:1.35; }
+#spBtn { white-space:nowrap; }
+#spBtn.on { box-shadow:0 0 0 1px #1db954 inset; color:#1db954; }
 </style>
 </head>
 <body data-view="workout" data-ride="off" data-st="idle" data-wk="0" data-free="0" data-conn="0">
@@ -1066,6 +1073,7 @@
           <div id="ytMsg"><div><div class="big">Paste a YouTube link above</div></div></div></div>
         <div id="ytBar">
           <input id="ytUrl" type="text" placeholder="Paste a YouTube link…" autocomplete="off" spellcheck="false"><button id="ytLoad" class="primary">Play</button>
+          <button id="spBtn" title="Play Spotify music while you ride">♪ Music</button>
           <span class="grow"></span>
           <button id="ytStart" class="primary fsonly">▶ Start</button><button id="ytPause" class="fsonly">⏸ Pause</button><button id="ytStop" class="danger fsonly">■ Finish</button>
           <button id="ytSize" class="fsonly" title="Data panel size">Aa</button><button id="ytGlass" class="fsonly" title="Full glass blur looks best; Light is smoother on slower machines">Glass: Full</button><button id="ytHide" class="fsonly" title="Hide or show the data panel">◧ Data</button>
@@ -1279,6 +1287,11 @@
 <div id="coach" role="status" aria-live="polite"><div class="ct" id="coachT"></div><div class="cs" id="coachS"></div></div>
 
 <script src="qrcode.js"></script>
+<div id="spPanel" class="off" role="dialog" aria-label="Spotify">
+  <div class="sprow"><input id="spUrl" type="text" placeholder="Paste a Spotify playlist, album or track link…" autocomplete="off" spellcheck="false"><button id="spLoad" class="primary">Load</button><button id="spClose" title="Hide (music keeps playing)">✕</button></div>
+  <div id="spHost"></div>
+  <div class="spnote" id="spNote">Log in to Spotify in this browser for full songs. Without a login Spotify only plays 30-second previews. Closing this panel keeps the music playing.</div>
+</div>
 <script>
 const $ = id => document.getElementById(id);
 const toast = (m, ms=4500) => { const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',ms); };
@@ -3531,6 +3544,24 @@ fetch('/api/info').then(r => r.json()).then(j => {
 }).catch(() => { $('qrNone').textContent = 'Could not read the Wi-Fi address. Is the Freehub server running?'; });
 
 window.addEventListener('beforeunload', e => { if (session.state === 'running' || session.state === 'paused') { e.preventDefault(); e.returnValue=''; } });
+
+// ---------- Spotify (official embed player; needs no Freehub login) ----------
+const spParse = t => { t = (t || '').trim(); const m = t.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|episode|show|artist)\/([A-Za-z0-9]+)/) || t.match(/^spotify:(playlist|album|track|episode|show|artist):([A-Za-z0-9]+)/); return m ? { type: m[1], id: m[2] } : null; };
+function spLoad(r) {
+  $('spHost').innerHTML = ''; if (!r) return;
+  const fr = document.createElement('iframe'); fr.title = 'Spotify player'; fr.loading = 'lazy';
+  fr.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  fr.height = (r.type === 'track' || r.type === 'episode') ? 152 : 232;
+  fr.src = `https://open.spotify.com/embed/${r.type}/${r.id}?utm_source=generator&theme=0`;
+  $('spHost').appendChild(fr); $('spBtn').classList.add('on');
+  try { localStorage.setItem('freehub.spotify', JSON.stringify(r)); } catch {}
+}
+const spToggle = on => { const p = $('spPanel'); p.classList.toggle('off', on === undefined ? !p.classList.contains('off') : !on); if (!p.classList.contains('off')) $('spUrl').focus(); };
+$('spBtn').addEventListener('click', () => spToggle());
+$('spClose').addEventListener('click', () => spToggle(false));
+$('spLoad').addEventListener('click', () => { const r = spParse($('spUrl').value); if (!r) { $('spNote').textContent = 'That doesn’t look like a Spotify link. Copy one from Spotify with Share, then Copy link.'; return; } $('spNote').textContent = 'Log in to Spotify in this browser for full songs. Without a login Spotify only plays 30-second previews. Closing this panel keeps the music playing.'; spLoad(r); });
+$('spUrl').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('spLoad').click(); });
+try { const r = JSON.parse(localStorage.getItem('freehub.spotify')); if (r && r.type && r.id) spLoad(r); } catch {}
 </script>
 </body>
 </html>
